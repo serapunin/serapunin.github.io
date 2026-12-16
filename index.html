@@ -535,7 +535,9 @@ p{margin:0 0 14px;max-width:64ch}
 /* packaging gallery (2.5D) */
 #packS{--u:min(calc(100vw / 1080),1.5px)}
 .pk{display:grid;grid-template-columns:minmax(0,1fr) calc(250 * var(--u));gap:calc(44 * var(--u));margin-top:calc(56 * var(--u));align-items:stretch}
-.pk-rail{display:flex;gap:calc(14 * var(--u));height:calc(400 * var(--u));perspective:1100px}
+.pk-rail{display:flex;gap:calc(14 * var(--u));height:calc(400 * var(--u));perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pk-rail.drag,.pk-rail.drag .pk-c{cursor:grabbing}
+.pk-hint{margin:calc(28 * var(--u)) 0 0;font:400 12px/1.4 var(--sans);letter-spacing:.02em;color:rgba(10,7,104,.55)}
 .pk-c{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:calc(14 * var(--u));background:#DBD9D5;cursor:pointer;overflow:visible;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);font:inherit;color:inherit;text-align:left}
 .pk-c.on{flex-grow:3.6;cursor:default}
 .pk-ph{position:absolute;inset:0;border-radius:inherit;background:var(--bg) center/cover;overflow:hidden;transition:opacity .6s,filter .6s}
@@ -549,24 +551,20 @@ p{margin:0 0 14px;max-width:64ch}
 .pk-c.on .pk-pop{transform:translate3d(var(--px,0),var(--py,0),40px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(1);transition:transform .12s linear}
 .pk-pop.fr{max-width:80%;border-radius:calc(8 * var(--u));box-shadow:0 calc(24 * var(--u)) calc(36 * var(--u)) rgba(10,7,104,.28)}
 .pk-i{position:absolute;left:calc(12 * var(--u));bottom:calc(10 * var(--u));font:300 calc(38 * var(--u))/1 "Awelier",serif;letter-spacing:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);z-index:2}
-.pk-c.on .pk-i{-webkit-text-stroke-color:var(--blue)}
+.pk-c.on .pk-i{color:var(--blue);-webkit-text-stroke:0}
+.pk-c:not(.on) .pk-i{filter:drop-shadow(0 0 5px rgba(10,7,104,.45))}
 .pk-info{display:flex;flex-direction:column;justify-content:center}
-.pk-num{font:300 calc(96 * var(--u))/1 "Awelier",serif;letter-spacing:0;color:transparent;-webkit-text-stroke:1px var(--blue)}
+.pk-num{font:300 calc(96 * var(--u))/1 "Awelier",serif;letter-spacing:0;color:var(--blue)}
 .pk-info h3{margin:calc(18 * var(--u)) 0 0;font:400 calc(24 * var(--u))/1.3 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;letter-spacing:-.02em;color:var(--ink);-webkit-text-stroke:0}
 .pk-info p{margin:calc(12 * var(--u)) 0 0;max-width:none;font:400 max(13px,calc(14 * var(--u)))/1.6 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 .pk-info.in .pk-num,.pk-info.in h3,.pk-info.in p{animation:pkin .6s cubic-bezier(.2,.8,.2,1) both}
 .pk-info.in h3{animation-delay:.05s}.pk-info.in p{animation-delay:.1s}
 @keyframes pkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.pk-nav{display:grid;grid-template-columns:1fr 1fr;gap:calc(12 * var(--u));margin-top:calc(32 * var(--u))}
-.pk-nav button{position:relative;height:calc(40 * var(--u));min-height:36px;border:1px solid rgba(10,7,104,.35);background:none;border-radius:2px;color:var(--ink);cursor:pointer;font:300 18px/1 "Awelier",serif;transition:border-color .2s,color .2s}
-.pk-nav button span{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--cd);padding:0 6px;font:500 max(9px,calc(9 * var(--u)))/1 var(--sans);letter-spacing:.08em}
-.pk-nav button:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:960px){
  .pk{grid-template-columns:1fr;gap:24px;margin-top:32px}
  .pk-rail{height:340px;gap:8px}.pk-c{border-radius:12px}.pk-c.on{flex-grow:4.4}
  .pk-stage{inset:-24px 10px 10px}.pk-i{font-size:24px;left:8px;bottom:8px}
- .pk-num{font-size:56px}.pk-info h3{font-size:21px;margin-top:10px}.pk-info p{font-size:14px}.pk-nav{margin-top:20px;max-width:320px}.pk-nav button{height:40px}.pk-nav button span{font-size:9px}
-}
+ .pk-num{font-size:56px}.pk-info h3{font-size:21px;margin-top:10px}.pk-info p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.pk-pop,.pk-c{transition:none!important}}
 /* mypage v3 (compact dashboard) */
 .myx{background:#F6F5F2;padding:clamp(24px,3.4vw,44px) 0 clamp(48px,6vw,80px)}
@@ -801,7 +799,7 @@ p{margin:0 0 14px;max-width:64ch}
 .rd-bc .rd-b:nth-of-type(1){margin-top:calc(54 * var(--w))}
 .rd-bc .rd-b+.rd-b{margin-top:calc(46 * var(--w))}
 .rd-bk{margin:calc(70 * var(--w)) 0 0;font:400 calc(36 * var(--w))/1.2 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:#F0EDE8;letter-spacing:-.03em;white-space:nowrap}
-.rd-sym{left:calc(737 * var(--w));top:calc(616 * var(--w));width:calc(433 * var(--w));height:auto;animation:rdSpin 9s ease-in-out infinite;pointer-events:none}
+.rd-sym{left:calc(737 * var(--w));top:calc(542 * var(--w));width:calc(434 * var(--w));height:auto;animation:rdSpin 9s ease-in-out infinite;pointer-events:none}
 @keyframes rdSpin{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(4deg) scale(1.04)}}
 .rd-areas{height:calc(1242 * var(--w))}
 .rd-mark{left:calc(500 * var(--w));top:calc(282 * var(--w));width:calc(780 * var(--w));height:auto;pointer-events:none}
@@ -888,6 +886,140 @@ p{margin:0 0 14px;max-width:64ch}
 @media(prefers-reduced-motion:reduce){.bi-mol .mol-l>*{stroke-dashoffset:0}.bi-mol .mol-t{opacity:1}}
 .fld[hidden],.inp[hidden]{display:none!important}
 .fp-tips{margin:0 0 22px;padding:14px 18px 14px 32px;border-radius:12px;background:#F4F3F0;font-size:.92em;line-height:1.7;color:var(--ink)}
+/* about fix1: marquee · spacing · brand color cards */
+.ax-band.mq{display:block;height:calc(86 * var(--u));padding:0;position:relative}
+.mq-track{display:flex;width:max-content;height:100%;animation:mqmove 38s linear infinite}
+.ax-band.mq:hover .mq-track{animation-play-state:paused}
+.mq-run{display:flex;align-items:center;flex:none}
+.mq-run span{font:400 calc(59 * var(--u))/1 "Avelire Web",serif;color:#F0EEE9;white-space:nowrap;padding:0 calc(36 * var(--u)) calc(6 * var(--u))}
+.mq-run img{width:calc(30 * var(--u));height:auto;flex:none;opacity:.9}
+@keyframes mqmove{to{transform:translateX(-50%)}}
+.ax-sttl .axf{padding-top:calc(120 * var(--u))}.ax-sttl{height:auto;padding-bottom:calc(40 * var(--u))}
+.ax-phil .axf{padding-top:calc(140 * var(--u))}
+.ax-bi .axf{padding-top:calc(140 * var(--u))}
+.bi-logo{width:calc(120 * var(--u));height:auto;transform:rotate(-90deg) scale(.5);opacity:0;transition:transform 1.3s cubic-bezier(.2,.9,.2,1.1),opacity .8s}
+.bi-row.in .bi-logo{transform:none;opacity:1}
+.bi-pal{position:relative;overflow:hidden;background:#E6E8F1;padding:calc(100 * var(--u)) 0 calc(120 * var(--u));transition:color .5s}
+.bi-flood{position:absolute;inset:0;background:var(--fc,#013DFD);clip-path:circle(0 at var(--fx,50%) var(--fy,50%));transition:clip-path .95s cubic-bezier(.6,0,.2,1),background-color .55s ease}
+.bi-pal.flood .bi-flood{clip-path:circle(160% at var(--fx,50%) var(--fy,50%))}
+.bi-pal .axf{position:relative}
+.bi-ph{transition:color .5s}.bi-pk{margin-top:calc(14 * var(--u));transition:color .5s}
+.bi-pal.fl-blue .bi-ph,.bi-pal.fl-blue .bi-pk{color:#F0EDE8}
+.bi-cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(32 * var(--u));margin-top:calc(46 * var(--u))}
+.bi-card{appearance:none;border:0;font:inherit;text-align:left;cursor:pointer;position:relative;min-height:calc(400 * var(--u));border-radius:calc(28 * var(--u));padding:calc(44 * var(--u));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.bc-blue{background:#013DFD;color:#F0EDE8}
+.bc-white{background:#F0EDE8;color:#013DFD}
+.bi-card:hover,.bi-card:focus-visible,.bi-card.on{transform:translateY(-8px);box-shadow:0 26px 60px rgba(10,7,104,.22)}
+.bi-card:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.bi-pal.fl-blue .bc-blue{box-shadow:inset 0 0 0 1px rgba(240,237,232,.55),0 26px 60px rgba(0,0,0,.25)}
+.bi-pal.fl-white .bc-white{box-shadow:inset 0 0 0 1px rgba(1,61,253,.3),0 26px 60px rgba(10,7,104,.14)}
+.bc-sw{width:calc(64 * var(--u));height:calc(64 * var(--u));border-radius:50%;background:currentColor;opacity:.95}
+.bc-txt{display:flex;flex-direction:column}
+.bi-card .bi-cn{display:block}
+.bi-card .bi-cc{display:block}
+.bc-d{display:block;font:400 max(13px,calc(15 * var(--u)))/1.75 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;max-height:0;opacity:0;transform:translateY(18px);overflow:hidden;transition:max-height .7s cubic-bezier(.2,.8,.2,1),opacity .6s .08s,transform .7s cubic-bezier(.2,.8,.2,1),margin .7s}
+.bi-card:hover .bc-d,.bi-card:focus-visible .bc-d,.bi-card.on .bc-d{max-height:12em;opacity:1;transform:none;margin-top:calc(22 * var(--u))}
+@media(max-width:960px){
+ .ax-band.mq{height:auto;padding:12px 0}.mq-run span{font-size:clamp(22px,5.6vw,40px);padding:0 18px 4px}.mq-run img{width:18px}
+ .ax-sttl .axf{padding-top:64px}.ax-phil .axf,.ax-bi .axf{padding-top:72px}
+ .bi-logo{width:52px}
+ .bi-pal{padding:56px 0 64px}
+ .bi-cards{grid-template-columns:1fr;gap:16px;margin-top:24px}
+ .bi-card{min-height:240px;padding:26px;border-radius:22px}
+ .bc-sw{width:40px;height:40px}
+ .bc-d{max-height:none;opacity:1;transform:none;margin-top:14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}.bi-logo{transform:none;opacity:1}}
+/* prescribe tab · stores page */
+.ph-rxp .phimg{background-image:url(a/cta_rx.webp);background-size:contain;background-repeat:no-repeat;background-position:right center}
+.rxs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:none}
+.rxs li{background:#fff;border-radius:22px;padding:30px 28px;box-shadow:0 10px 30px rgba(10,7,104,.06)}
+.rxs-n{font:400 44px/1 "Avelire Web",serif;color:var(--blue)}
+.rxs h3{font:400 22px/1.3 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--ink);margin:14px 0 8px}
+.rxs p{margin:0;font-size:15px;line-height:1.7;color:var(--ink);opacity:.82}
+.rxs-cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}
+.rxs-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:20px 24px;margin-top:26px}
+.rxs-card img{width:76px;height:76px;object-fit:contain;background:#F4F3F0;border-radius:14px}
+.rxs-card>div:not(.rxs-act){display:flex;flex-direction:column;gap:2px;flex:1;min-width:180px}
+.rxs-card .meta{font-size:13px;color:#6b7290}.rxs-card b{font:400 26px/1.1 "Avelire Web",serif;color:var(--blue)}.rxs-card p{margin:0;flex:1;min-width:220px;font-size:15px;line-height:1.7}
+.rxs-act{display:flex;gap:10px}
+.rxs-note{font-size:13px;color:#6b7290;margin:22px 0 0}
+.rxs-card p b{font:inherit;font-weight:700;color:var(--blue)}.rxs-card p{max-width:none}
+.sf-note{max-width:none}
+.sf-q{display:flex;gap:10px;flex-wrap:wrap}
+.sf-q input{flex:1;min-width:240px;height:52px;border:1px solid #D5D8E6;border-radius:999px;padding:0 22px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.sf-q input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.sf-q .btn{height:52px}
+.sf-note{font-size:14px;color:var(--blue);margin:12px 4px 18px}
+.sf-filt{margin-bottom:22px}
+.sf-filt button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sf-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.sf-map{position:sticky;top:96px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(10,7,104,.07)}
+.sf-map iframe{display:block;width:100%;height:420px;border:0;background:#E8ECF7}
+.sf-sel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px}
+.sf-sel b{display:block;font-size:17px;color:var(--ink)}.sf-sel span{font-size:13px;color:#6b7290}
+.sf-act{display:flex;gap:8px}.sf-act .btn{height:42px;padding:0 18px;font-size:14px}
+.sf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-height:640px;overflow:auto;padding-right:4px}
+.sf-pick{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;border:1.5px solid transparent;transition:border-color .2s,box-shadow .2s}
+.sf-pick:hover{box-shadow:0 8px 22px rgba(10,7,104,.08)}.sf-pick:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sf-it.on .sf-pick{border-color:var(--blue)}
+.sf-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#E2E9FF;color:var(--blue)}
+.sf-ic svg{width:18px;height:18px}.sf-it.hq .sf-ic{background:var(--blue)}.sf-ic img{width:28px;height:auto;filter:brightness(0) invert(1)}
+.sf-tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.sf-tx b{font-size:16px;color:var(--ink);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sf-tx b em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:99px;padding:2px 8px}
+.sf-tx b em.near{background:var(--ink)}
+.sf-tx>span{font-size:13px;color:#4a4f6a}.sf-tx .sf-h{color:#888}
+.sf-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.sf-tags i{font-style:normal;font-size:11px;font-weight:600;color:var(--blue);background:#EEF2FF;border-radius:99px;padding:3px 8px}
+.sf-km{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.sf-none{padding:30px;text-align:center;color:#888;background:#fff;border-radius:18px}
+.sf-fic{font-size:12px;color:#888;margin-top:18px}
+#storeHQ{padding-top:20px}
+@media(max-width:960px){.rxs{grid-template-columns:1fr}.sf-body{grid-template-columns:1fr}.sf-map{position:static}.sf-map iframe{height:300px}.sf-list{max-height:none}.ph-rxp .phimg{opacity:.35}}
+/* R&D fix1: icon headings · core title · areas diagram */
+.rd-ic{line-height:0;color:var(--blue)}
+.rd-ic svg{display:block;width:calc(104 * var(--w));height:calc(104 * var(--w));padding:calc(14 * var(--w));border:1px solid rgba(1,61,253,.35);border-radius:50%;background:rgba(255,255,255,.55);box-sizing:border-box;overflow:visible}
+.rd-ic .ic-f{fill:currentColor;stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .6s ease 1s,transform .8s cubic-bezier(.2,.9,.2,1.3) 1s}
+.rd-ic .ic-l{opacity:0}
+.rd-ic [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) .25s}
+.rd-step.in .rd-ic [pathLength]{stroke-dashoffset:0}
+.rd-step.in .rd-ic .ic-f{opacity:1;transform:none}.rd-step.in .rd-ic .ic-l{opacity:.35}
+.rd-step .rd-ic{top:calc(-14 * var(--w))}
+.s1 .rd-ic{left:calc(410 * var(--w))}.s3 .rd-ic{left:calc(520 * var(--w))}
+.s2 .rd-ic{left:calc(868 * var(--w))}
+.rd-core>.rd-t{left:50%!important;top:calc(120 * var(--w))!important;transform:translateX(-50%)}
+.rd-core>.rd-t img{width:calc(var(--tw) * .5 * var(--w))}
+.rd-areas>.rd-blister{left:calc(840 * var(--w));top:calc(60 * var(--w));width:calc(340 * var(--w))}
+.rd-dg{left:calc(62 * var(--w));top:calc(430 * var(--w));width:calc(1156 * var(--w));display:grid;grid-template-columns:calc(118 * var(--w)) repeat(3,1fr);gap:0 calc(22 * var(--w));color:var(--blue)}
+.dg-rows{display:grid;grid-template-rows:calc(300 * var(--w)) repeat(3,calc(96 * var(--w)));align-items:center}
+.dg-rows span{font:700 calc(14 * var(--w))/1.3 "Noto Sans KR",sans-serif;color:var(--blue);letter-spacing:.02em;border-top:1px solid rgba(1,61,253,.25);height:100%;display:flex;align-items:center}
+.dg-rows span:first-child{border:0}
+.dg-col{display:grid;grid-template-rows:calc(300 * var(--w)) repeat(3,calc(96 * var(--w)));position:relative;z-index:1}
+.dg-node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(12 * var(--w))}
+.dg-ring{position:absolute;left:50%;top:50%;width:calc(260 * var(--w));aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:radial-gradient(circle at 50% 40%,#fff 0,#fff 58%,#EDF1FF 100%);border:1px solid rgba(1,61,253,.28);box-shadow:0 18px 40px rgba(1,61,253,.10);transition:transform 1s cubic-bezier(.2,.9,.2,1.1),opacity .8s;z-index:-1}
+.dg-col.n2 .dg-ring{transition-delay:.15s}.dg-col.n3 .dg-ring{transition-delay:.3s}
+.rd-dg.in .dg-ring{transform:translate(-50%,-50%) scale(1);opacity:1}
+.dg-node img{display:block;width:calc(var(--tw) * .7 * var(--w));height:auto}
+.dg-node p{margin:0;font:400 calc(14 * var(--w))/1.5 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--ink);max-width:calc(200 * var(--w))}
+.dg-cell{border-top:1px solid rgba(1,61,253,.25);display:flex;align-items:center;padding:0 calc(10 * var(--w))}
+.dg-cell b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dg-cell span{font:400 calc(15 * var(--w))/1.55 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--ink)}
+.dg-col .dg-cell:last-child span{color:var(--blue);font-weight:700}
+.dg-link{position:absolute;left:calc(118 * var(--w));right:0;top:calc(140 * var(--w));width:calc(100% - 118 * var(--w));height:20px;color:rgba(1,61,253,.45);z-index:0}
+@media(max-width:960px){
+ .rd-ic svg{width:64px;height:64px;padding:10px}
+ .rd-core>.rd-t{left:auto!important;top:auto!important;transform:none;text-align:center}.rd-core>.rd-t img{width:min(70%,240px);margin:0 auto}
+ .rd-areas>.rd-blister{width:min(300px,80%);margin:28px auto 0}
+ .rd-dg{display:flex;flex-direction:column;gap:16px;margin-top:28px;width:auto}
+ .dg-rows,.dg-link{display:none}
+ .dg-col{display:block;background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 8px 24px rgba(1,61,253,.07)}
+ .dg-node{align-items:flex-start;text-align:left;gap:8px;margin-bottom:10px}.dg-ring{display:none}
+ .dg-node img{width:min(60%,calc(var(--tw) * .55px))}.dg-node p{font-size:14px;max-width:none}
+ .dg-cell{padding:10px 0;display:grid;grid-template-columns:72px 1fr;gap:10px}
+ .dg-cell b{position:static;width:auto;height:auto;clip:auto;font:700 12px/1.6 "Noto Sans KR",sans-serif;color:var(--blue)}
+ .dg-cell span{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.rd-ic [pathLength]{stroke-dashoffset:0}.rd-ic .ic-f{opacity:1;transform:none}.dg-ring{transform:translate(-50%,-50%);opacity:1}}
 /* home */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#0E1433}
@@ -1134,7 +1266,10 @@ p{margin:0 0 14px;max-width:64ch}
 .faq summary::before{content:"Q";color:var(--blue);font:300 20px var(--en);margin-right:14px;letter-spacing:0}
 .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;color:var(--blue)}
 .faq details[open] summary::after{content:"−"}
-.faq details p{padding:0 0 20px 30px;color:var(--ink);margin:0;font:400 var(--fs-b)/1.6 var(--mj)}
+.faq details p{display:flex;gap:12px;padding:0 0 22px 0;color:var(--ink);margin:0;max-width:none!important;width:100%;font:400 var(--fs-b)/1.7 var(--mj);word-break:keep-all}
+.faq details p .fa{flex:none;width:18px;color:var(--blue);font:300 20px/1.3 var(--en);letter-spacing:0}
+.faq details p span{flex:1;min-width:0}
+.faq details p span b{font-weight:700;color:var(--blue)}
 /* store */
 .sgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:clamp(200px,22vw,300px);gap:14px;margin-top:36px}
 .sgrid .tall{grid-row:span 2}
@@ -1488,6 +1623,18 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 #intro video{width:min(64vw,380px);aspect-ratio:1;background:#EEECE8;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%)}
 #intro.out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+/* fix1: mypage sizes */
+.myx .rec .rst b,.rec .rst b{font-size:inherit;line-height:1;padding:4px 9px;margin-right:6px}
+.zipbtn{font-size:13px;font-weight:600;padding:0 14px}
+.chk,.sform .chk{align-items:flex-start;font-size:12.5px;line-height:1.55;gap:8px}
+.chk input,.sform .chk input{width:16px;height:16px;margin:2px 0 0}
+#fInfo .seg span{min-height:40px;font-size:13px;padding:0 6px;white-space:nowrap}
+#fInfo #miAge{font-size:12px;margin-top:6px}
+#fInfo .miro{font-size:13px;margin-top:8px}
+#fInfo .miro small{font-size:11.5px;margin-top:3px}
+#fInfo .mipw summary{font-size:13px;min-height:36px;padding:9px 0}
+#fInfo .mibtns{margin-top:10px}
+#fInfo .mibtns .btn{min-height:40px;height:40px;font-size:13px;padding:0 12px}
 </style>
 </head>
 <body>
@@ -1620,7 +1767,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     </div>
     <img class="ax-whoimg" src="a/ab_who.webp" alt="세라퓨닌 심벌이 찍힌 마카롱 상자와 블루베리">
   </section>
-  <div class="ax-band"><p class="axf" lang="en">Memories remain. The pain can change.</p></div>
+  <div class="ax-band mq" role="marquee" aria-label="Memories remain. The pain can change. · Keep the Memory, Ease the Pain. · Medicine Meets Dessert · Science for Emotions, Care for Everyone."><div class="mq-track" lang="en" aria-hidden="true"><div class="mq-run"><span>Memories remain. The pain can change.</span><img src="a/x_star_w.webp" alt=""><span>Keep the Memory, Ease the Pain.</span><img src="a/x_star_w.webp" alt=""><span>Medicine Meets Dessert</span><img src="a/x_star_w.webp" alt=""><span>Science for Emotions, Care for Everyone.</span><img src="a/x_star_w.webp" alt=""></div><div class="mq-run"><span>Memories remain. The pain can change.</span><img src="a/x_star_w.webp" alt=""><span>Keep the Memory, Ease the Pain.</span><img src="a/x_star_w.webp" alt=""><span>Medicine Meets Dessert</span><img src="a/x_star_w.webp" alt=""><span>Science for Emotions, Care for Everyone.</span><img src="a/x_star_w.webp" alt=""></div></div></div>
   <section class="ax-story" id="ourstory">
     <div class="ax-sttl"><div class="axf"><h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_story.webp" alt="Our STORY" style="--tw:381"></h2></div></div>
     <div class="ax-stbody">
@@ -1654,8 +1801,6 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   <section class="ax-bi" id="ci">
     <div class="axf">
       <h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_brandid.webp" alt="Our BRAND IDENTITY" style="--tw:957"></h2>
-      <p class="ax-slo" lang="en">Medicine Meets Dessert</p>
-      <p class="ax-b">Medicine Meets Dessert는 치료라는 무거운 경험을 달콤하고 익숙한 경험으로 바꾸겠다는 약속을 드러내는 슬로건입니다.</p>
       <div class="bi-mark"><img src="a/x_bi_wordmark.webp" alt="SERAPUNIN 워드마크"></div>
       <div class="bi-sym"><img class="bi-symi" src="a/x_bi_symbol.webp" alt="세라퓨닌 심벌"><div><h3 class="ax-en" lang="en">Symbol</h3><p class="ax-b">감정 추출을 마친 시료병 바닥에 남는 푸른 별사탕 결정 형태로, <br>돌기가 솟은 이 결정은 첫 처방약의 원형이자, 로고와 패키지에 사용되는 세라퓨닌만의 브랜드 심볼입니다.</p></div></div>
       <h3 class="ax-en bi-nh" lang="en">Brand Naming</h3>
@@ -1674,44 +1819,26 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 </g>
 </svg></span><div><img class="bi-word" src="a/x_bi_serotonin.webp" alt="Serotonin" style="--tw:324"><p class="ax-b">Serotonin(세라토닌)은 기분과 마음의 안정, 수면 및 식욕 등에 관여하는 <br>모노아민 신경전달물질이며, 행복과 정서적 안정을 상징합니다.</p></div></div>
       <div class="bi-row"><span class="bi-deco"><img class="bi-star" src="a/x_bi_star.webp" alt="" aria-hidden="true"></span><div><img class="bi-word" src="a/x_bi_therapeutic.webp" alt="Therapeutic" style="--tw:402"><p class="ax-b">Therapeutic(테라퓨틱)은 치유와 회복을 의미하며, <br>편안함과 심리적 안정을 전달하는 이미지에서 영감을 받았습니다.</p></div></div>
-      <div class="bi-row"><span class="bi-deco"><img class="bi-lines" src="a/x_bi_lines.webp" alt="" aria-hidden="true"></span><div><img class="bi-word" src="a/x_bi_serapunin.webp" alt="SERAPUNIN" style="--tw:465"><p class="ax-b">의학적 안정감에 디저트가 선사하는 일상 속 작은 행복을 더해, 달콤한 위로와 회복 경험을 전달합니다. <br>세로토닌의 행복과 안정, 테라퓨틱의 치유라는 의미를 결합하여 탄생했습니다.</p></div></div>
+      <div class="bi-row"><span class="bi-deco"><img class="bi-logo" src="a/x_bi_symbol.webp" alt="" aria-hidden="true"></span><div><img class="bi-word" src="a/x_bi_serapunin2.webp" alt="SERAPUNIN" style="--tw:374"><p class="ax-b">의학적 안정감에 디저트가 선사하는 일상 속 작은 행복을 더해, 달콤한 위로와 회복 경험을 전달합니다. <br>세로토닌의 행복과 안정, 테라퓨틱의 치유라는 의미를 결합하여 탄생했습니다.</p></div></div>
     </div>
-    <div class="bi-color bi-blue"><div class="axf"><div><p class="bi-cn" lang="en">Serapunin Blue</p><p class="bi-cc">Prussian Blue, #013DFD</p></div><p class="ax-b">프러시안 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. <br>감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 상징합니다.</p></div></div>
-    <div class="bi-color bi-white"><div class="axf"><p class="ax-b">클라우드 댄서는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. <br>포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</p><div><p class="bi-cn" lang="en">Serapunin White</p><p class="bi-cc">Cloud Dancer, PANTONE 11-4201 TCX</p></div></div></div>
   </section>
-  <section class="band ax-visit" id="storeS">
-    <div class="wrap storeint">
-      <h2>세라퓨닌 테이크아웃 약국</h2><p class="lead">상담사 · 연구원이 처방전을 확인하고, 구급상자 모양의 상자에 담아 건네 드려요. 온라인 문진을 미리 마치고 오시면 더 빨리 받으실 수 있어요.</p>
-    </div>
-    <div class="wrap mapcard">
-      <a class="mapfig" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener" aria-label="Google 지도에서 세라퓨닌 테이크아웃 약국 위치 열기 (새 창)">
-        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="800" height="420" fill="#E8ECF7"/>
-          <g fill="#F7F8FC"><rect x="30" y="30" width="190" height="120" rx="10"/><rect x="250" y="20" width="170" height="90" rx="10"/><rect x="560" y="30" width="210" height="110" rx="10"/><rect x="40" y="250" width="160" height="140" rx="10"/><rect x="470" y="270" width="140" height="120" rx="10"/><rect x="640" y="250" width="140" height="150" rx="10"/></g>
-          <path d="M250 150 h170 v80 h-170z" fill="#DCEFD9"/><text x="335" y="196" text-anchor="middle" font-size="15" fill="#5d7b5a" font-family="Noto Sans KR">공원</text>
-          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#fff" stroke-width="34" fill="none"/>
-          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#C9D3F5" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
-          <path d="M455 -20 L 430 440" stroke="#fff" stroke-width="22" fill="none"/>
-          <path d="M235 -20 L 225 440" stroke="#fff" stroke-width="14" fill="none"/>
-          <path d="M630 -20 L 625 440" stroke="#fff" stroke-width="14" fill="none"/>
-          <text x="120" y="258" font-size="17" font-weight="700" fill="#6b7290" font-family="Noto Sans KR">중앙로</text>
-          <g transform="translate(540 165)"><ellipse cx="0" cy="62" rx="26" ry="7" fill="rgba(14,20,51,.18)"/><path d="M0 60 C -8 40,-38 24,-38 -4 A38 38 0 1 1 38 -4 C 38 24, 8 40, 0 60Z" fill="#013DFD"/><circle cx="0" cy="-6" r="26" fill="#fff"/><image href="a/sym.webp" x="-20" y="-26" width="40" height="40"/></g>
-          <g transform="translate(486 112)"><rect x="-224" y="-20" width="224" height="40" rx="20" fill="#0E1433"/><text x="-112" y="6" text-anchor="middle" font-size="16" fill="#fff" font-family="Noto Sans KR" font-weight="700">세라퓨닌 테이크아웃 약국</text></g>
-        </svg>
-        <span class="mapbadge">약도 · 누르면 Google 지도가 열려요 ↗</span>
-      </a>
-      <div class="mapinfo">
-        <h3>오시는 길</h3>
-        <dl class="info"><dt>주소</dt><dd>경기 안성시 중앙로 327</dd><dt>운영 시간</dt><dd>매일 11:00 – 20:00</dd><dt>전화</dt><dd>031-1234-5678</dd><dt>이메일</dt><dd>hello@serapunin.com</dd></dl>
-        <div class="mapbtns"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">길찾기 ↗</a></div>
-        <p class="mapnote">그림은 약도예요. 정확한 위치는 Google 지도에서 확인해 주세요.</p>
+  <section class="bi-pal" id="biPal">
+    <div class="bi-flood" aria-hidden="true"></div>
+    <div class="axf">
+      <h3 class="ax-en bi-ph" lang="en">Brand Color</h3>
+      <p class="ax-b bi-pk">카드 위에 마우스를 올리면 그 색이 화면에 번져요.</p>
+      <div class="bi-cards">
+        <button type="button" class="bi-card bc-blue" data-c="#013DFD" data-k="blue" aria-describedby="bcd1">
+          <span class="bc-sw" aria-hidden="true"></span>
+          <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin Blue</span><span class="bi-cc">Prussian Blue, #013DFD</span>
+          <span class="bc-d" id="bcd1">프러시안 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. 감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 띱니다.</span></span>
+        </button>
+        <button type="button" class="bi-card bc-white" data-c="#F0EDE8" data-k="white" aria-describedby="bcd2">
+          <span class="bc-sw" aria-hidden="true"></span>
+          <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin White</span><span class="bi-cc">Cloud Dancer, PANTONE 11-4201 TCX</span>
+          <span class="bc-d" id="bcd2">클라우드 댄서는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. 포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</span></span>
+        </button>
       </div>
-    </div>
-    <div class="wrap sgrid">
-      <figure class="photo tall"><img src="a/exterior2.webp" alt="세라퓨닌 본사 건물과 1층 약국 외관"></figure>
-      <figure class="photo"><img src="a/interior2.webp" alt="세라퓨닌 약국 내부와 처방 카운터"></figure>
-      <figure class="photo"><img src="a/rumicut.webp" alt="머랭 쿠키 약병"></figure>
-      <figure class="photo wide"><img src="a/showcase.webp" alt="처방 디저트 쇼케이스" style="object-position:50% 40%"></figure>
     </div>
   </section>
 </div>
@@ -1724,9 +1851,9 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <h2 class="rd-t rvx"><img src="a/x_t_approach.webp" alt="Scientific APPROACH" style="--tw:757"></h2>
     <p class="rd-kh rvx">기억 속에 숨겨진 감정을 발견하고, 분리하고, 새로운 가능성으로 전환합니다.</p>
     <p class="rd-b rvx"><img class="rd-ilogo" src="a/logo_word.webp" alt="SERAPUNIN">의 연구는 기억을 떠올릴 때 나타나는 감정 반응에서 출발합니다. <br>하나의 기억에 얽힌 여러 감정의 특성을 분석하고, 각각의 성분을 구분하여 새로운 치료 물질로 개발합니다.</p>
-    <div class="rd-step s1 rvx"><img class="rd-en" src="a/x_t_discovery.webp" alt="Discovery" style="--tw:219"><h3 class="rd-sk">감정의 고유한 <br>반응을 포착합니다.</h3><p class="rd-b">세로토닌과 기분 변화의 관계를 연구하던 중, 하나의 기억에도 여러 감정이 동시에 반응한다는 사실에 주목했습니다. <br>연구진은 감정마다 고유한 반응 패턴이 나타난다는 점을 발견하고, 이를 구분하는 감정 추출 기술의 기반을 마련했습니다.</p><img class="rd-g g1" src="a/x_g_discovery.webp" alt="" aria-hidden="true"></div>
-    <div class="rd-step s2 rvx"><img class="rd-g g2" src="a/x_g_separation.webp" alt="" aria-hidden="true"><h3 class="rd-sk">기억에 얽힌 <br>감정 성분을 분리합니다.</h3><img class="rd-en" src="a/x_t_separation.webp" alt="Separation" style="--tw:243"><p class="rd-b">하나의 기억에 공포, 슬픔, 죄책감 등 여러 감정이 혼합되어 있다면, 이를 추출하고 각각의 특성에 따라 분리합니다. <br>이 과정에서 감정의 조합과 비중을 담은 추출액과 치료에 활용할 수 있는 유효 성분을 구분합니다.</p></div>
-    <div class="rd-step s3 rvx"><img class="rd-en" src="a/x_t_crystal.webp" alt="Crystallization" style="--tw:331"><h3 class="rd-sk">감정 추출의 결과를 <br>결정으로 완성합니다.</h3><p class="rd-b">분리 과정을 거친 유효 성분은 회수와 정제 과정을 통해 푸른 결정으로 완성됩니다. <br>세라퓨닌 블루라 명명된 이 결정은 첫 처방약의 핵심 원료이자, 감정 연구의 성과를 상징하는 물질입니다.</p><img class="rd-g g3" src="a/x_g_crystal.webp" alt="" aria-hidden="true"></div>
+    <div class="rd-step s1 rvx"><img class="rd-en" src="a/x_t_discovery.webp" alt="Discovery" style="--tw:219"><h3 class="rd-sk rd-ic"><span class="sr">감정의 고유한 반응을 포착합니다.</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="28" cy="28" r="15"/><path pathLength="1" d="M39 39 L52 52"/><path class="ic-f" d="M28 18 Q29 27 38 28 Q29 29 28 38 Q27 29 18 28 Q27 27 28 18Z"/></g></svg></h3><p class="rd-b">세로토닌과 기분 변화의 관계를 연구하던 중, 하나의 기억에도 여러 감정이 동시에 반응한다는 사실에 주목했습니다. <br>연구진은 감정마다 고유한 반응 패턴이 나타난다는 점을 발견하고, 이를 구분하는 감정 추출 기술의 기반을 마련했습니다.</p><img class="rd-g g1" src="a/x_g_discovery.webp" alt="" aria-hidden="true"></div>
+    <div class="rd-step s2 rvx"><img class="rd-g g2" src="a/x_g_separation.webp" alt="" aria-hidden="true"><h3 class="rd-sk rd-ic"><span class="sr">기억에 얽힌 감정 성분을 분리합니다.</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="14" cy="32" r="7"/><path pathLength="1" d="M21 32 C30 32 30 16 40 16 M21 32 L40 32 M21 32 C30 32 30 48 40 48"/><circle class="ic-f" cx="47" cy="16" r="5"/><circle pathLength="1" cx="47" cy="32" r="5"/><circle class="ic-f ic-l" cx="47" cy="48" r="5"/></g></svg></h3><img class="rd-en" src="a/x_t_separation.webp" alt="Separation" style="--tw:243"><p class="rd-b">하나의 기억에 공포, 슬픔, 죄책감 등 여러 감정이 혼합되어 있다면, 이를 추출하고 각각의 특성에 따라 분리합니다. <br>이 과정에서 감정의 조합과 비중을 담은 추출액과 치료에 활용할 수 있는 유효 성분을 구분합니다.</p></div>
+    <div class="rd-step s3 rvx"><img class="rd-en" src="a/x_t_crystal.webp" alt="Crystallization" style="--tw:331"><h3 class="rd-sk rd-ic"><span class="sr">감정 추출의 결과를 결정으로 완성합니다.</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M32 8 L52 20 L52 44 L32 56 L12 44 L12 20 Z"/><path pathLength="1" d="M12 20 L32 32 L52 20 M32 32 L32 56"/><path class="ic-f" d="M32 22 Q33 31 42 32 Q33 33 32 42 Q31 33 22 32 Q31 31 32 22Z"/></g></svg></h3><p class="rd-b">분리 과정을 거친 유효 성분은 회수와 정제 과정을 통해 푸른 결정으로 완성됩니다. <br>세라퓨닌 블루라 명명된 이 결정은 첫 처방약의 핵심 원료이자, 감정 연구의 성과를 상징하는 물질입니다.</p><img class="rd-g g3" src="a/x_g_crystal.webp" alt="" aria-hidden="true"></div>
   </section>
   <div class="rd-band"><p lang="en">Discovery, Separation, Crystallization</p></div>
   <section class="rd-core" id="extract">
@@ -1755,9 +1882,13 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <img class="rd-mark" src="a/x_rd_mark.webp" alt="" aria-hidden="true" data-par=".06">
     <h2 class="rd-t rvx"><img src="a/x_t_areas.webp" alt="Research AREAS" style="--tw:453"></h2>
     <p class="rd-b rvx">세라퓨닌은 기억과 연결된 감정 반응이 일상과 심리에 미치는 영향을 연구합니다. <br>특히 특정 기억이 반복적으로 부정적인 감정을 유발하는 현상에 주목하며, 감정의 발생 원인과 반응 양상을 분석해 새로운 치료 가능성을 탐색합니다.</p>
-    <div class="rd-ar rvx"><h3><img src="a/x_t_phobia.webp" alt="PHOBIA" style="--tw:185"><span>특정 대상과 상황에 대한 과도한 공포 반응</span></h3><p class="rd-b">특정 대상이나 상황을 마주할 때, 실제 위험보다 훨씬 큰 공포가 일어날 수 있습니다. <br>세라퓨닌은 그 공포가 처음 생겨난 기억과 감정이 어떻게 연결되어 있는지 분석합니다. <br>대상을 피하게 만드는 과도한 공포 반응의 강도를 낮추는 연구를 진행합니다.</p></div>
-    <div class="rd-ar rvx"><h3><img src="a/x_t_depression.webp" alt="DEPRESSION" style="--tw:292"><span>부정적인 감정의 지속과 정서적 균형의 저하</span></h3><p class="rd-b">부정적인 감정이 오래 이어지면, 일상의 즐거움을 느끼는 힘이 서서히 약해질 수 있습니다. <br>세라퓨닌은 특정 기억이 반복될 때 정서적 균형이 무너지는 과정에 주목합니다. <br>감정의 진폭을 안정시키고, 긍정적인 감정을 다시 느낄 수 있도록 돕는 연구를 진행합니다.</p></div>
-    <div class="rd-ar rvx"><h3><img src="a/x_t_trauma.webp" alt="TRAUMA" style="--tw:204"><span>외상 기억에 반복적으로 결합되는 공포와 불안</span></h3><p class="rd-b">외상 경험은 시간이 지난 뒤에도 특정 기억이나 상황을 통해 강한 공포와 불안을 불러일으킬 수 있습니다. <br>세라퓨닌은 외상 기억이 반복적으로 떠오르는 과정에서 나타나는 감정 반응과 그 강도에 주목합니다. <br>기억 자체를 지우는 것이 아니라, 기억을 떠올릴 때 동반되는 과도한 공포와 불안을 완화하는 연구를 진행합니다.</p></div>
+    <div class="rd-dg rvx" role="table" aria-label="세라퓨닌 연구 분야 비교">
+      <div class="dg-rows" role="rowgroup" aria-hidden="true"><span></span><span>대상</span><span>연구 초점</span><span>목표</span></div>
+      <article class="dg-col n1" role="rowgroup"><header class="dg-node" role="row"><span class="dg-ring" aria-hidden="true"></span><img src="a/x_t_phobia.webp" alt="PHOBIA" style="--tw:185" role="columnheader"><p>특정 대상과 상황에 대한 과도한 공포 반응</p></header><div class="dg-cell" role="row"><b role="rowheader">대상</b><span role="cell">특정 대상 · 상황</span></div><div class="dg-cell" role="row"><b role="rowheader">연구 초점</b><span role="cell">공포가 처음 생긴 기억과 감정의 연결</span></div><div class="dg-cell" role="row"><b role="rowheader">목표</b><span role="cell">회피를 부르는 공포 반응의 강도 낮추기</span></div></article>
+      <article class="dg-col n2" role="rowgroup"><header class="dg-node" role="row"><span class="dg-ring" aria-hidden="true"></span><img src="a/x_t_depression.webp" alt="DEPRESSION" style="--tw:292" role="columnheader"><p>부정적인 감정의 지속과 정서적 균형의 저하</p></header><div class="dg-cell" role="row"><b role="rowheader">대상</b><span role="cell">오래 이어지는 부정 감정</span></div><div class="dg-cell" role="row"><b role="rowheader">연구 초점</b><span role="cell">기억이 반복될 때 정서 균형이 무너지는 과정</span></div><div class="dg-cell" role="row"><b role="rowheader">목표</b><span role="cell">감정 진폭을 안정시키고 긍정 감정 회복</span></div></article>
+      <article class="dg-col n3" role="rowgroup"><header class="dg-node" role="row"><span class="dg-ring" aria-hidden="true"></span><img src="a/x_t_trauma.webp" alt="TRAUMA" style="--tw:204" role="columnheader"><p>외상 기억에 반복적으로 결합되는 공포와 불안</p></header><div class="dg-cell" role="row"><b role="rowheader">대상</b><span role="cell">외상 기억 · 그 기억을 부르는 상황</span></div><div class="dg-cell" role="row"><b role="rowheader">연구 초점</b><span role="cell">기억이 떠오를 때의 감정 반응과 강도</span></div><div class="dg-cell" role="row"><b role="rowheader">목표</b><span role="cell">기억은 그대로, 과도한 공포 · 불안 완화</span></div></article>
+      <svg class="dg-link" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 H1000" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" fill="none" vector-effect="non-scaling-stroke"/></svg>
+    </div>
     <img class="rd-blister rvx" src="a/x_rd_blister.webp" alt="세라퓨닌 상자와 블루 별사탕 블리스터 포장">
   </section>
 </div>
@@ -1810,7 +1941,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
           <span class="pk-num" id="pkNum">03</span>
           <h3 id="pkT"></h3>
           <p id="pkD"></p>
-          <div class="pk-nav"><button type="button" id="pkPrev"><span>PREV</span><i>‹</i></button><button type="button" id="pkNext"><span>NEXT</span><i>›</i></button></div>
+          <p class="pk-hint" aria-hidden="true">← 드래그하거나 눌러서 넘겨 보세요 →</p>
         </div>
       </div>
     </div>
@@ -1819,6 +1950,89 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <div class="wrap">
       <h2>자주 묻는 질문</h2>
       <div class="faq" id="faq"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- PRESCRIBE -->
+<div class="page" data-page="prescribe">
+  <section class="band ph ph-rxp"><div class="phimg" aria-hidden="true"></div><div class="wrap">
+    <ol class="crumb"><li><a href="#home">홈</a></li><li>처방 받기</li></ol>
+    <h1>처방 받기<span class="en">Get a Prescription</span></h1>
+    <p>18가지 질문에 답하면 지금의 감정에 맞는 디저트형 처방약을 찾아 드려요. <br>처방전을 받은 뒤 방문 상담을 신청하면 상담사 · 연구원이 직접 전해 드려요.</p>
+  </div></section>
+  <section class="band" id="rxSteps">
+    <div class="wrap">
+      <ol class="rxs">
+        <li><span class="rxs-n">01</span><h3>온라인 문진</h3><p>지금의 감정 · 반복되는 생각 · 직접 쓰는 이야기까지 18문항에 답해요. 10분 정도 걸려요.</p></li>
+        <li><span class="rxs-n">02</span><h3>처방전 발급</h3><p>답변을 분석해 메인 처방과 보조 처방, 감정 프로필과 복용 안내가 담긴 처방전을 바로 드려요.</p></li>
+        <li><span class="rxs-n">03</span><h3>방문 상담</h3><p>주소와 희망 시간을 적으면 담당 상담사 · 연구원이 배정되어 처방약을 전하고 복용법을 안내해요.</p></li>
+      </ol>
+      <div class="rxs-cta"><a class="btn solid" href="#rx">문진 시작하기</a><a class="btn" href="#guide">처방 절차 자세히</a></div>
+      <div class="rxs-me" id="rxpMe"></div>
+      <p class="rxs-note">이 문진은 의학적 진단이 아니에요. 마음이 많이 힘들다면 자살예방상담전화 109, 정신건강위기상담 1577-0199로 바로 연락해 주세요.</p>
+    </div>
+  </section>
+</div>
+
+<!-- STORES -->
+<div class="page" data-page="stores">
+  <section class="band ph ph-store"><div class="phimg" aria-hidden="true"></div><div class="wrap">
+    <ol class="crumb"><li><a href="#home">홈</a></li><li>판매약국 찾기</li></ol>
+    <h1>판매약국 찾기<span class="en">Find a Pharmacy</span></h1>
+    <p>세라퓨닌 처방약은 전국 세라퓨닌 약국에서 받을 수 있어요. <br>본사는 약국과 연구소가 함께 있고, 분점은 약국으로 운영해요.</p>
+  </div></section>
+  <section class="band" id="storeFind">
+    <div class="wrap">
+      <form class="sf-q" id="sfForm" role="search">
+        <label class="sr" for="sfAddr">우리 집 주소</label>
+        <input id="sfAddr" type="text" placeholder="우리 집 주소를 입력하세요 (예: 서울 마포구 동교로)" autocomplete="street-address">
+        <button type="submit" class="btn solid">가까운 약국 찾기</button>
+        <button type="button" class="btn" id="sfGeo">내 위치로 찾기</button>
+      </form>
+      <p class="sf-note" id="sfNote" aria-live="polite">주소를 넣으면 가까운 약국부터 보여 드려요.</p>
+      <div class="filt sf-filt" id="sfFilt" role="group" aria-label="지역으로 보기"></div>
+      <div class="sf-body">
+        <div class="sf-map"><iframe id="sfMap" title="선택한 세라퓨닌 약국 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="sf-sel" id="sfSel"></div></div>
+        <ul class="sf-list" id="sfList"></ul>
+      </div>
+      <p class="sf-fic">세라퓨닌은 가상의 브랜드예요. 점포와 주소는 프로젝트용 예시예요.</p>
+    </div>
+  </section>
+  <section class="band ax-visit" id="storeHQ">
+    <div class="wrap storeint">
+      <h2>본사 약국 · 연구소</h2><p class="lead">세라퓨닌 본사에는 약국과 연구소가 함께 있어요. 상담사 · 연구원이 처방전을 확인하고, 구급상자 모양의 상자에 담아 건네 드려요. 온라인 문진을 미리 마치고 오시면 더 빨리 받으실 수 있어요.</p>
+    </div>
+    <div class="wrap mapcard">
+      <a class="mapfig" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener" aria-label="Google 지도에서 세라퓨닌 테이크아웃 약국 위치 열기 (새 창)">
+        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="420" fill="#E8ECF7"/>
+          <g fill="#F7F8FC"><rect x="30" y="30" width="190" height="120" rx="10"/><rect x="250" y="20" width="170" height="90" rx="10"/><rect x="560" y="30" width="210" height="110" rx="10"/><rect x="40" y="250" width="160" height="140" rx="10"/><rect x="470" y="270" width="140" height="120" rx="10"/><rect x="640" y="250" width="140" height="150" rx="10"/></g>
+          <path d="M250 150 h170 v80 h-170z" fill="#DCEFD9"/><text x="335" y="196" text-anchor="middle" font-size="15" fill="#5d7b5a" font-family="Noto Sans KR">공원</text>
+          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#fff" stroke-width="34" fill="none"/>
+          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#C9D3F5" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+          <path d="M455 -20 L 430 440" stroke="#fff" stroke-width="22" fill="none"/>
+          <path d="M235 -20 L 225 440" stroke="#fff" stroke-width="14" fill="none"/>
+          <path d="M630 -20 L 625 440" stroke="#fff" stroke-width="14" fill="none"/>
+          <text x="120" y="258" font-size="17" font-weight="700" fill="#6b7290" font-family="Noto Sans KR">중앙로</text>
+          <g transform="translate(540 165)"><ellipse cx="0" cy="62" rx="26" ry="7" fill="rgba(14,20,51,.18)"/><path d="M0 60 C -8 40,-38 24,-38 -4 A38 38 0 1 1 38 -4 C 38 24, 8 40, 0 60Z" fill="#013DFD"/><circle cx="0" cy="-6" r="26" fill="#fff"/><image href="a/sym.webp" x="-20" y="-26" width="40" height="40"/></g>
+          <g transform="translate(486 112)"><rect x="-224" y="-20" width="224" height="40" rx="20" fill="#0E1433"/><text x="-112" y="6" text-anchor="middle" font-size="16" fill="#fff" font-family="Noto Sans KR" font-weight="700">세라퓨닌 테이크아웃 약국</text></g>
+        </svg>
+        <span class="mapbadge">약도 · 누르면 Google 지도가 열려요 ↗</span>
+      </a>
+      <div class="mapinfo">
+        <h3>오시는 길</h3>
+        <dl class="info"><dt>주소</dt><dd>경기 안성시 중앙로 327</dd><dt>운영 시간</dt><dd>매일 11:00 – 20:00</dd><dt>전화</dt><dd>031-1234-5678</dd><dt>이메일</dt><dd>hello@serapunin.com</dd></dl>
+        <div class="mapbtns"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">길찾기 ↗</a></div>
+        <p class="mapnote">그림은 약도예요. 정확한 위치는 Google 지도에서 확인해 주세요.</p>
+      </div>
+    </div>
+    <div class="wrap sgrid">
+      <figure class="photo tall"><img src="a/exterior2.webp" alt="세라퓨닌 본사 건물과 1층 약국 외관"></figure>
+      <figure class="photo"><img src="a/interior2.webp" alt="세라퓨닌 약국 내부와 처방 카운터"></figure>
+      <figure class="photo"><img src="a/rumicut.webp" alt="머랭 쿠키 약병"></figure>
+      <figure class="photo wide"><img src="a/showcase.webp" alt="처방 디저트 쇼케이스" style="object-position:50% 40%"></figure>
     </div>
   </section>
 </div>
@@ -1964,6 +2178,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <a href="#research">연구개발</a>
       <a href="#products">의약품</a>
       <a href="#guide">처방 안내</a>
+      <a href="#stores">판매약국 찾기</a>
       <a href="#newsH">소식</a>
       <a class="b" href="#rx">처방 받기</a>
     </nav>
@@ -1978,7 +2193,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
         <div class="ft-rel">
           <button type="button" id="relBtn" aria-expanded="false" aria-controls="relList">관련 사이트<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
           <ul id="relList" hidden>
-            <li><a href="#storeS">세라퓨닌 테이크아웃 약국</a></li>
+            <li><a href="#stores">판매약국 찾기</a></li>
             <li><a href="#rx">온라인 처방 받기</a></li>
             <li><a href="https://www.instagram.com/serapunin_official/" target="_blank" rel="noopener">공식 인스타그램 ↗</a></li>
             <li><a href="https://www.youtube.com/@SERAPUNIN" target="_blank" rel="noopener">공식 유튜브 ↗</a></li>
@@ -2034,13 +2249,15 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGES=[
- {id:'about',kr:'회사소개',en:'About',sub:[['Who We Are','about','who'],['우리의 이야기','about','ourstory'],['철학','about','vision'],['브랜드 아이덴티티','about','ci'],['오시는 길','about','storeS']]},
+ {id:'about',kr:'회사소개',en:'About',sub:[['Who We Are','about','who'],['우리의 이야기','about','ourstory'],['철학','about','vision'],['브랜드 아이덴티티','about','ci'],['브랜드 컬러','about','biPal']]},
  {id:'research',kr:'연구개발',en:'R&D',sub:[['과학적 접근','research','approach'],['감정 추출 기술','research','extract'],['세라퓨닌 블루 결정','research','blue'],['연구 분야','research','areas']]},
  {id:'products',kr:'의약품',en:'Products',sub:[['전체 제품','products','',''],['불안 완화','products','','anx'],['기억·공포 반응','products','','mem'],['반복 사고·자책','products','','rum'],['정서 균형','products','','bal'],['긍정 정서 회복','products','','pos']]},
- {id:'guide',kr:'처방 안내',en:'Guide',sub:[['처방 절차','guide','flowS'],['포장 구성','guide','packS'],['자주 묻는 질문','guide','faqS']]}];
+ {id:'guide',kr:'처방 안내',en:'Guide',sub:[['처방 절차','guide','flowS'],['포장 구성','guide','packS'],['자주 묻는 질문','guide','faqS']]},
+ {id:'prescribe',kr:'처방 받기',en:'Prescription',sub:[['처방 받는 방법','prescribe','rxSteps'],['온라인 문진 시작','rx','']]},
+ {id:'stores',kr:'판매약국 찾기',en:'Stores',sub:[['가까운 약국 찾기','stores','storeFind'],['본사 약국 · 연구소','stores','storeHQ']]}];
 const G={anx:'불안 완화',mem:'기억·공포 반응',rum:'반복 사고·자책',bal:'정서 균형',pos:'긍정 정서 회복'};
 const P=[
  {id:'ATARAXIA',kr:'아타락시아',form:'블루 체리 컵케이크',img:'ataraxia',g:'anx',cls:'심리 평정 회복제',sum:'공포와 불안이 갑자기 높아졌을 때 흔들린 마음을 가라앉혀요.',ety:'불안이나 마음의 동요가 없는 평온한 상태를 뜻하는 고대 그리스 철학 용어 Ataraxia(ἀταραξία)에서 따왔어요.',eff:'외부 자극이나 특정 기억 때문에 공포와 불안이 급격히 커졌을 때, 감정의 동요를 가라앉히고 마음의 평정을 되찾도록 도와요.'},
@@ -2103,7 +2320,7 @@ const FAQ=[
  ['처방전 없이도 제품을 받을 수 있나요?','세라퓨닌 제품은 처방에 따라 조제돼요. 온라인 문진을 마치거나 매장에서 상담을 받으면 처방전이 발급돼요.'],
  ['온라인 ‘처방 받기’ 결과만으로 바로 받을 수 있나요?','온라인 문진을 마치면 처방전이 발급되고, 같은 화면에서 바로 방문 상담을 신청할 수 있어요. 담당 상담사 · 연구원이 결과를 함께 확인한 뒤 처방약을 전해 드려요. 매장에 직접 오셔도 괜찮아요.'],
  ['디저트 형태여도 효과가 같나요?','모양만 디저트일 뿐, 처방에 맞춘 세라퓨닌 블루 유효 성분이 그대로 담겨 있어요. 알약이 어렵거나 약 맛이 부담스러운 분도 편하게 드실 수 있게 만들었어요.'],
- ['어떻게 보관하나요?','크림이 들어간 컵케이크·에클레어·마카롱·케이크는 냉장 보관하고 당일에 드세요. 별사탕, 머랭 쿠키, 캔디, 초콜릿은 직사광선을 피해 서늘한 곳에 두세요.'],
+ ['어떻게 보관하나요?','제형에 따라 세 가지로 나누어 보관해요.<br><br>· <b>냉장 보관 · 받은 날 복용</b> — 크림이나 필링이 든 제형이에요. ATARAXIA · LIMBIX(컵케이크), ANXIOLIN · EUTHYMIN(에클레어), CORTEXIN · AMYGLIN(마카롱), AFFECTRA(레이어 케이크)는 받자마자 냉장고(0~10℃)에 넣고 당일 안에 드세요.<br>· <b>실온 보관</b> — 수분이 적은 제형이에요. HEDONIN(별사탕), RUMICUT(머랭 쿠키), ANXIOLIX(캔디)는 직사광선과 습기를 피해 서늘한 곳(15~25℃)에 밀봉해 두세요.<br>· <b>서늘한 곳 · 고온 주의</b> — VALENCIN(마블 초콜릿)은 25℃가 넘으면 녹을 수 있어 여름철에는 냉장 보관을 권해요.<br><br>약포지를 연 뒤에는 바로 드시고, 남은 분량은 다시 밀봉해 주세요. 처방약마다 보관 기간이 조금씩 다르니, 정확한 내용은 <b>담당 상담사의 설명</b>과 약포지에 적힌 안내를 참고해 주세요.'],
  ['집으로 받아 볼 수도 있나요?','처방약은 택배로 보내지 않아요. 처방 화면이나 마이페이지에서 방문 상담을 신청하면, 담당 상담사 · 연구원이 직접 찾아가 본인 확인과 복약 상담을 마친 뒤 전해 드려요.'],
  ['포장은 어떻게 되어 있나요?','1회분씩 약포지에 담아 처방 번호와 복용 안내를 적고, 처방전과 함께 구급상자 모양의 상자에 넣어 블루 별사탕 씰로 봉인해 드려요.']];
 const FLOW_P=[`<rect class="b" x="40" y="14" width="40" height="72" rx="9" fill="#013DFD"/><g class="b" fill="#F0EEE9"><circle cx="50" cy="34" r="3"/><rect x="57" y="32" width="15" height="4" rx="2"/><circle cx="50" cy="48" r="3"/><rect x="57" y="46" width="12" height="4" rx="2"/><circle cx="50" cy="62" r="3"/><rect x="57" y="60" width="15" height="4" rx="2"/><rect x="54" y="76" width="12" height="2.5" rx="1.2"/></g><path d="M86 24h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-6l-6 6v-6h-8z" fill="#CFD6F5"/>`,`<rect x="24" y="12" width="52" height="68" rx="4" fill="#CFD6F5"/><g fill="#F0EEE9"><rect x="32" y="22" width="22" height="4" rx="2"/><rect x="32" y="33" width="34" height="3" rx="1.5"/><rect x="32" y="41" width="28" height="3" rx="1.5"/><rect x="32" y="49" width="31" height="3" rx="1.5"/></g><g class="b"><circle cx="78" cy="66" r="20" fill="#013DFD"/><path d="M78 52l3.2 10.8L92 66l-10.8 3.2L78 80l-3.2-10.8L64 66l10.8-3.2z" fill="#F0EEE9"/></g>`,`<ellipse cx="60" cy="84" rx="30" ry="6" fill="#CFD6F5"/><g class="b"><path d="M60 10c-15 0-26 11-26 25 0 19 26 45 26 45s26-26 26-45c0-14-11-25-26-25z" fill="#013DFD"/><circle cx="60" cy="35" r="10" fill="#F0EEE9"/></g>`,`<ellipse cx="60" cy="86" rx="34" ry="5" fill="#CFD6F5"/><g class="b"><path d="M48 38v-7a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v7h-6v-5H54v5z" fill="#013DFD"/><rect x="28" y="38" width="64" height="44" rx="7" fill="#013DFD"/><path d="M60 48l3.4 9.6L73 61l-9.6 3.4L60 74l-3.4-9.6L47 61l9.6-3.4z" fill="#F0EEE9"/></g>`];
@@ -2185,11 +2402,92 @@ const news=n=>{const plain=n[2].replace(/<[^>]+>/g,''),en=/^[\x00-\x7F‘’]+$/
  box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);box.addEventListener('focusin',()=>hold=true);box.addEventListener('focusout',()=>hold=false);
  addEventListener('resize',()=>{tr.style.transition='none';tr.style.transform=`translateX(${-i*step()}px)`})}
 
-$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+{const pal=$('#biPal');if(pal){const fl=pal.querySelector('.bi-flood');const cards=[...pal.querySelectorAll('.bi-card')];
+ const go=c=>{const r=pal.getBoundingClientRect(),b=c.getBoundingClientRect();pal.style.setProperty('--fx',(b.left+b.width/2-r.left)+'px');pal.style.setProperty('--fy',(b.top+b.height/2-r.top)+'px');
+  pal.style.setProperty('--fc',c.dataset.c);
+  pal.dataset.k=c.dataset.k;pal.classList.add('flood');pal.classList.toggle('fl-blue',c.dataset.k==='blue');pal.classList.toggle('fl-white',c.dataset.k==='white');cards.forEach(x=>x.classList.toggle('on',x===c))};
+ const off=()=>{pal.classList.remove('flood','fl-blue','fl-white');cards.forEach(x=>x.classList.remove('on'))};
+ cards.forEach(c=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(c)});c.addEventListener('focus',()=>go(c));c.addEventListener('click',()=>{c.classList.contains('on')?off():go(c)})});
+ pal.querySelector('.bi-cards').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
+ cards.forEach(c=>c.addEventListener('blur',()=>setTimeout(()=>{if(!pal.contains(document.activeElement))off()},0)))}}
+
+/* ===== 판매약국 찾기 ===== */
+const STORES=[
+ {id:'hq',name:'세라퓨닌 본사 · 안성',hq:1,r:'경기',addr:'경기 안성시 중앙로 327',tel:'031-1234-5678',hours:'매일 11:00 – 20:00',lat:37.0079,lng:127.2797},
+ {id:'gangnam',name:'강남점',r:'서울',addr:'서울 강남구 테헤란로 152',tel:'02-555-0152',hours:'평일 10:00 – 21:00 · 주말 11:00 – 19:00',lat:37.5003,lng:127.0366},
+ {id:'seongsu',name:'성수점',r:'서울',addr:'서울 성동구 연무장길 41',tel:'02-466-0041',hours:'매일 11:00 – 21:00',lat:37.5432,lng:127.0563},
+ {id:'yeonnam',name:'연남점',r:'서울',addr:'서울 마포구 동교로 263',tel:'02-332-0263',hours:'매일 11:00 – 21:00',lat:37.5622,lng:126.9254},
+ {id:'songdo',name:'인천 송도점',r:'인천',addr:'인천 연수구 컨벤시아대로 165',tel:'032-830-0165',hours:'매일 10:30 – 20:30',lat:37.3895,lng:126.6431},
+ {id:'gwanggyo',name:'수원 광교점',r:'경기',addr:'경기 수원시 영통구 광교중앙로 140',tel:'031-215-0140',hours:'매일 10:30 – 20:30',lat:37.2884,lng:127.0506},
+ {id:'pangyo',name:'성남 판교점',r:'경기',addr:'경기 성남시 분당구 판교역로 166',tel:'031-707-0166',hours:'평일 10:00 – 20:00 · 주말 11:00 – 18:00',lat:37.3952,lng:127.1112},
+ {id:'cheonan',name:'천안점',r:'충청',addr:'충남 천안시 동남구 만남로 43',tel:'041-551-0043',hours:'매일 11:00 – 20:00',lat:36.8193,lng:127.1562},
+ {id:'cheongju',name:'청주점',r:'충청',addr:'충북 청주시 상당구 상당로 69',tel:'043-222-0069',hours:'매일 11:00 – 20:00',lat:36.6352,lng:127.4893},
+ {id:'sejong',name:'세종점',r:'세종',addr:'세종 한누리대로 2130',tel:'044-862-2130',hours:'매일 11:00 – 20:00',lat:36.4801,lng:127.2891},
+ {id:'dunsan',name:'대전 둔산점',r:'대전',addr:'대전 서구 둔산로 100',tel:'042-471-0100',hours:'매일 10:30 – 20:30',lat:36.3512,lng:127.3851},
+ {id:'gangneung',name:'강릉점',r:'강원',addr:'강원 강릉시 경강로 2100',tel:'033-641-2100',hours:'매일 11:00 – 19:00',lat:37.7562,lng:128.8961},
+ {id:'jeonju',name:'전주점',r:'호남',addr:'전북 전주시 완산구 팔달로 230',tel:'063-282-0230',hours:'매일 11:00 – 20:00',lat:35.8201,lng:127.1471},
+ {id:'gwangju',name:'광주 상무점',r:'호남',addr:'광주 서구 상무중앙로 110',tel:'062-371-0110',hours:'매일 10:30 – 20:30',lat:35.1523,lng:126.8512},
+ {id:'daegu',name:'대구 동성로점',r:'영남',addr:'대구 중구 동성로 30',tel:'053-421-0030',hours:'매일 11:00 – 21:00',lat:35.8692,lng:128.5961},
+ {id:'seomyeon',name:'부산 서면점',r:'영남',addr:'부산 부산진구 중앙대로 692',tel:'051-802-0692',hours:'매일 11:00 – 21:00',lat:35.1581,lng:129.0601},
+ {id:'jeju',name:'제주점',r:'제주',addr:'제주 제주시 노연로 80',tel:'064-711-0080',hours:'매일 11:00 – 19:00',lat:33.4881,lng:126.4891}];
+/* 주소 첫 단어(시 · 구)로 대략의 위치를 잡아요 */
+const PLACE=[['서울 강남',37.4979,127.0276],['서울 서초',37.4837,127.0324],['서울 송파',37.5145,127.1059],['서울 강동',37.5301,127.1238],['서울 성동',37.5634,127.0369],['서울 광진',37.5385,127.0823],['서울 마포',37.5663,126.9019],['서울 서대문',37.5791,126.9368],['서울 은평',37.6027,126.9291],['서울 종로',37.5735,126.9790],['서울 중구',37.5641,126.9979],['서울 용산',37.5326,126.9905],['서울 영등포',37.5264,126.8962],['서울 강서',37.5509,126.8495],['서울 양천',37.5170,126.8665],['서울 구로',37.4954,126.8874],['서울 금천',37.4569,126.8955],['서울 관악',37.4784,126.9516],['서울 동작',37.5124,126.9393],['서울 노원',37.6542,127.0568],['서울 도봉',37.6688,127.0471],['서울 강북',37.6396,127.0257],['서울 성북',37.5894,127.0167],['서울 동대문',37.5744,127.0400],['서울 중랑',37.6063,127.0926],
+ ['수원',37.2636,127.0286],['성남',37.4200,127.1267],['고양',37.6584,126.8320],['용인',37.2411,127.1776],['부천',37.5034,126.7660],['안산',37.3219,126.8309],['안양',37.3943,126.9568],['남양주',37.6360,127.2165],['화성',37.1995,126.8312],['평택',36.9921,127.1129],['의정부',37.7381,127.0337],['시흥',37.3800,126.8029],['파주',37.7600,126.7800],['김포',37.6153,126.7156],['광명',37.4786,126.8646],['하남',37.5393,127.2148],['오산',37.1499,127.0775],['이천',37.2720,127.4350],['안성',37.0080,127.2797],['구리',37.5943,127.1296],['군포',37.3617,126.9352],['의왕',37.3447,126.9683],['과천',37.4292,126.9876],['양주',37.7853,127.0459],['포천',37.8949,127.2003],
+ ['인천',37.4563,126.7052],['대전',36.3504,127.3845],['세종',36.4800,127.2890],['천안',36.8151,127.1139],['아산',36.7898,127.0020],['청주',36.6424,127.4890],['충주',36.9910,127.9259],['공주',36.4465,127.1190],['서산',36.7845,126.4503],['당진',36.8899,126.6459],
+ ['부산',35.1796,129.0756],['대구',35.8714,128.6014],['울산',35.5384,129.3114],['광주',35.1595,126.8526],['포항',36.0190,129.3435],['경주',35.8562,129.2247],['창원',35.2280,128.6811],['김해',35.2285,128.8894],['진주',35.1800,128.1076],['구미',36.1195,128.3446],['안동',36.5684,128.7294],
+ ['전주',35.8242,127.1480],['익산',35.9483,126.9576],['군산',35.9676,126.7366],['목포',34.8118,126.3922],['여수',34.7604,127.6622],['순천',34.9506,127.4872],
+ ['춘천',37.8813,127.7298],['원주',37.3422,127.9202],['강릉',37.7519,128.8761],['속초',38.2070,128.5918],['제주',33.4996,126.5312],['서귀포',33.2541,126.5600],
+ ['서울',37.5665,126.9780],['경기',37.2752,127.0095],['충북',36.6357,127.4917],['충남',36.6588,126.6728],['전북',35.8203,127.1088],['전남',34.8161,126.4629],['경북',36.5760,128.5056],['경남',35.2383,128.6924],['강원',37.8228,128.1555]];
+const geoOf=a=>{const t=(a||'').replace(/특별시|광역시|특별자치시|특별자치도|도(?=\s)/g,'').replace(/\s+/g,' ').trim();
+ for(const [k,la,ln] of PLACE){const ks=k.split(' ');if(ks.every(w=>t.includes(w)))return{lat:la,lng:ln,label:k}}return null};
+const kmOf=(a,b)=>{const R=6371,d=x=>x*Math.PI/180,dLa=d(b.lat-a.lat),dLn=d(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(d(a.lat))*Math.cos(d(b.lat))*Math.sin(dLn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const fmtKm=k=>sfFrom&&sfFrom.approx?'약 '+Math.max(1,Math.round(k))+'km':k<1?Math.round(k*1000)+'m':k<10?k.toFixed(1)+'km':Math.round(k)+'km';
+let sfFrom=null,sfReg='전체',sfPick='hq',sfInit=false;
+const SF_REG=['전체','본사','서울','경기','인천','충청','대전','세종','강원','호남','영남','제주'];
+const mapSrc=st=>'https://maps.google.com/maps?q='+encodeURIComponent(st.addr)+'&z=15&hl=ko&output=embed';
+function renderStores(){
+ if(!sfInit){sfInit=true;
+  $('#sfFilt').innerHTML=SF_REG.map(r=>`<button type="button" data-r="${r}" class="${r===sfReg?'on':''}" aria-pressed="${r===sfReg}">${r}</button>`).join('');
+  $('#sfFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sfReg=b.dataset.r;$$('#sfFilt button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});drawStores()});
+  $('#sfForm').addEventListener('submit',e=>{e.preventDefault();const a=$('#sfAddr').value.trim();if(!a){$('#sfNote').textContent='주소를 입력해 주세요.';return}
+   const g=geoOf(a);if(!g){$('#sfNote').textContent='주소를 찾지 못했어요. 시 · 구 이름부터 적어 주세요. (예: 대전 서구 둔산로)';return}
+   sfFrom={...g,label:a,approx:1};sfReg='전체';$$('#sfFilt button').forEach(x=>{const on=x.dataset.r==='전체';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+   try{localStorage.setItem('spn_home',a)}catch(_){}drawStores(true)});
+  $('#sfGeo').addEventListener('click',()=>{if(!navigator.geolocation){$('#sfNote').textContent='이 브라우저는 위치 찾기를 지원하지 않아요.';return}
+   $('#sfNote').textContent='현재 위치를 확인하고 있어요…';
+   navigator.geolocation.getCurrentPosition(p=>{sfFrom={lat:p.coords.latitude,lng:p.coords.longitude,label:'현재 위치'};drawStores(true)},()=>{$('#sfNote').textContent='위치 권한이 없어 찾지 못했어요. 주소를 입력해 주세요.'},{timeout:9000})});
+  $('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;sfPick=b.dataset.pick;drawStores();if(innerWidth<961)$('.sf-map').scrollIntoView({behavior:'smooth',block:'start'})});
+  let home='';try{home=localStorage.getItem('spn_home')||''}catch(_){}const u=me();if(!home&&u)home=(u.ship&&u.ship.addr1)||(u.lastAddr&&u.lastAddr.addr1)||'';
+  if(home){$('#sfAddr').value=home;const g=geoOf(home);if(g)sfFrom={...g,label:home,approx:1}}}
+ drawStores(!!sfFrom)}
+function drawStores(pickNearest){
+ let list=STORES.filter(st=>sfReg==='전체'||(sfReg==='본사'?st.hq:st.r===sfReg)).map(st=>({...st,km:sfFrom?kmOf(sfFrom,st):null}));
+ if(sfFrom)list.sort((a,b)=>a.km-b.km);
+ if(pickNearest&&list.length)sfPick=list[0].id;
+ if(!list.some(st=>st.id===sfPick)&&list.length)sfPick=list[0].id;
+ $('#sfNote').textContent=sfFrom?`${sfFrom.label} 기준으로 가까운 순이에요. 가장 가까운 곳은 ${list[0]?list[0].name+' ('+fmtKm(list[0].km)+')':'-'}이에요.`:'주소를 넣으면 가까운 약국부터 보여 드려요. 지금은 본사가 먼저 보여요.';
+ $('#sfList').innerHTML=list.map((st,i)=>`<li class="sf-it${st.id===sfPick?' on':''}${st.hq?' hq':''}">
+  <button type="button" class="sf-pick" data-pick="${st.id}" aria-pressed="${st.id===sfPick}">
+   <span class="sf-ic" aria-hidden="true">${st.hq?'<img src="a/sym.webp" alt="">':'<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg>'}</span>
+   <span class="sf-tx"><b>${st.name}${st.hq?'<em>본사</em>':''}${sfFrom&&i===0?'<em class="near">가장 가까움</em>':''}</b><span>${st.addr}</span><span class="sf-h">${st.hours}</span>
+   <span class="sf-tags">${(st.hq?['약국','연구소','방문 상담 출발']:['약국','처방 상담']).map(t=>`<i>${t}</i>`).join('')}</span></span>
+   ${st.km!=null?`<span class="sf-km">${fmtKm(st.km)}</span>`:''}
+  </button></li>`).join('')||'<li class="sf-none">이 지역에는 아직 약국이 없어요.</li>';
+ const st=STORES.find(x=>x.id===sfPick)||STORES[0];
+ const fr=$('#sfMap');const src=mapSrc(st);if(fr.dataset.src!==src){fr.dataset.src=src;fr.src=src}
+ $('#sfSel').innerHTML=`<div><b>${st.name}</b><span>${st.addr} · ${st.tel}</span></div><div class="sf-act"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(st.addr)}" target="_blank" rel="noopener">길찾기 ↗</a><a class="btn" href="tel:${st.tel.replace(/-/g,'')}">전화</a></div>`}
+
+/* ===== 처방 받기 탭 ===== */
+function renderRxp(){const u=me(),el=$('#rxpMe');if(!el)return;
+ if(!u){el.innerHTML=`<div class="rxs-card"><p><b>로그인하면</b> 받은 처방이 마이페이지에 저장되고, 방문 상담까지 이어서 신청할 수 있어요. 로그인하지 않아도 문진은 받을 수 있어요.</p><a class="btn" href="#login">로그인</a></div>`;return}
+ const r=(u.rx||[]).slice().sort((a,b)=>(b.ts||0)-(a.ts||0))[0];const p=r&&P.find(x=>x.id===r.pid);
+ el.innerHTML=p?`<div class="rxs-card"><img src="a/${p.img}.webp" alt=""><div><span class="meta">${esc(r.date)} · ${esc(r.no)} · 최근 처방</span><b>${p.id}</b><span>${p.kr} · ${p.cls}</span></div><div class="rxs-act"><a class="btn" href="#mypage">처방전 보기</a>${u.ship&&!u.ship.done?'':'<a class="btn solid" href="#visit">방문 상담 신청</a>'}</div></div>`
+  :`<div class="rxs-card"><p>${esc(u.name)} 님, 아직 받은 처방이 없어요. 문진을 시작해 보세요.</p></div>`}
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p><b class="fa" aria-hidden="true">A.</b><span>${a}</span></p></details>`).join('');
 {const VB=['40 8 72 82','24 8 76 82','30 8 60 84','26 18 68 74'];$('#flow').innerHTML=FLOW.map(([t,d],n)=>`<li style="--i:${n};--ar:${VB[n].split(' ')[2]/VB[n].split(' ')[3]}"><svg class="fxpic" viewBox="${VB[n]}" aria-hidden="true">${FLOW_P[n]}</svg>${n<FLOW.length-1?'<svg class="fxar" viewBox="0 0 12 22" aria-hidden="true"><path d="M2 2l8 9-8 9" fill="none" stroke="#013DFD" stroke-width="1.6"/></svg>':''}<span class="fxwk">STEP ${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
 {const fl=$('#flow');const place=()=>{const r=fl.getBoundingClientRect(),ps=[...fl.querySelectorAll('.fxpic')];fl.querySelectorAll('.fxar').forEach((ar,i)=>{const a=ps[i].getBoundingClientRect(),b=ps[i+1].getBoundingClientRect();ar.style.left=((a.right+b.left)/2-r.left-ar.getBoundingClientRect().width/2)+'px'})};place();addEventListener('resize',place);addEventListener('hashchange',()=>setTimeout(place,80));(document.fonts&&document.fonts.ready||Promise.resolve()).then(place)}
 {const fl=$('#flow');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fl.classList.add('on');io.disconnect()}}),{threshold:.35});io.observe(fl)}else fl.classList.add('on')}
-const GNB_L={about:'회사소개',research:'연구개발',products:'의약품',guide:'처방안내'};
+const GNB_L={about:'회사소개',research:'연구개발',products:'의약품',guide:'처방안내',prescribe:'처방받기',stores:'판매약국 찾기'};
 $('#gnb').innerHTML=PAGES.filter(p=>GNB_L[p.id]).map(p=>`<li><a href="#${p.id}" data-p="${p.id}">${GNB_L[p.id]}</a></li>`).join('');
 {const POL={
  privacy:['개인정보처리방침',`<h3>어떤 정보를 받나요</h3><p>처방과 방문 상담에 꼭 필요한 정보만 받아요. 이름, 연락처, 방문 주소, 희망 일정, 그리고 문진 응답이에요.</p><h3>어디에 쓰나요</h3><p>처방전 발급과 담당 상담사 · 연구원 배정, 방문 일정 안내에만 써요. 동의 없이 다른 곳에 제공하지 않아요.</p><h3>어디에 보관되나요</h3><p>이 사이트에서 입력한 정보는 지금 쓰고 있는 브라우저에만 저장돼요. 브라우저 기록을 지우거나 회원 탈퇴를 하면 함께 사라져요.</p><h3>문의</h3><p>hello@serapunin.com</p>`],
@@ -2233,15 +2531,20 @@ const DOSE={
  set(true);setInterval(()=>{if(document.hidden||$('.page.on')?.dataset.page!=='products')return;set(false)},8000)}}
 
 {const PK=[
- {t:'처방전',d:'처방 번호와 복용 시간, 방법을 한 장에 담은 개인 처방전이에요. 마이페이지에서도 다시 볼 수 있어요.',ph:'rx_white',pop:'rx_white',frame:1},
+ {t:'처방전',d:'처방 번호와 복용 시간, 방법을 한 장에 담은 개인 처방전이에요. 마이페이지에서도 다시 볼 수 있어요.',ph:'rx_paper',pop:'mk_rx'},
  {t:'1회분 약포지',d:'한 번 복용할 만큼씩 나누어 포장하고, 포지마다 처방 번호와 복용 안내를 적어 드려요.',ph:'hedonin',pop:'h_hedonin'},
  {t:'테이크아웃 상자',d:'반투명한 상자 안에 처방 디저트를 담고, 세라퓨닌 블루 받침으로 감싸 흔들림 없이 전해 드려요.',ph:'pk_box_ph',pop:'pk_box'},
- {t:'약봉투 · 블루 씰',d:'모든 구성품을 약봉투에 함께 넣고, 세라퓨닌 블루 별사탕 씰로 봉인해 드려요.',ph:'rx_blue',pop:'rx_blue',frame:1}];
+ {t:'약봉투 · 블루 씰',d:'모든 구성품을 약봉투에 함께 넣고, 세라퓨닌 블루 별사탕 씰로 봉인해 드려요.',ph:'rx_blue_v',pop:'mk_env'}];
  const root=$('#pk');if(root){const rail=root.querySelector('.pk-rail');let cur=2;
  rail.innerHTML=PK.map((k,i)=>`<button type="button" class="pk-c" role="tab" aria-label="${k.t}" style="--bg:url(a/${k.ph}.webp)"><span class="pk-ph"></span><span class="pk-stage"><img class="pk-pop${k.frame?' fr':''}" src="a/${k.pop}.webp" alt="" draggable="false"></span><span class="pk-i">0${i+1}</span></button>`).join('');
  const cs=[...rail.children];
  const set=i=>{cur=(i+PK.length)%PK.length;cs.forEach((c,j)=>{c.classList.toggle('on',j===cur);c.setAttribute('aria-selected',j===cur)});$('#pkNum').textContent='0'+(cur+1);$('#pkT').textContent=PK[cur].t;$('#pkD').textContent=PK[cur].d;root.querySelector('.pk-info').classList.remove('in');void root.offsetWidth;root.querySelector('.pk-info').classList.add('in')};
- cs.forEach((c,j)=>c.addEventListener('click',()=>set(j)));$('#pkPrev').onclick=()=>set(cur-1);$('#pkNext').onclick=()=>set(cur+1);set(cur);
+ let dx0=null,drg=0;cs.forEach((c,j)=>c.addEventListener('click',e=>{if(drg){e.preventDefault();return}set(j)}));
+ rail.addEventListener('pointerdown',e=>{if(e.button)return;dx0=e.clientX;drg=0});
+ window.addEventListener('pointermove',e=>{if(dx0===null)return;const d=e.clientX-dx0;if(Math.abs(d)>8)rail.classList.add('drag');if(Math.abs(d)>(drg?150:44)){set(cur+(d<0?1:-1));dx0=e.clientX;drg=1}});
+ window.addEventListener('pointerup',()=>{if(dx0===null)return;dx0=null;rail.classList.remove('drag');setTimeout(()=>{drg=0},0)});
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){set(cur+1);cs[cur].focus()}else if(e.key==='ArrowLeft'){set(cur-1);cs[cur].focus()}});
+ set(cur);
  let tx=0,ty=0,cx=0,cy=0,raf=0;const tick=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;root.style.setProperty('--rx',(cy*-9).toFixed(2)+'deg');root.style.setProperty('--ry',(cx*12).toFixed(2)+'deg');root.style.setProperty('--px',(cx*14).toFixed(1)+'px');root.style.setProperty('--py',(cy*10).toFixed(1)+'px');raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0};
  rail.addEventListener('pointermove',e=>{const c=cs[cur].getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-c.left)/c.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-c.top)/c.height*2-1));if(!raf)raf=requestAnimationFrame(tick)});
  rail.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)});
@@ -2260,7 +2563,7 @@ const detail=id=>{const p=byId[id];if(!p)return false;const i=P.indexOf(p),pr=P[
 /* routing */
 let last='home';
 const NAMES={home:'홈',product:'제품',login:'로그인',signup:'회원가입',findpw:'비밀번호 재설정',mypage:'마이페이지',admin:'연구원 페이지'};PAGES.forEach(p=>NAMES[p.id]=p.kr);
-const ALIAS={top:'home',menu:'products',story:'research',how:'guide',archive:'home',news:'home',sns:'home',store:'about'};const JUMP={store:'storeS',news:'newsH',archive:'newsH',sns:'newsH'};
+const ALIAS={top:'home',menu:'products',story:'research',how:'guide',archive:'home',news:'home',sns:'home',store:'stores',storeS:'stores'};const JUMP={storeS:'storeHQ',news:'newsH',archive:'newsH',sns:'newsH'};
 const go=pid=>{document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===pid));
  const navId=pid==='product'?'products':pid;
  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',a.dataset.p===navId));
@@ -2276,6 +2579,8 @@ const route=()=>{let h=location.hash.slice(1)||'home';if(!MEMBER_HERE&&['login',
  if(h==='mypage'&&!me()){ret='mypage';h='login';history.replaceState(null,'','#login')}
  if((h==='login'||h==='signup'||h==='findpw')&&me()){h='mypage';history.replaceState(null,'','#mypage')}
  if(h==='mypage'){shipEdit=false;renderMy()}
+ if(h==='stores')renderStores();
+ if(h==='prescribe')renderRxp();
  if(h==='findpw')resetFind();
  if(h==='login'||h==='signup'){$('#liErr').textContent='';$('#suErr').textContent='';if(!LS){$('#liErr').textContent=$('#suErr').textContent='이 브라우저에서는 회원 기능을 사용할 수 없어요. 브라우저의 저장 공간 설정을 확인해 주세요.'}}
  if(h.startsWith('product-')){if(detail(h.slice(8).toUpperCase())){last=h;go('product');return}h='products'}
