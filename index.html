@@ -2491,7 +2491,7 @@ const sv=(k,v,quiet)=>{try{if(!LS)return false;v===null?LS.removeItem(k):LS.setI
    On hosts without Firebase (e.g. the claude.ai preview) accounts stay in this browser as before. */
 const FB_CFG={apiKey:'AIzaSyBJJBPOh9sxC-jI1dwYWg-jFJaBlBc1E0Q',authDomain:'serapunin-5e68d.firebaseapp.com',projectId:'serapunin-5e68d',storageBucket:'serapunin-5e68d.firebasestorage.app',messagingSenderId:'446549513485',appId:'1:446549513485:web:e701e71058961568c54c44'};
 const FB_V='https://www.gstatic.com/firebasejs/12.7.0/';
-const APPCHECK_KEY='';
+const APPCHECK_KEY=location.hostname.endsWith('github.io')?'6LcEDEkuAAAAAL5KE0wBpzAXkRM9k-Vt4ye06nPJ':'';
 const CLOUD_HOST=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 let FB=null;
 const SITE='https://serapunin.github.io/';
@@ -2499,7 +2499,7 @@ const MEMBER_HERE=CLOUD_HOST||/^127\.0\.0\.1$/.test(location.hostname)||location
 const fbReady=(FB_CFG.apiKey&&CLOUD_HOST)?(async()=>{try{
  const [A,Au,F]=await Promise.all([import(FB_V+'firebase-app.js'),import(FB_V+'firebase-auth.js'),import(FB_V+'firebase-firestore.js')]);
  const app=A.initializeApp(FB_CFG);
- if(APPCHECK_KEY){try{const AC=await import(FB_V+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaV3Provider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('[spn] app check',e)}}
+ if(APPCHECK_KEY){try{const AC=await import(FB_V+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('[spn] app check',e)}}
  const auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence]});
  return Object.assign({},Au,F,{app,auth,db:F.getFirestore(app)})}catch(e){console.warn('[spn] cloud off',e);return null}})():Promise.resolve(null);
 const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v);
