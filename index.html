@@ -2121,9 +2121,16 @@ const reasonOf=m=>{const g=GRP[m.main],p1=byId[m.p1];const sc=m.raw[m.main].toFi
  const cue=[m.f.scene?'장면·신체 반응 묘사':'',m.f.blame?'자기비난·가정형 문장':''].filter(Boolean);if(cue.length)t+=` 서술형 답변의 ${cue.join('과 ')}도 반영했어요.`;
  return t};
 const EMO={'공포':'#5B3FB0','불안':'#2C8C8C','슬픔':'#6FB2E8','죄책감':'#C08A3E','분노':'#D04A6A','무감각':'#9A9CA6','후회':'#8A6FB8','외로움':'#4A6FA5','수치심':'#B5707E','긴장':'#3E8FB0','반추·자책':'#C08A3E','복합 감정':'#D04A6A','정서 기복':'#3E8FB0','무쾌감':'#9A9CA6','공포·경계':'#5B3FB0','미래 불안':'#2C8C8C','해석 편향':'#8A6FB8','기억 유착':'#6FB2E8'};
-let aiNs;const getAI=async()=>{if(aiNs===undefined){try{aiNs=await Promise.race([window.claude?.use?window.claude.use('sample'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){aiNs=null}}return aiNs};
-getAI();
-getAI();
+/* official site: Google Gemini through Firebase AI Logic (free tier). claude.ai preview: Claude (sample). */
+const AI_CLOUD=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+const GEM_MODELS=[['gemini-flash-lite-latest',{thinkingConfig:{thinkingBudget:0}}],['gemini-flash-lite-latest',{}],['gemini-flash-latest',{thinkingConfig:{thinkingBudget:0}}],['gemini-flash-latest',{}]];
+const gemAI=async()=>{try{const fb=await fbReady;if(!fb)return null;const M=await import(FB_V+'firebase-ai.js');const ai=M.getAI(fb.app,{backend:new M.GoogleAIBackend()});
+ const call=async p=>{let last;for(const [name,extra] of GEM_MODELS){try{const r=await M.getGenerativeModel(ai,{model:name,generationConfig:{responseMimeType:'application/json',temperature:.4,...extra}}).generateContent(p);return r.response.text()}
+  catch(e){last=e;const t=String(e&&(e.message||e));if(/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(t))throw Object.assign(new Error('rate_limited'),{code:'rate_limited'});if(!/\b(400|404)\b|not found|not supported|unavailable|invalid argument/i.test(t))throw e}}throw last};
+ const f=p=>call(p).then(text=>({text}));f.json=p=>call(p).then(parseJSON);return f}catch(e){console.warn('[spn] gemini off',e);return null}};
+let aiNs;const getAI=async()=>{if(aiNs===undefined){if(AI_CLOUD){aiNs=await gemAI();return aiNs}try{aiNs=await Promise.race([window.claude?.use?window.claude.use('sample'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){aiNs=null}}return aiNs};
+if(AI_CLOUD){const n=$('#ainote');if(n)n.textContent='적어 주신 글은 처방 분석에만 쓰이고 사이트에 저장되지 않아요. 분석에는 Google Gemini가 사용돼요. 이름이나 연락처 같은 개인정보는 적지 말아 주세요.'}
+if(!AI_CLOUD){getAI();getAI()}
 const CRISIS=/자살|죽고\s*싶|죽어\s*버리|사라지고\s*싶|자해|목숨|극단적|살기\s*싫|살고\s*싶지\s*않/;
 $('#scBack').onclick=()=>reset();
 const aiPrompt=m=>`당신은 가상의 제약회사 '세라퓨닌'의 감정 반응·신경과학 연구원입니다. 세라퓨닌은 기억은 그대로 두고 그 기억에 얽힌 감정의 강도를 덜어 주는 디저트형 처방약을 만드는 세계관 속 브랜드이며, 슬로건은 'Science for Emotions, Care for Everyone(감정을 위한 과학, 모두를 위한 돌봄)'입니다.
@@ -2269,7 +2276,8 @@ const sv=(k,v,quiet)=>{try{if(!LS)return false;v===null?LS.removeItem(k):LS.setI
 /* cloud accounts (Firebase) — the GitHub Pages site and the iOS app share one member database.
    On hosts without Firebase (e.g. the claude.ai preview) accounts stay in this browser as before. */
 const FB_CFG={apiKey:'AIzaSyBJJBPOh9sxC-jI1dwYWg-jFJaBlBc1E0Q',authDomain:'serapunin-5e68d.firebaseapp.com',projectId:'serapunin-5e68d',storageBucket:'serapunin-5e68d.firebasestorage.app',messagingSenderId:'446549513485',appId:'1:446549513485:web:e701e71058961568c54c44'};
-const FB_V='https://www.gstatic.com/firebasejs/10.14.1/';
+const FB_V='https://www.gstatic.com/firebasejs/12.7.0/';
+const APPCHECK_KEY='';
 const CLOUD_HOST=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 let FB=null;
 const SITE='https://serapunin.github.io/';
@@ -2277,8 +2285,9 @@ const MEMBER_HERE=CLOUD_HOST||/^127\.0\.0\.1$/.test(location.hostname)||location
 const fbReady=(FB_CFG.apiKey&&CLOUD_HOST)?(async()=>{try{
  const [A,Au,F]=await Promise.all([import(FB_V+'firebase-app.js'),import(FB_V+'firebase-auth.js'),import(FB_V+'firebase-firestore.js')]);
  const app=A.initializeApp(FB_CFG);
+ if(APPCHECK_KEY){try{const AC=await import(FB_V+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaV3Provider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('[spn] app check',e)}}
  const auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence]});
- return Object.assign({},Au,F,{auth,db:F.getFirestore(app)})}catch(e){console.warn('[spn] cloud off',e);return null}})():Promise.resolve(null);
+ return Object.assign({},Au,F,{app,auth,db:F.getFirestore(app)})}catch(e){console.warn('[spn] cloud off',e);return null}})():Promise.resolve(null);
 const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v);
 const cloud={synced:{},unsub:null,
  clean(u){const o=JSON.parse(JSON.stringify(u));delete o.hash;delete o.salt;return o},
@@ -2613,7 +2622,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
  if(io){mark();const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(mark,60)});['#prodGrid','#homeNews','#allNews','#pdBody','#flow','#rxList'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{childList:true})})}
 }
 window.addEventListener('hashchange',route);route();
-window.__spn={get FB(){return FB},fbReady,me,putUser,cloud};
+window.__spn={get FB(){return FB},fbReady,me,putUser,cloud,getAI,runAI,get M(){return M},aiPrompt};
 fbReady.then(fb=>{FB=fb;if(!FB)return;
  if(location.hash==='#findpw')resetFind();
  FB.onAuthStateChanged(FB.auth,async fu=>{const cur=ld('spn_session',null),pg=()=>(document.querySelector('.page.on')||{}).dataset?.page;
