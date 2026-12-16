@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>세라퓨닌 앱 · 아이폰</title><meta name="theme-color" content="#F0EDE8"><link rel="icon" href="../a/icon-192.png"><link rel="apple-touch-icon" href="../a/apple-touch-icon.png">
+<style>
+:root{--blue:#013DFD;--ink:#0A0768;--cd:#F0EDE8}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--cd);color:var(--ink);font:500 15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;display:grid;place-items:center;padding:28px 20px}
+main{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.ic{width:104px;height:104px;border-radius:26px;box-shadow:0 14px 34px rgba(1,61,253,.3)}h1{font-size:26px;margin:6px 0 0}p{margin:0;color:#4A4D63}
+.card{width:100%;background:#fff;border-radius:22px;padding:18px 20px;text-align:left;box-shadow:0 8px 24px rgba(10,7,104,.06)}.card h2{font-size:16px;margin:0 0 8px}
+ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}.sh{display:inline-block;vertical-align:-4px;width:18px;height:18px}
+.btn{display:flex;justify-content:center;width:100%;padding:16px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.warn{background:#FFF4D6;border-radius:16px;padding:12px 14px;font-size:13.5px;text-align:left;color:#6B4E00}[hidden]{display:none!important}
+</style></head><body><main>
+<img class="ic" src="../a/icon-512.png" alt=""><h1>세라퓨닌 앱</h1><p>아이폰 홈 화면에 앱으로 설치해요</p>
+<div class="warn" id="notSafari" hidden>카카오톡·인스타그램 안에서 열렸어요. 오른쪽 아래(또는 위) 메뉴에서 <b>Safari로 열기</b>를 누른 뒤 아래 순서대로 해 주세요.</div>
+<div class="card"><h2>설치 방법 (30초)</h2><ol>
+<li>아래 <b>앱 화면 열기</b>를 눌러요.</li>
+<li>Safari 아래쪽 <b>공유 버튼</b> <svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#013DFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v8h12v-8"/></svg> 을 눌러요.</li>
+<li>목록을 올려 <b>홈 화면에 추가</b> › 오른쪽 위 <b>추가</b>를 눌러요.</li>
+<li>홈 화면의 파란 <b>세라퓨닌</b> 아이콘으로 열면 앱처럼 전체 화면으로 열려요.</li></ol></div>
+<a class="btn" href="../?app=1">앱 화면 열기</a>
+<p style="font-size:12.5px;color:#7A7D90">웹사이트와 같은 계정이라 처방 기록·방문 상담 일정이 그대로 이어져요.</p>
+</main><script>
+const ua=navigator.userAgent;if(/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(ua))document.getElementById('notSafari').hidden=false;
+</script></body></html>
