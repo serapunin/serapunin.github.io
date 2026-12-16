@@ -1699,6 +1699,11 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 /* blue panel crisp wordmark */
 .rd-bsera{position:absolute;left:calc(71.5 * var(--w));top:calc(335.25 * var(--w));width:calc(429.75 * var(--w));height:auto;z-index:1;pointer-events:none}
 @media(max-width:960px){.rd-bsera{display:none}}
+/* illustrated icons */
+.rxs li{position:relative}
+.rxs-ic{position:absolute;top:22px;right:22px;width:76px;height:76px;object-fit:contain}
+@media(max-width:960px){.rxs-ic{width:60px;height:60px;top:18px;right:18px}}
+.sf-it:not(.hq) .sf-ic{background:#EEF1FF!important}.sf-it:not(.hq) .sf-ic img{width:76%;height:76%;object-fit:contain;filter:none!important}
 /* ===== app mode ===== */
 .tabbar{display:none}
 html.app .hd,html.app .ft,html.app #toTop,html.app .mnav{display:none!important}
@@ -1825,6 +1830,8 @@ html:not(.app) .apfoot{bottom:12px}
 html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 
 .insbtns{display:flex;flex-wrap:wrap;gap:10px}.insbtns .btn{justify-content:center}
+
+.apq i{background:#F3F5FF}.apq i img{width:40px;height:40px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -2155,9 +2162,9 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
   <section class="band" id="rxSteps">
     <div class="wrap">
       <ol class="rxs">
-        <li><span class="rxs-n">01</span><h3>온라인 문진</h3><p>지금의 감정 · 반복되는 생각 · 직접 쓰는 이야기까지 18문항에 답해요. 10분 정도 걸려요.</p></li>
-        <li><span class="rxs-n">02</span><h3>처방전 발급</h3><p>답변을 분석해 메인 처방과 보조 처방, 감정 프로필과 복용 안내가 담긴 처방전을 바로 드려요.</p></li>
-        <li><span class="rxs-n">03</span><h3>방문 상담</h3><p>주소와 희망 시간을 적으면 담당 상담사와 연구원이 배정되어 처방약을 전하고 복용법을 안내해요.</p></li>
+        <li><img class="rxs-ic" src="a/ic_consult.webp" alt="" aria-hidden="true"><span class="rxs-n">01</span><h3>온라인 문진</h3><p>지금의 감정 · 반복되는 생각 · 직접 쓰는 이야기까지 18문항에 답해요. 10분 정도 걸려요.</p></li>
+        <li><img class="rxs-ic" src="a/ic_rxdoc.webp" alt="" aria-hidden="true"><span class="rxs-n">02</span><h3>처방전 발급</h3><p>답변을 분석해 메인 처방과 보조 처방, 감정 프로필과 복용 안내가 담긴 처방전을 바로 드려요.</p></li>
+        <li><img class="rxs-ic" src="a/ic_kit.webp" alt="" aria-hidden="true"><span class="rxs-n">03</span><h3>방문 상담</h3><p>주소와 희망 시간을 적으면 담당 상담사와 연구원이 배정되어 처방약을 전하고 복용법을 안내해요.</p></li>
       </ol>
       <div class="rxs-cta"><a class="btn solid" href="#rx">문진 시작하기</a><a class="btn" href="#guide">처방 절차 자세히</a></div>
       <div class="rxs-me" id="rxpMe"></div>
@@ -2661,7 +2668,7 @@ function drawStores(pickNearest){
  $('#sfNote').textContent=sfFrom?`${sfFrom.label} 기준으로 가까운 순이에요. 가장 가까운 곳은 ${list[0]?list[0].name+' ('+fmtKm(list[0].km)+')':'-'}이에요.`:'주소를 넣으면 가까운 약국부터 보여 드려요. 지금은 본사가 먼저 보여요.';
  $('#sfList').innerHTML=list.map((st,i)=>`<li class="sf-it${st.id===sfPick?' on':''}${st.hq?' hq':''}">
   <button type="button" class="sf-pick" data-pick="${st.id}" aria-pressed="${st.id===sfPick}">
-   <span class="sf-ic" aria-hidden="true">${st.hq?'<img src="a/sym.webp" alt="">':'<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg>'}</span>
+   <span class="sf-ic" aria-hidden="true">${st.hq?'<img src="a/sym.webp" alt="">':'<img src="a/ic_pin.webp" alt="">'}</span>
    <span class="sf-tx"><b>${st.name}${st.hq?'<em>본사</em>':''}${sfFrom&&i===0?'<em class="near">가장 가까움</em>':''}</b><span>${st.addr}</span><span class="sf-h">${st.hours}</span>
    <span class="sf-tags">${(st.hq?['약국','연구소','방문 상담 출발']:['약국','처방 상담']).map(t=>`<i>${t}</i>`).join('')}</span></span>
    ${st.km!=null?`<span class="sf-km">${fmtKm(st.km)}</span>`:''}
@@ -3414,12 +3421,12 @@ function renderAppHome(){const u=me();if(u)syncVisit(u);const h=new Date().getHo
  <a class="apsearch" href="#products">${apI('search')}<span>의약품 · 디저트 · 효능 검색</span></a>
  ${sh?apVisitCard(u,sh):`<a class="apban" href="#rx"><div><b>오늘 내 마음 처방 받기</b><p>18가지 질문으로 지금의 감정을<br>살펴보고 처방전을 받아요.</p><span>처방 받기 ${apI('arrow')}</span></div><img src="a/cta_rx.webp" alt=""></a>`}
  <section class="apcard"><h3>빠른 메뉴</h3><div class="apq">
-  <a href="#rx"><i>${apI('rx')}</i>처방 받기</a><a href="#products"><i>${apI('pill')}</i>의약품</a><a href="#visit"><i>${apI('cal')}</i>방문 상담</a><a href="#reviews"><i>${apI('star')}</i>후기</a></div></section>
+  <a href="#rx"><i><img src="a/ic_rxdoc.webp" alt=""></i>처방 받기</a><a href="#visit"><i><img src="a/ic_kit.webp" alt=""></i>방문 상담</a><a href="#chat"><i><img src="a/ic_consult.webp" alt=""></i>상담</a><a href="#stores"><i><img src="a/ic_pin.webp" alt=""></i>약국 찾기</a></div></section>
  ${r&&p?`<a class="aprx" href="#mypage"><div class="aprh"><b>나의 최근 처방</b><span>${esc(r.date)}</span></div><div class="aprm">
   <div><small>메인 처방</small><b>${p.id}</b><small>${esc(p.form)}</small></div><div><small>주된 감정</small><b>${r.emo&&r.emo[0]?esc(r.emo[0].name):'-'}</b><small>${r.emo&&r.emo[0]?r.emo[0].pct+'%':''}</small></div>
   <div><small>상태</small><b>${st.k==='done'?'받음':st.k==='plan'?'방문 예정':'준비 중'}</b><small>${st.k==='done'?'방문 완료':'방문 상담 전'}</small></div></div></a>`:''}
  <section><div class="apsh"><h3>추천 의약품</h3><a href="#products">전체 보기</a></div><div class="aprail">${AP_HI.map(id=>{const q=byId[id];return `<a class="apt" href="#product-${id.toLowerCase()}"><small>${esc(q.cls)}</small><img src="a/h_${id.toLowerCase()}.webp" alt="" loading="lazy"><b>${q.id}</b><span>${esc(q.kr)} · ${esc(q.form)}</span></a>`}).join('')}</div></section>
- ${rv.length?`<section><div class="apsh"><h3>고객 후기</h3><a href="#reviews">전체 보기</a></div>${rv.map(x=>apRevCard(x,true)).join('')}</section>`:''}
+ <section><div class="apsh"><h3>고객 후기</h3><a href="#reviews">${rv.length?'전체 보기':'후기 쓰기'}</a></div>${rv.length?rv.map(x=>apRevCard(x,true)).join(''):'<a class="apempty" href="#reviews" style="text-decoration:none;display:block">방문 상담과 복용 후기를 모아 볼 수 있어요. ›</a>'}</section>
  <section><div class="apsh"><h3>세라퓨닌 소식</h3></div>${NEWS.slice().sort((a,b)=>a[0]<b[0]?1:-1).slice(0,5).map(n=>`<div class="apn"><img src="a/${n[4]}.webp" alt="" loading="lazy"><div><small>${n[0]} · ${esc(n[1])}</small><b>${n[2]}</b><p>${n[3].replace(/<br>/g,' ')}</p></div></div>`).join('')}</section>
  <footer class="apft"><b>세라퓨닌 제약 · 본사 약국·연구소</b><span>경기 안성시 중앙로 327 · 매일 11:00 – 20:00</span><a href="#about">회사소개 · 연구개발 보기</a></footer>`;
  if(!apRevCache.t)apRevLoad().then(()=>{if(location.hash==='#app'||location.hash==='')renderAppHome()})}
