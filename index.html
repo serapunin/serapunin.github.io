@@ -2,7 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="a/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세라퓨닌">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>세라퓨닌 Serapunin · Medicine Meets Dessert</title>
 <meta name="description" content="감정과 기억의 관계를 연구하는 가상의 제약회사 세라퓨닌. 기억은 간직하고 불안의 무게만 덜어 내는 디저트형 처방약을 만들어요.">
 <meta name="theme-color" content="#013DFD">
@@ -1693,6 +1699,130 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 /* blue panel crisp wordmark */
 .rd-bsera{position:absolute;left:calc(71.5 * var(--w));top:calc(335.25 * var(--w));width:calc(429.75 * var(--w));height:auto;z-index:1;pointer-events:none}
 @media(max-width:960px){.rd-bsera{display:none}}
+/* ===== app mode ===== */
+.tabbar{display:none}
+html.app .hd,html.app .ft,html.app #toTop,html.app .mnav{display:none!important}
+html.app body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+html.app .tabbar{display:flex;position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));justify-content:space-between;gap:2px;padding:7px;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 34px rgba(10,7,104,.16),0 0 0 1px rgba(10,7,104,.05)}
+.tabbar a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:999px;color:#6B6F86;text-decoration:none;font:600 10.5px/1.1 var(--sans);letter-spacing:-.02em;transition:background .25s,color .25s}
+.tabbar a .api{width:22px;height:22px}
+.tabbar a.on{background:var(--blue);color:#fff}
+.tabbar .tbd{position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#FF4D6D;box-shadow:0 0 0 2px #fff}
+.tabbar a.on .tbd{box-shadow:0 0 0 2px var(--blue)}
+.api{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html.app .page .ph{padding-top:calc(28px + env(safe-area-inset-top))}
+html.app .rx{padding-top:env(safe-area-inset-top)}
+
+.apwrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px 28px;display:flex;flex-direction:column;gap:22px;font-family:var(--sans);color:var(--ink)}
+.apwrap h1{font:400 28px/1.2 var(--mjm,var(--mj));margin:0;letter-spacing:-.03em}
+.apwrap h3{font:700 16px/1.3 var(--sans);margin:0}
+.apwrap section{display:flex;flex-direction:column;gap:12px}
+.aptop{display:flex;align-items:center;gap:10px;min-height:44px}
+.apbk{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(10,7,104,.07)}
+.apcard{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(10,7,104,.06)}
+.apsh{display:flex;align-items:baseline;justify-content:space-between}.apsh a{font:600 13px var(--sans);color:var(--blue);text-decoration:none}
+.apnote{background:#E8ECFB;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;color:var(--ink)}.apnote a{color:var(--blue);font-weight:700;margin-left:4px}
+.apempty{color:#7A7D90;font-size:14px;background:#fff;border-radius:18px;padding:18px;margin:0}
+.aphint{font-size:12.5px;color:#7A7D90;margin:0;text-align:center}
+.apfull{width:100%;justify-content:center}
+
+/* home */
+.aph{display:flex;align-items:center;gap:12px}
+.apav{width:48px;height:48px;border-radius:50%;overflow:hidden;background:#DCE3FF;border:2px solid #fff;flex:none;display:grid;place-items:center;box-shadow:0 4px 12px rgba(10,7,104,.08)}
+.apav img{width:100%;height:100%;object-fit:cover}.apav img.sy{width:62%;height:62%;object-fit:contain}
+.apgt{flex:1;min-width:0;display:flex;flex-direction:column}.apgt span{font-size:13px;color:#7A7D90}.apgt b{font:400 19px/1.25 var(--mj);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apbell{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px rgba(10,7,104,.07)}
+.apbell i{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
+.apsearch{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:14px 18px;color:#7A7D90;text-decoration:none;font-size:14.5px;box-shadow:0 6px 18px rgba(10,7,104,.05)}
+.apban{position:relative;display:flex;align-items:center;gap:6px;overflow:hidden;border-radius:24px;padding:20px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#013DFD,#3369FF);box-shadow:0 14px 30px rgba(1,61,253,.25)}
+.apban::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1)}
+.apban b{display:block;font:400 21px/1.3 var(--mj)}.apban p{margin:8px 0 12px;font-size:13px;line-height:1.5;opacity:.88}
+.apban span{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border-radius:999px;padding:8px 14px;font:700 13px var(--sans)}.apban span .api{width:16px;height:16px}
+.apban img{width:116px;height:auto;flex:none;position:relative;z-index:1;margin-left:auto}
+.apv{display:flex;justify-content:space-between;gap:12px;border-radius:24px;padding:20px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#0A0768,#1F3380);box-shadow:0 14px 30px rgba(10,7,104,.25)}
+.apv>div:first-child{display:flex;flex-direction:column;gap:4px}.apl{font-size:12px;font-weight:600;opacity:.8}.apl b{color:#9FB6FF;opacity:1}
+.apd{font:700 46px/1 var(--sans);letter-spacing:-.02em}.apm{font-size:13px;opacity:.85}.aps{font-weight:700;font-size:15px}
+.apvr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.apcd{background:#fff;color:#0A0768;border-radius:999px;padding:6px 11px;font:700 12px var(--sans);white-space:nowrap}
+.apvr img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}.apcn{font-size:11.5px;font-weight:600;opacity:.9}
+.apq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.apq a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600}
+.apq i{width:54px;height:54px;border-radius:18px;background:#EEF1FF;color:var(--blue);display:grid;place-items:center}.apq i .api{width:24px;height:24px}
+.aprx{display:block;text-decoration:none;color:var(--ink);border-radius:22px;padding:18px;background:linear-gradient(135deg,#E3E9FF,#fff);box-shadow:0 8px 24px rgba(10,7,104,.06)}
+.aprh{display:flex;justify-content:space-between;align-items:center}.aprh span{font:700 12px var(--sans);color:var(--blue);background:rgba(255,255,255,.85);border-radius:999px;padding:5px 10px}
+.aprm{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}.aprm>div{display:flex;flex-direction:column;gap:3px;padding:0 8px;border-left:1px solid rgba(10,7,104,.1)}.aprm>div:first-child{border:0;padding-left:0}
+.aprm small{font-size:11px;color:#7A7D90}.aprm b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aprail{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}.aprail::-webkit-scrollbar{display:none}
+.apt{flex:none;width:156px;scroll-snap-align:start;background:#fff;border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 18px rgba(10,7,104,.06)}
+.apt small{font-size:11px;color:var(--blue)}.apt img{width:100%;height:112px;object-fit:contain}.apt b{font:400 19px/1.1 "Avelire Web",serif;color:var(--blue)}.apt span{font-size:11px;color:#7A7D90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apn{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 14px rgba(10,7,104,.04)}
+.apn img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}.apn small{font-size:11px;color:var(--blue);font-weight:600}.apn b{display:block;font-size:14.5px;margin:2px 0}.apn p{margin:0;font-size:12.5px;color:#6B6F86;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apft{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#7A7D90}.apft b{color:var(--ink);font-size:13px}.apft a{color:var(--blue);font-weight:700;text-decoration:none;margin-top:4px}
+
+/* calendar */
+.apdday{display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#013DFD,#3369FF)}
+.apdday>b{font:700 26px/1 var(--sans);background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;white-space:nowrap}.apdday strong{display:block;font-size:15px}.apdday span{font-size:13px;opacity:.88}
+.apcm{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.apcm b{font-size:17px}
+.apcm button{width:38px;height:38px;border-radius:50%;border:0;background:#EEF1FF;color:var(--blue);display:grid;place-items:center;cursor:pointer}.apcm button.rv .api{transform:scaleX(-1)}
+.apwk,.apgrid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.apwk span{font-size:11.5px;color:#9A9DB0;padding-bottom:6px}.apwk span:first-child{color:#E0567A}
+.apgrid button{appearance:none;border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;color:var(--ink);border-radius:12px}
+.apgrid button b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font:600 14px var(--sans)}
+.apgrid button.td b{color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.apgrid button.sel b{background:var(--blue);color:#fff;box-shadow:none}
+.apgrid i{display:flex;gap:3px;height:6px}.apgrid em,.aplg em{display:block;width:6px;height:6px;border-radius:50%}
+.k-visit{background:var(--blue)}.k-done{background:#2FB386}.k-rx{background:#F0A63A}.k-cancel{background:#B9BCCB}
+.aplg{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:11.5px;color:#7A7D90}.aplg span{display:flex;align-items:center;gap:5px}
+.ape{background:#fff;border-radius:18px;padding:14px 16px;border-left:4px solid;box-shadow:0 4px 14px rgba(10,7,104,.04)}
+.ape.k-visit{border-color:var(--blue);background:#fff}.ape.k-done{border-color:#2FB386;background:#fff}.ape.k-rx{border-color:#F0A63A;background:#fff}.ape.k-cancel{border-color:#B9BCCB;background:#fff}
+.ape span{font-size:12px;font-weight:700;color:#7A7D90}.ape b{display:block;font-size:16px;margin:2px 0}.ape p{margin:0;font-size:13px;color:#6B6F86}.ape a{display:inline-block;margin-top:8px;font:700 13px var(--sans);color:var(--blue);text-decoration:none}
+
+/* chat */
+.apchatw{min-height:calc(100dvh - 110px)}
+.apseg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(10,7,104,.05)}
+.apseg button{appearance:none;border:0;background:none;border-radius:999px;padding:10px;font:700 14px var(--sans);color:#7A7D90;cursor:pointer}.apseg button.on{background:var(--blue);color:#fff}
+.apmsgs{display:flex;flex-direction:column;gap:10px;flex:1}
+.apb{max-width:84%;align-self:flex-start;display:flex;flex-direction:column;gap:3px}.apb p{margin:0;background:#fff;border-radius:18px 18px 18px 6px;padding:11px 14px;font-size:14.5px;line-height:1.55;box-shadow:0 3px 10px rgba(10,7,104,.05)}
+.apb.me{align-self:flex-end;align-items:flex-end}.apb.me p{background:var(--blue);color:#fff;border-radius:18px 18px 6px 18px}.apb small{font-size:11px;color:#9A9DB0;padding:0 6px}
+.apacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}
+.apacts button,.apchips button{appearance:none;border:1px solid rgba(1,61,253,.3);background:#fff;color:var(--blue);border-radius:999px;padding:7px 12px;font:600 12.5px var(--sans);cursor:pointer}
+.apchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.apchips button{flex:none}
+.apfoot{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;padding-top:10px;background:linear-gradient(rgba(240,237,232,0),var(--cd) 26%)}
+html:not(.app) .apfoot{bottom:12px}
+.apin{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 24px rgba(10,7,104,.1)}
+.apin input{flex:1;min-width:0;border:0;outline:0;font:500 15px var(--sans);background:none;color:var(--ink)}
+.apin button{width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+.apib{display:flex;flex-direction:column;gap:8px}.apib button{appearance:none;text-align:left;border:0;background:#fff;border-radius:18px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(10,7,104,.04)}
+.apib b{font-size:15px}.apib em{font-style:normal;font-size:11px;color:#fff;background:#FF4D6D;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px}.apib p{margin:4px 0;font-size:13px;color:#6B6F86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apib small{font-size:11px;color:#9A9DB0}
+.apback{appearance:none;border:0;background:none;display:inline-flex;align-items:center;gap:4px;color:var(--blue);font:700 14px var(--sans);cursor:pointer;padding:0}
+.apwho b{font-size:17px;margin-right:8px}.apwho span{font-size:12.5px;color:#7A7D90}
+
+/* reviews */
+.aprsum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aprsum>div{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 18px rgba(10,7,104,.05)}
+.aprsum small{font-size:12px;color:#7A7D90}.aprsum b{font:700 30px/1.1 var(--sans);color:var(--blue)}.aprsum span{font-size:11.5px;color:#9A9DB0}
+.aprwb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aprwb .btn{justify-content:center;font-size:13.5px;padding-inline:8px}
+.apfilt{display:flex;gap:6px}.apfilt button{appearance:none;border:1px solid rgba(10,7,104,.14);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px var(--sans);color:var(--ink);cursor:pointer}.apfilt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.aprv{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(10,7,104,.04)}
+.aprvh{display:flex;align-items:center;gap:8px}.aprvh b{font-size:14.5px}.aprvh small{margin-left:auto;font-size:11.5px;color:#9A9DB0}
+.aprv .tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px}.aprv .tag.visit{background:#E8ECFB;color:var(--blue)}.aprv .tag.dose{background:#E4F6EE;color:#1E8A63}
+.apstars{color:#F5B400;font-size:16px;letter-spacing:1px}.apstars span{color:#DADCE6}
+.aprvs{font-size:12px;color:#7A7D90}.aprv p{margin:0;font-size:14px;line-height:1.6}.aprv p.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.apw{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B6F86}.apw b{font-size:17px;color:var(--ink)}.apw .api{width:16px;height:16px;color:#9A9DB0}.apw em{font-style:normal;font-weight:700;color:#1E8A63;margin-left:auto}
+.aprvdel{align-self:flex-end;appearance:none;border:0;background:none;color:#B04060;font:600 12.5px var(--sans);cursor:pointer}
+.aprf{display:flex;flex-direction:column;gap:12px}.aprf label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}.aprf output{color:var(--blue);font-weight:700}
+.aprf select,.aprf textarea{font:500 15px var(--sans);border:1px solid rgba(10,7,104,.16);border-radius:14px;padding:11px 12px;background:#fff;color:var(--ink)}
+.aprf input[type=range]{accent-color:var(--blue)}.aprf .err{color:#C0304F;font-size:13px;margin:0;min-height:1em}.aph2{margin:0;font-size:13px;color:#6B6F86}
+.apstarin{display:flex;gap:4px}.apstarin button{appearance:none;border:0;background:none;font-size:32px;line-height:1;color:#DADCE6;cursor:pointer;padding:0 2px}.apstarin button.on{color:#F5B400}
+
+/* install page */
+.ins{max-width:880px;margin:0 auto;padding:56px 20px 80px;display:grid;gap:22px}
+.ins h1{font:400 clamp(30px,5vw,46px)/1.2 var(--mj);margin:0}.ins .lead{margin:0;color:#4A4D63}
+.insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.insc{background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(10,7,104,.06);transition:box-shadow .3s}.insc.hl{box-shadow:0 0 0 2px var(--blue),0 12px 30px rgba(1,61,253,.15)}
+.insc h2{font:700 18px var(--sans);margin:0 0 10px}.insc ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55}
+.insqr{display:flex;align-items:center;gap:20px}.insqr img{width:150px;height:150px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 6px 18px rgba(10,7,104,.08)}
+.insqr p{margin:0;font-size:14px;color:#4A4D63}
+.insapp{display:flex;align-items:center;gap:14px}.insapp img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px rgba(1,61,253,.25)}
+.insapp b{display:block;font-size:18px}.insapp span{font-size:13px;color:#7A7D90}
+#insBtn[hidden]{display:none!important}
+html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -2213,6 +2343,22 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     </div>
   </div></section>
 </div>
+<!-- APP (installed web app) -->
+<div class="page" data-page="app"><div class="apwrap" id="apHome"></div></div>
+<div class="page" data-page="cal"><div class="apwrap" id="apCal"></div></div>
+<div class="page" data-page="chat"><div class="apwrap apchatw" id="apChat"></div></div>
+<div class="page" data-page="reviews"><div class="apwrap" id="apRev"></div></div>
+<div class="page" data-page="install"><section class="ins">
+  <div class="insapp"><img src="a/icon-192.png" alt=""><div><b>세라퓨닌 앱</b><span>처방 받기 · 방문 상담 캘린더 · 약국 찾기 · 상담 · 후기</span></div></div>
+  <h1>세라퓨닌 앱 설치하기</h1>
+  <p class="lead">앱스토어를 거치지 않고, 휴대폰 홈 화면에 세라퓨닌 앱을 바로 설치할 수 있어요. 웹사이트와 같은 계정을 쓰기 때문에 어디서 로그인해도 처방 기록과 방문 상담 일정이 그대로 이어져요.</p>
+  <button type="button" class="btn solid" id="insBtn" hidden>지금 설치하기</button>
+  <div class="insg">
+    <div class="insc" data-os="ios"><h2>아이폰 · 아이패드</h2><ol><li><b>Safari</b>로 serapunin.github.io를 열어요.</li><li>아래쪽 <b>공유 버튼</b>(네모에서 화살표가 나오는 모양)을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>세라퓨닌</b> 아이콘으로 앱을 열어요.</li></ol></div>
+    <div class="insc" data-os="and"><h2>안드로이드</h2><ol><li><b>Chrome</b>으로 serapunin.github.io를 열어요.</li><li>위의 <b>지금 설치하기</b> 버튼이 보이면 눌러요.</li><li>버튼이 없으면 오른쪽 위 <b>⋮ 메뉴 › 홈 화면에 추가(앱 설치)</b>를 눌러요.</li><li>홈 화면의 <b>세라퓨닌</b> 아이콘으로 앱을 열어요.</li></ol></div>
+  </div>
+  <div class="insqr"><img src="a/qr_app.png" alt="세라퓨닌 앱 주소 QR 코드"><p>컴퓨터로 보고 있다면 휴대폰 카메라로 QR 코드를 찍어 앱 화면을 바로 열어 보세요.<br><a href="?app=1#app">이 브라우저에서 앱 화면 미리 보기 ›</a></p></div>
+</section></div>
 </main>
 
 <footer class="ft">
@@ -2224,6 +2370,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <a href="#guide">처방 안내</a>
       <a href="#stores">판매약국 찾기</a>
       <a href="#newsH">소식</a>
+      <a href="#install">앱 설치</a>
       <a class="b" href="#rx">처방 받기</a>
     </nav>
     <div class="ft-bot">
@@ -2615,7 +2762,7 @@ const go=pid=>{document.querySelectorAll('.page').forEach(s=>s.classList.toggle(
  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',a.dataset.p===navId));{const hr=document.getElementById('hrx');if(hr)hr.classList.toggle('on',navId==='prescribe')}
  $('#cur').textContent=NAMES[pid]||'홈';renderMenu(navId);
  document.title=pid==='home'?'세라퓨닌 Serapunin':`${NAMES[pid]} | 세라퓨닌`;window.scrollTo(0,0)};
-const route=()=>{let h=location.hash.slice(1)||'home';if(!MEMBER_HERE&&['login','signup','findpw','mypage','admin','visit'].includes(h)){offsite(h);return}const jmp=JUMP[h];h=ALIAS[h]||h;if(jmp)setTimeout(()=>document.getElementById(jmp)?.scrollIntoView({behavior:'smooth'}),120);
+const route=()=>{let h=location.hash.slice(1)||(APP?'app':'home');if(APP&&h==='home')h='app';if(!MEMBER_HERE&&['login','signup','findpw','mypage','admin','visit'].includes(h)){offsite(h);return}const jmp=JUMP[h];h=ALIAS[h]||h;if(jmp)setTimeout(()=>document.getElementById(jmp)?.scrollIntoView({behavior:'smooth'}),120);
  if(h==='rx'){openRx();return}
  if(h==='visit'){history.replaceState(null,'','#rx');openRx();if(me())startVisit();return}
  if(!rx.classList.contains('mini'))closeRx();closeMenu();closeSlip();
@@ -2631,7 +2778,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';if(!MEMBER_HERE&&['login',
  if(h==='login'||h==='signup'){$('#liErr').textContent='';$('#suErr').textContent='';if(!LS){$('#liErr').textContent=$('#suErr').textContent='이 브라우저에서는 회원 기능을 사용할 수 없어요. 브라우저의 저장 공간 설정을 확인해 주세요.'}}
  if(h.startsWith('product-')){if(detail(h.slice(8).toUpperCase())){last=h;go('product');return}h='products'}
  if(!document.querySelector(`.page[data-page="${h}"]`)){const el=document.getElementById(h),pg=el&&el.closest('.page');if(pg){last=pg.dataset.page;go(pg.dataset.page);setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),120);return}h='home'}
- last=h;go(h)};
+ last=h;go(h);appRender(h)};
 /* on preview hosts (claude.ai) accounts live only on the official site, so member pages send people there */
 function offsite(h){const go=SITE+'#'+(h==='visit'?'rx':h);let m=$('#offsite');if(!m){m=document.createElement('div');m.id='offsite';m.className='offsite';document.body.appendChild(m)}
  m.innerHTML=`<div class="offbox" role="dialog" aria-modal="true" aria-labelledby="offT"><h2 id="offT">회원 기능은 공식 사이트에서 이용해 주세요</h2><p>로그인, 회원가입, 마이페이지, 방문 상담 신청은 회원 정보가 안전하게 저장되는 세라퓨닌 공식 사이트에서 이용할 수 있어요. 앱과 같은 계정을 써요.</p><a class="btn solid" href="${go}" target="_blank" rel="noopener">공식 사이트에서 열기</a><button type="button" class="btn" id="offNo">닫기</button></div>`;
@@ -2877,7 +3024,7 @@ const cloud={synced:{},unsub:null,
  watch(fu){if(cloud.unsub)cloud.unsub();cloud.unsub=FB.onSnapshot(cloud.ref(fu.uid),snap=>{if(!snap.exists()||snap.metadata.hasPendingWrites)return;
   const u=snap.data(),j=stab(cloud.clean(u));if(cloud.synced[u.email]===j)return;cloud.keep(u,fu.uid);
   if(ld('spn_session',null)!==u.email)sv('spn_session',u.email,true);authUI();
-  const pg=document.querySelector('.page.on');if(pg&&pg.dataset.page==='mypage')renderMy()},e=>console.warn('[spn] watch',e))}};
+  const pg=document.querySelector('.page.on');if(pg&&pg.dataset.page==='mypage')renderMy();else if(pg&&['app','cal','chat'].includes(pg.dataset.page)&&!(document.activeElement&&document.activeElement.id==='apTx'))appRender(pg.dataset.page)},e=>console.warn('[spn] watch',e))}};
 function cloudSave(k,v){if(!FB||!FB.auth.currentUser||!v)return;
  if(k==='spn_users'){if(isMaster())Object.values(v).forEach(u=>cloud.push(u));else{const em=ld('spn_session',null);if(v[em])cloud.push(v[em])}}
  if(k==='spn_hq')cloud.hqPush(v)}
@@ -3212,6 +3359,206 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
    if(!io){el.classList.add('rv','in');return}el.classList.add('rv');io.observe(el)}))};
  if(io){mark();const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(mark,60)});['#prodGrid','#homeNews','#allNews','#pdBody','#flow','#rxList'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{childList:true})})}
 }
+/* ===== SERAPUNIN app mode (installed web app / ?app) ===== */
+const APP=(()=>{try{const q=new URLSearchParams(location.search).has('app');if(q)sessionStorage.setItem('spn_app','1');
+ return q||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||sessionStorage.getItem('spn_app')==='1'}catch(e){return false}})();
+if(APP)document.documentElement.classList.add('app');
+Object.assign(NAMES,{app:'앱 홈',cal:'캘린더',chat:'상담',reviews:'후기',install:'앱 설치'});
+const AP_IC={
+ rx:'<path d="M7 3h10v4H7zM5 7h14v14H5z"/><path d="M12 10v8M8 14h8"/>',
+ pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.2l5 7.2"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+ pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+ chat:'<path d="M4 5.5h16v10H9l-5 4z"/>',
+ me:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4-5.6 7.5-5.6s6.3 1.6 7.5 5.6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',
+ arrow:'<path d="M5 12h13M13 6l6 6-6 6"/>',
+ send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>'};
+const apI=(k,c='')=>`<svg class="api ${c}" viewBox="0 0 24 24" aria-hidden="true">${AP_IC[k]}</svg>`;
+const apTabs=[['app','홈','home'],['cal','캘린더','cal'],['stores','약국 찾기','pin'],['chat','상담','chat'],['mypage','마이','me']];
+{const nav=document.createElement('nav');nav.className='tabbar';nav.id='tabbar';nav.setAttribute('aria-label','앱 메뉴');
+ nav.innerHTML=apTabs.map(([h,t,i])=>`<a href="#${h}" data-t="${h}">${apI(i)}<span>${t}</span><i class="tbd" hidden></i></a>`).join('');document.body.appendChild(nav)}
+const apTab=h=>{const map={login:'mypage',signup:'mypage',findpw:'mypage',admin:'chat',reviews:'app',products:'app',product:'app'};const k=map[h]||h;
+ document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.t===k));
+ const u=me(),un=u?apUnread(u):0,b=document.querySelector('#tabbar a[data-t="chat"] .tbd');if(b)b.hidden=!un;
+ const cb=document.querySelector('#tabbar a[data-t="cal"] .tbd');if(cb)cb.hidden=!(u&&u.ship&&!u.ship.done)};
+
+/* ---------- shared bits ---------- */
+const apUnread=u=>{const seen=u.chatSeen||0;return (u.chat||[]).filter(m=>m.from!=='me'&&m.ts>seen).length};
+const apISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const apDays=dt=>{const [y,m,d]=dt.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,d)-t)/864e5)};
+const apCount=sh=>{const s=visitStart(sh),e=visitEnd(sh),n=Date.now();if(n>=e)return '완료';if(n>=s)return '방문 중';const dd=apDays(sh.date);if(dd>0)return `D-${dd}`;
+ const m=Math.max(1,Math.round((s-n)/6e4));return m>=60?`${Math.floor(m/60)}시간 ${m%60}분 뒤`:`${m}분 뒤`};
+const apC=u=>u&&u.counselor&&COUNSELORS.find(x=>x.id===u.counselor.id);
+const apMask=n=>{const a=[...String(n||'').trim()];return !a.length?'회원':a.length<3?a[0]+'*':a[0]+'*'.repeat(a.length-2)+a[a.length-1]};
+const apRecISO=r=>{const m=String(r.date||'').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);if(m)return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;return r.ts?apISO(new Date(r.ts)):''};
+const apVisitCard=(u,sh)=>{const [y,m,d]=sh.date.split('-').map(Number);const w='일월화수목금토'[new Date(y,m-1,d).getDay()];const c=apC(u);const dd=apDays(sh.date);
+ return `<a class="apv" href="#visit"><div><span class="apl">다음 방문 상담${dd>=0&&dd<=3?` · <b>${dd===0?'오늘이에요':dd===1?'내일이에요':dd+'일 남았어요'}</b>`:''}</span><b class="apd">${pad(d)}</b><span class="apm">${y}년 ${m}월 · ${w}요일</span><span class="aps">${esc(sh.slot)}</span></div>
+ <div class="apvr"><span class="apcd" data-cd>${apCount(sh)}</span>${c?`<img src="a/${c.id}.webp" alt=""><span class="apcn">${esc(c.name)} ${c.yrs>=13?'수석':'상담사'}</span>`:'<span class="apcn">상담사 배정 중</span>'}</div></a>`};
+
+/* ---------- home ---------- */
+const AP_HI=['ATARAXIA','AMYGLIN','ANXIOLIN','VALENCIN','RUMICUT','HEDONIN','LIMBIX','CORTEXIN','AFFECTRA','EUTHYMIN','ANXIOLIX'];
+function renderAppHome(){const u=me();if(u)syncVisit(u);const h=new Date().getHours();
+ const greet=h>=5&&h<11?'좋은 아침이에요,':h<17&&h>=11?'좋은 오후예요,':h>=17&&h<22?'편안한 저녁이에요,':'오늘도 수고했어요,';
+ const sh=u&&u.ship&&!u.ship.done?u.ship:null;const r=u&&latestRec(u);const p=r&&byId[r.pid];const st=r&&recStatus(u,r);
+ const rv=apRevCache.items.slice(0,2);
+ $('#apHome').innerHTML=`<header class="aph"><a class="apav" href="#mypage" aria-label="마이페이지">${u&&u.avatar?`<img src="${u.avatar}" alt="">`:'<img src="a/sym.webp" alt="" class="sy">'}</a>
+  <div class="apgt"><span>${greet}</span><b>${u?esc(u.name)+' 님':isMaster()?'세라퓨닌 연구원 님':'세라퓨닌에 오신 걸 환영해요'}</b></div>
+  <a class="apbell" href="#cal" aria-label="방문 상담 알림 · 캘린더">${apI('bell')}${sh?'<i></i>':''}</a></header>
+ <a class="apsearch" href="#products">${apI('search')}<span>제품 · 디저트 · 효능 검색</span></a>
+ ${sh?apVisitCard(u,sh):`<a class="apban" href="#rx"><div><b>오늘 내 마음 처방 받기</b><p>18가지 질문으로 지금의 감정을<br>살펴보고 처방전을 받아요.</p><span>처방 받기 ${apI('arrow')}</span></div><img src="a/cta_rx.webp" alt=""></a>`}
+ <section class="apcard"><h3>빠른 메뉴</h3><div class="apq">
+  <a href="#rx"><i>${apI('rx')}</i>처방 받기</a><a href="#products"><i>${apI('pill')}</i>제품</a><a href="#visit"><i>${apI('cal')}</i>방문 상담</a><a href="#reviews"><i>${apI('star')}</i>후기</a></div></section>
+ ${r&&p?`<a class="aprx" href="#mypage"><div class="aprh"><b>나의 최근 처방</b><span>${esc(r.date)}</span></div><div class="aprm">
+  <div><small>메인 처방</small><b>${p.id}</b><small>${esc(p.form)}</small></div><div><small>주된 감정</small><b>${r.emo&&r.emo[0]?esc(r.emo[0].name):'-'}</b><small>${r.emo&&r.emo[0]?r.emo[0].pct+'%':''}</small></div>
+  <div><small>상태</small><b>${st.k==='done'?'받음':st.k==='plan'?'방문 예정':'준비 중'}</b><small>${st.k==='done'?'방문 완료':'방문 상담 전'}</small></div></div></a>`:''}
+ <section><div class="apsh"><h3>추천 제품</h3><a href="#products">전체 보기</a></div><div class="aprail">${AP_HI.map(id=>{const q=byId[id];return `<a class="apt" href="#product-${id.toLowerCase()}"><small>${esc(q.cls)}</small><img src="a/h_${id.toLowerCase()}.webp" alt="" loading="lazy"><b>${q.id}</b><span>${esc(q.kr)} · ${esc(q.form)}</span></a>`}).join('')}</div></section>
+ ${rv.length?`<section><div class="apsh"><h3>고객 후기</h3><a href="#reviews">전체 보기</a></div>${rv.map(x=>apRevCard(x,true)).join('')}</section>`:''}
+ <section><div class="apsh"><h3>세라퓨닌 소식</h3></div>${NEWS.slice().sort((a,b)=>a[0]<b[0]?1:-1).slice(0,5).map(n=>`<div class="apn"><img src="a/${n[4]}.webp" alt="" loading="lazy"><div><small>${n[0]} · ${esc(n[1])}</small><b>${n[2]}</b><p>${n[3].replace(/<br>/g,' ')}</p></div></div>`).join('')}</section>
+ <footer class="apft"><b>세라퓨닌 제약 · 본사 약국·연구소</b><span>경기 안성시 중앙로 327 · 매일 11:00 – 20:00</span><a href="#about">회사소개 · 연구개발 보기</a></footer>`;
+ if(!apRevCache.t)apRevLoad().then(()=>{if(location.hash==='#app'||location.hash==='')renderAppHome()})}
+setInterval(()=>document.querySelectorAll('[data-cd]').forEach(e=>{const u=me();if(u&&u.ship)e.textContent=apCount(u.ship)}),30000);
+
+/* ---------- calendar ---------- */
+let apCalM=null,apCalSel=null;
+function renderCal(){const u=me();if(u)syncVisit(u);const now=new Date();if(!apCalM)apCalM=new Date(now.getFullYear(),now.getMonth(),1);if(!apCalSel)apCalSel=apISO(now);
+ const ev={};const add=(d,e)=>{if(!d)return;(ev[d]=ev[d]||[]).push(e)};
+ if(u){const sh=u.ship;if(sh&&sh.date)add(sh.date,{k:sh.done?'done':'visit',sh});(u.visits||[]).forEach(v=>{if(sh&&sh.date===v.date&&sh.slot===v.slot&&v.done)return;add(v.date,{k:v.cancelled?'cancel':'done',sh:v})});
+  (u.rx||[]).forEach(r=>add(apRecISO(r),{k:'rx',r}))}
+ const y=apCalM.getFullYear(),m=apCalM.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=apISO(now);
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let d=1;d<=n;d++){const iso=`${y}-${pad(m+1)}-${pad(d)}`;const e=ev[iso]||[];const ks=[...new Set(e.map(x=>x.k))];
+  cells+=`<button type="button" data-d="${iso}" class="${iso===td?'td ':''}${iso===apCalSel?'sel':''}"><b>${d}</b><i>${ks.map(k=>`<em class="k-${k}"></em>`).join('')}</i></button>`}
+ const sh=u&&u.ship&&!u.ship.done?u.ship:null;const dd=sh?apDays(sh.date):null;
+ const list=(ev[apCalSel]||[]).map(e=>{if(e.k==='rx'){const p=byId[e.r.pid];return `<div class="ape k-rx"><span>처방전 발급</span><b>${p?p.id:''}${e.r.pid2&&byId[e.r.pid2]?' + '+e.r.pid2:''}</b><p>${p?esc(p.kr+' · '+p.form):''}</p><a href="#mypage">처방 기록 보기</a></div>`}
+  const c=e.k==='visit'?apC(u):COUNSELORS.find(x=>x.id===e.sh.counselor);
+  return `<div class="ape k-${e.k}"><span>${e.k==='visit'?'방문 상담 예정':e.k==='cancel'?'취소한 방문 상담':'방문 상담 완료'}</span><b>${esc(e.sh.slot||'')}</b><p>${c?esc(c.name)+' 상담사와 연구원':''}${e.k==='visit'&&e.sh.addr1?'<br>'+esc(e.sh.addr1):''}</p>${e.k==='visit'?'<a href="#visit">자세히 보기 · 변경</a>':''}</div>`}).join('');
+ const [sy,sm,sd]=apCalSel.split('-').map(Number);
+ $('#apCal').innerHTML=`<header class="aptop"><h1>캘린더</h1></header>
+ ${sh?`<div class="apdday"><b>${dd===0?'오늘':dd===1?'내일':'D-'+dd}</b><div><strong>${dd<=3?'방문 상담이 다가와요':'방문 상담 예정'}</strong><span>${esc(fmtVisit(sh.date,sh.slot))}</span></div></div>`:u?'':`<div class="apnote">로그인하면 방문 상담 일정과 처방 기록이 캘린더에 표시돼요. <a href="#login">로그인</a></div>`}
+ <section class="apcard apcal"><div class="apcm"><button type="button" id="cPrev" aria-label="이전 달">${apI('back')}</button><b>${y}년 ${m+1}월</b><button type="button" id="cNext" aria-label="다음 달" class="rv">${apI('back')}</button></div>
+ <div class="apwk">${'일월화수목금토'.split('').map(w=>`<span>${w}</span>`).join('')}</div><div class="apgrid">${cells}</div>
+ <div class="aplg"><span><em class="k-visit"></em>방문 상담</span><span><em class="k-done"></em>완료</span><span><em class="k-rx"></em>처방전</span></div></section>
+ <section><div class="apsh"><h3>${sm}월 ${sd}일</h3></div>${list||'<p class="apempty">이 날은 일정이 없어요.</p>'}</section>
+ ${u&&!sh?`<a class="btn solid apfull" href="#visit">방문 상담 신청하기</a>`:''}
+ <p class="aphint">방문 3일 전부터 앱 홈과 캘린더에 남은 날짜를 크게 보여 드려요.</p>`;
+ $('#cPrev').onclick=()=>{apCalM=new Date(y,m-1,1);renderCal()};$('#cNext').onclick=()=>{apCalM=new Date(y,m+1,1);renderCal()};
+ document.querySelectorAll('.apgrid button').forEach(b=>b.onclick=()=>{apCalSel=b.dataset.d;renderCal()})}
+
+/* ---------- chat ---------- */
+let apMode='bot';const apBot=[{me:0,t:'안녕하세요, 세라 안내봇이에요. 복용 방법, 내 처방, 방문 상담 일정처럼 궁금한 걸 물어보세요. 사람의 답이 필요하면 약사 문의로 이어 드려요.'}];let apInbox=null;
+const AP_CAUT=['복용 후 몇 시간 동안은 부정 감정뿐 아니라 긍정 감정도 잠시 옅게 느껴질 수 있어요.','기억을 지우는 약이 아니에요. 일어난 일은 그대로 남고, 정서적 과부하만 덜어 줘요.','복용 전후 4시간은 술과 고카페인을 피하고, 서늘한 곳에 보관하세요. 다른 사람에게 주지 마세요.'];
+const apAnswer=q=>{const t=q.toLowerCase().replace(/\s/g,'');const has=(...w)=>w.some(x=>t.includes(x));const u=me();const r=u&&latestRec(u);
+ if(CRISIS.test(q))return {t:'많이 힘든 마음이 느껴져요. 지금은 사람과 이야기하는 게 먼저예요.\n• 자살예방상담전화 109 (24시간)\n• 정신건강위기상담 1577-0199\n• 긴급 상황 112 · 119\n혼자 견디지 않아도 돼요.',a:[['약사에게 이야기하기','ph:'+q]]};
+ const p=P.find(x=>t.includes(x.id.toLowerCase())||t.includes(x.kr));
+ if(p)return {t:`${p.id} (${p.kr} · ${p.form})\n${p.sum}\n\n복용: ${(DOSE[p.id]||[''])[0]}`,a:[['제품 자세히','#product-'+p.id.toLowerCase()],['나에게 맞는지 처방 받기','#rx']]};
+ if(has('안녕','하이','hello','hi'))return {t:'안녕하세요! 무엇을 도와 드릴까요? 아래 버튼을 눌러도 돼요.'};
+ if(has('복용','먹는','먹어','섭취')){const q1=r&&byId[r.pid];if(q1)return {t:`최근 처방 ${q1.id}(${q1.form}) 복용 안내예요.\n• ${intakeLines(r).join('\n• ')}`,a:[['주의할 점','주의할 점']]};
+  return {t:'디저트 모양에 따라 먹는 법이 달라요.\n• 별사탕·캔디형: 깨물지 말고 입안에서 천천히 녹여요.\n• 마카롱·머랭형: 개봉 후 5분 안에 먹어요.\n• 케이크·에클레어형: 식후 30분쯤 따뜻한 음료와 함께 먹어요.',a:[['처방 받기','#rx']]}}
+ if(has('내처방','처방전','처방결과','무슨약','어떤약')){if(r){const ns=[r.pid,r.pid2].filter(x=>x&&byId[x]).map(x=>`${x}(${byId[x].kr})`).join(' + ');const em=(r.emo||[]).slice(0,2).map(e=>`${e.name} ${e.pct}%`).join(', ');
+  return {t:`${r.date}에 받은 처방은 ${ns}이에요.${em?'\n주된 감정: '+em:''}\n처방전 전체는 마이 › 처방 기록에서 볼 수 있어요.`,a:[['방문 상담 신청','#visit'],['다시 처방 받기','#rx']]}}
+  return {t:u?'아직 받은 처방이 없어요. 18가지 질문에 답하면 처방전을 받을 수 있어요.':'로그인하면 내 처방을 알려 드릴 수 있어요. 로그인 없이도 처방은 받을 수 있어요.',a:[['처방 받기','#rx']]}}
+ if(has('취소','변경','바꾸','미루'))return {t:'방문 상담은 방문 전날까지 앱에서 날짜 · 시간 · 주소를 바꾸거나 취소할 수 있어요. 당일 변경은 약국(031-1234-5678)으로 전화해 주세요.',a:[['방문 상담 열기','#visit']]};
+ if(has('방문','상담일','예약','일정','언제와','몇시')){const sh=u&&u.ship&&!u.ship.done&&u.ship;if(sh){const c=apC(u);return {t:`다음 방문 상담은 ${fmtVisit(sh.date,sh.slot)}이에요.\n${c?c.name+' 상담사와 연구원이':'담당 상담사와 연구원이'} 찾아가요.`,a:[['자세히','#visit'],['캘린더','#cal']]}}
+  return {t:'예정된 방문 상담이 없어요. 처방을 받은 뒤 주소와 희망 시간을 적으면 담당 상담사와 연구원이 배정돼요.',a:r?[['방문 상담 신청','#visit']]:[['처방 받기','#rx']]}}
+ if(has('약국','위치','주소','어디','가까운','매장','지점','본사'))return {t:'본사(경기 안성시 중앙로 327)는 약국과 연구소가 함께 있고, 전국 분점은 약국으로 운영해요. 집 주소를 넣으면 가까운 순으로 보여 드려요.',a:[['약국 찾기','#stores']]};
+ if(has('부작용','주의','같이먹','술','알코올','카페인','임신','어린이','아이'))return {t:AP_CAUT.map(x=>'• '+x).join('\n')+'\n건강 상태나 다른 약과 함께 먹는 문제는 약사에게 꼭 물어봐 주세요.',a:[['약사에게 묻기','ph:'+q]]};
+ if(has('가격','비용','얼마','결제'))return {t:'처방약은 방문 상담 때 함께 전해 드리고, 가격은 처방 내용에 따라 약사가 안내해요.',a:[['약사에게 묻기','ph:'+q]]};
+ if(has('후기','리뷰','효과'))return {t:'다른 분들의 방문 상담 후기와 복용 후 감정의 무게가 얼마나 줄었는지 볼 수 있어요.',a:[['후기 보기','#reviews']]};
+ return {t:'그 질문은 약사가 직접 답하는 게 좋겠어요. 약사 문의로 보내 드릴까요? 보통 운영 시간(11:00 – 20:00) 안에 답해요.',a:[['약사에게 보내기','ph:'+q]]}};
+const apTime=ts=>{const d=new Date(ts);return `${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const apBubble=(mine,text,meta='')=>`<div class="apb ${mine?'me':''}"><p>${esc(text).replace(/\n/g,'<br>')}</p>${meta?`<small>${meta}</small>`:''}</div>`;
+let apDraft='';
+function renderChat(){const u=me(),mst=isMaster();if(mst&&apMode==='ph')apMode='inbox';if(!mst&&apMode==='inbox')apMode='bot';
+ const tabs=[['bot','세라 안내봇'],[mst?'inbox':'ph',mst?'문의함':'약사 문의']];
+ let body='';
+ if(apMode==='bot'){body=`<div class="apmsgs" id="apMsgs">${apBot.map(m=>apBubble(m.me,m.t)+(m.a?`<div class="apacts">${m.a.map(([l,v])=>`<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`:'')).join('')}</div>
+`}
+ else if(apMode==='ph'){if(!u)body=`<div class="apnote">약사 문의는 로그인한 뒤 남길 수 있어요. 답장은 이 화면과 마이 탭에서 확인해요. <a href="#login">로그인</a></div>`;
+  else{const ms=(u.chat||[]).slice().sort((a,b)=>a.ts-b.ts);body=`<div class="apmsgs" id="apMsgs">${apBubble(0,'세라퓨닌 약사예요. 복용이나 처방에 관한 질문을 남겨 주시면 운영 시간(11:00 – 20:00) 안에 답해 드려요.')}${ms.map(m=>apBubble(m.from==='me',m.text,(m.from==='me'?'':esc(m.by||'세라퓨닌 약사')+' · ')+apTime(m.ts))).join('')}</div>`;
+   if(apUnread(u)){u.chatSeen=Date.now();putUser(u);setTimeout(()=>apTab('chat'),50)}}}
+ else{const all=Object.values(users()).filter(x=>(x.chat||[]).length).sort((a,b)=>Math.max(...b.chat.map(m=>m.ts))-Math.max(...a.chat.map(m=>m.ts)));
+  if(apInbox){const t=users()[apInbox];const ms=(t&&t.chat||[]).slice().sort((a,b)=>a.ts-b.ts);body=`<button type="button" class="apback" id="ibBack">${apI('back')} 문의함</button><div class="apwho"><b>${esc(t?t.name:'')}</b><span>${esc(apInbox)}</span></div><div class="apmsgs" id="apMsgs">${ms.map(m=>apBubble(m.from!=='me',m.text,(m.from==='me'?'회원':'답장')+' · '+apTime(m.ts))).join('')}</div>`}
+  else body=all.length?`<div class="apib">${all.map(x=>{const l=x.chat.slice().sort((a,b)=>a.ts-b.ts).pop();return `<button type="button" data-em="${esc(x.email)}"><b>${esc(x.name)}${l.from==='me'?' <em>답장 필요</em>':''}</b><p>${esc(l.text)}</p><small>${apTime(l.ts)}</small></button>`}).join('')}</div>`:'<p class="apempty">아직 들어온 문의가 없어요.</p>'}
+ const canType=apMode==='bot'||(apMode==='ph'&&u)||(apMode==='inbox'&&apInbox);
+ $('#apChat').innerHTML=`<header class="aptop"><h1>상담</h1></header><div class="apseg">${tabs.map(([k,l])=>`<button type="button" data-m="${k}" class="${apMode===k?'on':''}">${l}</button>`).join('')}</div>${body}
+ ${canType?`<div class="apfoot">${apMode==='bot'?`<div class="apchips">${['복용 방법','내 처방','방문 상담 일정','가까운 약국','주의할 점','취소 · 변경'].map(c=>`<button type="button" data-q="${c}">${c}</button>`).join('')}</div>`:''}<form class="apin" id="apIn"><input id="apTx" maxlength="400" placeholder="${apMode==='bot'?'궁금한 걸 물어보세요':apMode==='ph'?'약사에게 보낼 내용을 적어 주세요':'답장을 적어 주세요'}" autocomplete="off" value="${esc(apDraft)}"><button aria-label="보내기">${apI('send')}</button></form></div>`:''}`;
+ apDraft='';
+ document.querySelectorAll('.apseg button').forEach(b=>b.onclick=()=>{apMode=b.dataset.m;apInbox=null;renderChat()});
+ document.querySelectorAll('.apchips button').forEach(b=>b.onclick=()=>apAsk(b.dataset.q));
+ document.querySelectorAll('.apacts button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v.startsWith('ph:')){apMode='ph';apDraft=v.slice(3);renderChat()}else if(v.startsWith('#'))location.hash=v.slice(1);else apAsk(v)});
+ document.querySelectorAll('.apib button').forEach(b=>b.onclick=()=>{apInbox=b.dataset.em;renderChat()});
+ const bk=$('#ibBack');if(bk)bk.onclick=()=>{apInbox=null;renderChat()};
+ const f=$('#apIn');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#apTx').value.trim();if(!v)return;
+  if(apMode==='bot')apAsk(v);
+  else if(apMode==='ph'){const u2=me();if(!u2)return;u2.chat=(u2.chat||[]).concat({from:'me',text:v,ts:Date.now()}).slice(-200);putUser(u2);renderChat();toast('약사에게 보냈어요')}
+  else{const all=users();const t=all[apInbox];if(!t)return;t.chat=(t.chat||[]).concat({from:'staff',text:v,ts:Date.now(),by:'세라퓨닌 약사'}).slice(-200);putUser(t);renderChat();toast('답장을 보냈어요')}};
+ if($('#apMsgs')&&location.hash==='#chat')requestAnimationFrame(()=>window.scrollTo(0,document.documentElement.scrollHeight))}
+const apAsk=q=>{apBot.push({me:1,t:q});const a=apAnswer(q);apBot.push({me:0,t:a.t,a:a.a});renderChat()};
+
+/* ---------- reviews ---------- */
+const apRevCache={items:[],t:0,off:false};
+const apRevLoad=async()=>{const fb=FB||(await fbReady);try{if(fb){const s=await fb.getDocs(fb.collection(fb.db,'reviews'));const a=[];s.forEach(d=>a.push(Object.assign({id:d.id},d.data())));apRevCache.items=a}
+  else apRevCache.items=ld('spn_reviews',[]);apRevCache.off=false}catch(e){console.warn('[spn] reviews',e);apRevCache.off=true}
+ apRevCache.items=apRevCache.items.filter(r=>r&&r.text&&(r.kind==='visit'||r.kind==='dose')).sort((a,b)=>b.ts-a.ts);apRevCache.t=Date.now();return apRevCache.items};
+const apRevCard=(r,compact)=>{const p=byId[r.pid],c=COUNSELORS.find(x=>x.id===r.counselor);const u=me();const mine=(u&&r.uid&&r.uid===u.uid)||isMaster();
+ const imp=r.before>0?Math.max(0,Math.round((r.before-r.after)/r.before*100)):0;
+ return `<article class="aprv"><div class="aprvh"><b>${esc(apMask(r.name))}</b><span class="tag ${r.kind}">${r.kind==='visit'?'방문 상담':'복용 후기'}</span><small>${apISO(new Date(r.ts)).replace(/-/g,'.')}</small></div>
+ ${r.kind==='visit'?`<div class="apstars" aria-label="별점 ${r.rating}점">${'★'.repeat(r.rating)}<span>${'★'.repeat(5-r.rating)}</span></div>${c?`<small class="aprvs">${esc(c.name)} 상담사와 연구원</small>`:''}`
+ :`<div class="apw"><span>감정의 무게</span><b>${r.before}</b>${apI('arrow')}<b>${r.after}</b><em>${imp}% 가벼워졌어요</em></div>${p?`<small class="aprvs">${p.id} · ${esc(p.form)}</small>`:''}`}
+ <p class="${compact?'cl':''}">${esc(r.text)}</p>${!compact&&mine&&r.id?`<button type="button" class="aprvdel" data-id="${esc(r.id)}">삭제</button>`:''}</article>`};
+let apRevF='all',apRevW=null;
+async function renderReviews(){const box=$('#apRev');const u=me();
+ const draw=()=>{const it=apRevCache.items;const vs=it.filter(r=>r.kind==='visit'&&r.rating>0),ds=it.filter(r=>r.kind==='dose'&&r.before>0);
+  const avg=vs.length?(vs.reduce((a,r)=>a+r.rating,0)/vs.length).toFixed(1):'-';const imp=ds.length?Math.round(ds.reduce((a,r)=>a+Math.max(0,(r.before-r.after)/r.before*100),0)/ds.length):0;
+  const doneV=u?[...(u.visits||[]).filter(v=>v.done),...(u.ship&&u.ship.done?[{date:u.ship.date,slot:u.ship.slot,counselor:u.counselor&&u.counselor.id}]:[])]:[];
+  const delRx=u?(u.rx||[]).filter(r=>r.delivered):[];const shown=it.filter(r=>apRevF==='all'||r.kind===apRevF);
+  box.innerHTML=`<header class="aptop"><a class="apbk" href="#app" aria-label="뒤로">${apI('back')}</a><h1>고객 후기</h1></header>
+  <div class="aprsum"><div><small>방문 상담 평점</small><b>${avg}</b><span>${vs.length}개 후기</span></div><div><small>복용 후 감정의 무게</small><b>${ds.length?imp+'%':'-'}</b><span>평균 감소 · ${ds.length}개</span></div></div>
+  <div class="aprwb"><button type="button" class="btn solid" data-w="visit">방문 상담 후기 쓰기</button><button type="button" class="btn" data-w="dose">복용 후기 쓰기</button></div>
+  <div id="aprForm"></div>
+  <div class="apfilt">${[['all','전체'],['visit','방문 상담'],['dose','복용']].map(([k,l])=>`<button type="button" data-f="${k}" class="${apRevF===k?'on':''}">${l}</button>`).join('')}</div>
+  ${apRevCache.off?'<p class="apempty">후기 저장소를 준비하고 있어요. 잠시 뒤 다시 열어 주세요.</p>':shown.length?shown.map(r=>apRevCard(r,false)).join(''):'<p class="apempty">아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>'}`;
+  box.querySelectorAll('.apfilt button').forEach(b=>b.onclick=()=>{apRevF=b.dataset.f;draw()});
+  box.querySelectorAll('.aprvdel').forEach(b=>b.onclick=async()=>{if(!confirmDel())return;try{const fb=FB;if(fb)await fb.deleteDoc(fb.doc(fb.db,'reviews',b.dataset.id));else sv('spn_reviews',ld('spn_reviews',[]).filter(r=>r.id!==b.dataset.id));
+   apRevCache.items=apRevCache.items.filter(r=>r.id!==b.dataset.id);draw();toast('후기를 삭제했어요')}catch(e){toast('삭제하지 못했어요')}});
+  box.querySelectorAll('.aprwb button').forEach(b=>b.onclick=()=>{const k=b.dataset.w,f=$('#aprForm');
+   if(!u){f.innerHTML=`<div class="apnote">후기는 로그인한 회원만 남길 수 있어요. <a href="#login">로그인</a></div>`;return}
+   if(k==='visit'&&!doneV.length){f.innerHTML='<div class="apnote">방문 상담을 마친 뒤에 후기를 남길 수 있어요.</div>';return}
+   if(k==='dose'&&!delRx.length){f.innerHTML='<div class="apnote">처방약을 받은 뒤(방문 상담 완료 후)에 복용 후기를 남길 수 있어요.</div>';return}
+   const lastV=doneV[doneV.length-1];
+   f.innerHTML=`<form class="apcard aprf" id="aprf"><h3>${k==='visit'?'방문 상담 후기':'복용 후기'}</h3>
+   ${k==='visit'?`<p class="aph2">${esc(fmtVisit(lastV.date,lastV.slot))}${lastV.counselor&&COUNSELORS.find(x=>x.id===lastV.counselor)?' · '+esc(COUNSELORS.find(x=>x.id===lastV.counselor).name)+' 상담사와 연구원':''}</p><div class="apstarin" role="radiogroup" aria-label="별점">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n}점">★</button>`).join('')}</div>`
+   :`<label>복용한 처방<select id="rvP">${[...new Set(delRx.map(r=>r.pid))].map(id=>`<option value="${id}">${id} · ${esc(byId[id]?byId[id].kr:'')}</option>`).join('')}</select></label>
+     <label>먹기 전 감정의 무게 <output id="bO">7</output><input type="range" id="rvB" min="0" max="10" value="7"></label><label>먹은 뒤 감정의 무게 <output id="aO">3</output><input type="range" id="rvA" min="0" max="10" value="3"></label>`}
+   <label>후기<textarea id="rvT" maxlength="400" rows="4" placeholder="어떤 점이 좋았는지, 무엇이 달라졌는지 편하게 적어 주세요."></textarea></label><p class="err" id="rvE"></p><button class="btn solid">후기 올리기</button></form>`;
+   let star=5;const paint=()=>f.querySelectorAll('.apstarin button').forEach(x=>x.classList.toggle('on',+x.dataset.s<=star));paint();
+   f.querySelectorAll('.apstarin button').forEach(x=>x.onclick=()=>{star=+x.dataset.s;paint()});
+   const B=$('#rvB'),A=$('#rvA');if(B){B.oninput=()=>$('#bO').textContent=B.value;A.oninput=()=>$('#aO').textContent=A.value}
+   $('#aprf').onsubmit=async e=>{e.preventDefault();const t=$('#rvT').value.trim();if(t.length<5){$('#rvE').textContent='후기를 다섯 글자 이상 적어 주세요.';return}
+    const o={uid:u.uid||'',name:u.name||'회원',kind:k,text:t.slice(0,400),ts:Date.now()};
+    if(k==='visit'){o.rating=star;o.counselor=lastV.counselor||''}else{o.pid=$('#rvP').value;o.before=+B.value;o.after=+A.value}
+    try{const fb=FB;if(fb&&fb.auth.currentUser){o.uid=fb.auth.currentUser.uid;const ref=await fb.addDoc(fb.collection(fb.db,'reviews'),o);o.id=ref.id}
+     else if(fb){$('#rvE').textContent='다시 로그인한 뒤 올려 주세요.';return}
+     else{o.id='l'+Date.now();sv('spn_reviews',[o,...ld('spn_reviews',[])])}
+     apRevCache.items=[o,...apRevCache.items];draw();toast('후기를 올렸어요')}catch(err){console.warn(err);$('#rvE').textContent='후기를 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.'}}})};
+ draw();if(!apRevCache.t||Date.now()-apRevCache.t>30000){await apRevLoad();if(location.hash==='#reviews')draw()}}
+const confirmDel=()=>{try{return window.confirm('이 후기를 삭제할까요?')}catch(e){return true}};
+
+/* ---------- install guide ---------- */
+let apPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();apPrompt=e;const b=$('#insBtn');if(b)b.hidden=false});
+function renderInstall(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const b=$('#insBtn');if(b){b.hidden=!apPrompt;b.onclick=async()=>{if(!apPrompt)return;apPrompt.prompt();await apPrompt.userChoice.catch(()=>{});apPrompt=null;b.hidden=true}}
+ document.querySelectorAll('[data-os]').forEach(el=>el.classList.toggle('hl',el.dataset.os===(ios?'ios':'and')))}
+
+/* ---------- hook into router ---------- */
+const appRender=h=>{if(h==='app')renderAppHome();else if(h==='cal')renderCal();else if(h==='chat'){renderChat();if(isMaster()&&FB)cloud.loadAll().then(()=>{if(location.hash==='#chat'&&!(document.activeElement&&document.activeElement.id==='apTx'))renderChat()})}else if(h==='reviews')renderReviews();else if(h==='install')renderInstall();if(APP)apTab(h)};
+if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('[spn] sw',e)));
+
 window.addEventListener('hashchange',route);route();
 /* parallax for decorative layers (data-par = factor) */
 {const RMp=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=0;
