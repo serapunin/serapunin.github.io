@@ -883,6 +883,7 @@ p{margin:0 0 14px;max-width:64ch}
 @media(max-width:960px){.bi-mol{width:60px}}
 @media(prefers-reduced-motion:reduce){.bi-mol .mol-l>*{stroke-dashoffset:0}.bi-mol .mol-t{opacity:1}}
 .fld[hidden],.inp[hidden]{display:none!important}
+.fp-tips{margin:0 0 22px;padding:14px 18px 14px 32px;border-radius:12px;background:#F4F3F0;font-size:.92em;line-height:1.7;color:var(--ink)}
 /* home */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#0E1433}
@@ -1863,12 +1864,11 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   <section class="band"><div class="auth">
     <h2>비밀번호 재설정</h2>
     <div id="fpStep1">
-      <p class="lead">가입할 때 입력한 이름과 이메일을 확인한 뒤 새 비밀번호를 정할 수 있어요.</p>
+      <p class="lead">가입한 이메일 주소를 입력하면 비밀번호를 다시 설정할 수 있는 링크를 보내 드려요.</p>
       <form id="fFind1" novalidate>
-        <label class="fld" for="fpName">이름</label><input class="inp" id="fpName" maxlength="20" autocomplete="name">
         <label class="fld" for="fpEmail">이메일</label><input class="inp" id="fpEmail" type="email" autocomplete="email">
         <p class="err" id="fpErr1" role="alert"></p>
-        <button class="btn solid full" type="submit">본인 확인</button>
+        <button class="btn solid full" type="submit">재설정 링크 받기</button>
       </form>
     </div>
     <div id="fpStep2" hidden>
@@ -1879,6 +1879,11 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
         <p class="err" id="fpErr2" role="alert"></p>
         <button class="btn solid full" type="submit">비밀번호 변경</button>
       </form>
+    </div>
+    <div id="fpSent" hidden>
+      <p class="lead" id="fpSentMsg"></p>
+      <ul class="fp-tips"><li>메일이 보이지 않으면 스팸함·프로모션함을 확인해 주세요.</li><li>링크는 1시간 동안만 쓸 수 있어요.</li></ul>
+      <button class="btn line full" type="button" id="fpResend">메일 다시 받기</button>
     </div>
     <p class="alt-link"><a href="#login">로그인으로 돌아가기</a></p>
   </div></section>
@@ -2497,7 +2502,7 @@ const fbReady=(FB_CFG.apiKey&&CLOUD_HOST)?(async()=>{try{
  const [A,Au,F]=await Promise.all([import(FB_V+'firebase-app.js'),import(FB_V+'firebase-auth.js'),import(FB_V+'firebase-firestore.js')]);
  const app=A.initializeApp(FB_CFG);
  if(APPCHECK_KEY){try{const AC=await import(FB_V+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('[spn] app check',e)}}
- const auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence]});
+ const auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence]});auth.languageCode='ko';
  return Object.assign({},Au,F,{app,auth,db:F.getFirestore(app)})}catch(e){console.warn('[spn] cloud off',e);return null}})():Promise.resolve(null);
 const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v);
 const cloud={synced:{},unsub:null,
@@ -2701,15 +2706,35 @@ const renderShip=()=>{const u=me();if(!u)return;const sh=u.ship;const box=$('#sh
   delete cu.ship;delete cu.counselor;delete cu.triedC;putUser(cu);renderShip();renderMy();toast('방문 상담을 취소했어요. 필요할 때 다시 신청해 주세요.')}};
 /* password reset */
 let fpEmail='';
-const resetFind=()=>{fpEmail='';$('#fpStep1').hidden=false;$('#fpStep2').hidden=true;$('#fFind2').hidden=false;if(FB||CLOUD_HOST){$('#fpStep1 .lead').textContent='가입한 이메일로 비밀번호 재설정 링크를 보내 드려요.';$('#fpName').closest('form').querySelectorAll('[for=fpName],#fpName').forEach(x=>x.hidden=true);$('#fFind1 button').textContent='재설정 메일 받기'}$('#fFind1').reset();$('#fFind2').reset();$('#fpErr1').textContent=$('#fpErr2').textContent=LS?'':'이 브라우저에서는 회원 기능을 사용할 수 없어요.'};
+let fpOob='',fpLast='';
+const resetFind=()=>{if(fpOob)return;fpEmail='';$('#fpStep1').hidden=false;$('#fpStep2').hidden=true;$('#fpSent').hidden=true;$('#fFind2').hidden=false;$('#fFind1').reset();$('#fFind2').reset();$('#fpErr1').textContent=$('#fpErr2').textContent=LS?'':'이 브라우저에서는 회원 기능을 사용할 수 없어요.'};
 $('#fFind1').addEventListener('submit',async e=>{e.preventDefault();const err=$('#fpErr1');if(!LS)return;if(CLOUD_HOST&&!FB){err.textContent='잠시만요…';FB=await fbReady;err.textContent='';if(!FB){err.textContent='회원 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';return}}
- const nm=$('#fpName').value.trim(),em=$('#fpEmail').value.trim().toLowerCase();
- if(FB){if(!em){err.textContent='이메일을 입력해 주세요.';return}try{await FB.sendPasswordResetEmail(FB.auth,em);err.textContent='';
-   $('#fpWho').textContent=`${em} 으로 비밀번호 재설정 메일을 보냈어요. 메일의 링크에서 새 비밀번호를 정한 뒤 로그인해 주세요.`;$('#fpStep1').hidden=true;$('#fpStep2').hidden=false;$('#fFind2').hidden=true}catch(x){err.textContent=fbErr(x)}return}
- if(!nm||!em){err.textContent='이름과 이메일을 모두 입력해 주세요.';return}
- const u=users()[em];if(!u||u.name!==nm){err.textContent='입력하신 정보와 일치하는 회원이 없어요.';return}
- err.textContent='';fpEmail=em;$('#fpWho').textContent=`${u.name} 님, 본인 확인이 완료되었어요. 새 비밀번호를 정해 주세요.`;$('#fpStep1').hidden=true;$('#fpStep2').hidden=false;setTimeout(()=>$('#fpPw').focus(),30)});
-$('#fFind2').addEventListener('submit',async e=>{e.preventDefault();const err=$('#fpErr2');const u=users()[fpEmail];if(!u){resetFind();return}
+ const em=$('#fpEmail').value.trim().toLowerCase();
+ if(!em){err.textContent='이메일을 입력해 주세요.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='이메일 형식을 확인해 주세요.';return}
+ if(FB){const btn=$('#fFind1 button');btn.disabled=true;try{await sendReset(em);err.textContent=''}catch(x){err.textContent=fbErr(x)}btn.disabled=false;return}
+ const u=users()[em];if(!u){err.textContent='가입되지 않은 이메일이에요. 주소를 다시 확인해 주세요.';return}
+ err.textContent='';fpEmail=em;$('#fpWho').textContent=`${u.name} 님, 새 비밀번호를 정해 주세요.`;$('#fpStep1').hidden=true;$('#fpStep2').hidden=false;setTimeout(()=>$('#fpPw').focus(),30)});
+const sendReset=async em=>{await FB.sendPasswordResetEmail(FB.auth,em);fpLast=em;
+ $('#fpSentMsg').innerHTML=`<b>${esc(em)}</b> 주소로 비밀번호 재설정 메일을 보냈어요.<br>메일의 <b>비밀번호 재설정</b> 버튼을 눌러 새 비밀번호를 정해 주세요.`;$('#fpStep1').hidden=true;$('#fpStep2').hidden=true;$('#fpSent').hidden=false};
+$('#fpResend').addEventListener('click',async e=>{const b=e.currentTarget;if(!fpLast||!FB)return;b.disabled=true;try{await sendReset(fpLast);toast('재설정 메일을 다시 보냈어요.')}catch(x){toast(fbErr(x))}setTimeout(()=>b.disabled=false,30000)});
+/* 메일 링크(?mode=resetPassword&oobCode=…)로 들어온 경우: 사이트 안에서 새 비밀번호 설정 */
+const oobQ=new URLSearchParams(location.search);
+if(oobQ.get('mode')==='resetPassword'&&oobQ.get('oobCode')){fpOob=oobQ.get('oobCode');history.replaceState(null,'',location.pathname+'#findpw');
+ const go=async()=>{if(location.hash!=='#findpw')location.hash='findpw';$('#fpStep1').hidden=true;$('#fpSent').hidden=true;$('#fpStep2').hidden=false;$('#fFind2').hidden=true;$('#fpWho').textContent='링크를 확인하고 있어요…';
+  FB=FB||await fbReady;if(!FB){$('#fpWho').textContent='회원 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';return}
+  try{fpEmail=await FB.verifyPasswordResetCode(FB.auth,fpOob);$('#fpWho').innerHTML=`<b>${esc(fpEmail)}</b> 계정의 새 비밀번호를 정해 주세요.`;$('#fFind2').hidden=false;setTimeout(()=>$('#fpPw').focus(),60)}
+  catch(x){fpOob='';$('#fpWho').textContent='링크가 만료되었거나 이미 사용되었어요. 재설정 메일을 다시 받아 주세요.';$('#fpStep1').hidden=false}};
+ setTimeout(go,0)}
+$('#fFind2').addEventListener('submit',async e=>{e.preventDefault();const err=$('#fpErr2');
+ if(fpOob){const pw=$('#fpPw').value,pw2=$('#fpPw2').value;
+  if(pw.length<8){err.textContent='비밀번호는 8자 이상으로 정해 주세요.';return}
+  if(pw!==pw2){err.textContent='비밀번호 확인이 일치하지 않아요.';return}
+  const b=$('#fFind2 button');b.disabled=true;
+  try{await FB.confirmPasswordReset(FB.auth,fpOob,pw);const em=fpEmail;fpOob='';fpEmail='';err.textContent='';$('#fFind2').reset();toast('비밀번호를 변경했어요. 새 비밀번호로 로그인해 주세요.');location.hash='login';setTimeout(()=>{$('#liEmail').value=em;$('#liPw').focus()},80)}
+  catch(x){err.textContent=x&&x.code==='auth/weak-password'?'더 안전한 비밀번호로 정해 주세요.':/expired|invalid-action/.test(x&&x.code||'')?'링크가 만료되었어요. 재설정 메일을 다시 받아 주세요.':fbErr(x)}
+  b.disabled=false;return}
+ const u=users()[fpEmail];if(!u){resetFind();return}
  const pw=$('#fpPw').value,pw2=$('#fpPw2').value;
  if(pw.length<8){err.textContent='비밀번호는 8자 이상으로 정해 주세요.';return}
  if(pw!==pw2){err.textContent='비밀번호 확인이 일치하지 않아요.';return}
