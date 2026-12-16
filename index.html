@@ -684,6 +684,12 @@ p{margin:0 0 14px;max-width:64ch}
 .mx .mn small,.mpv small{font-family:"KBIZ Myungjo L",serif!important;font-weight:400!important;letter-spacing:0;margin-left:.06em}
 .mc1 .mn small,.mc2 .mn small,.mc3 .mn small{font-size:.42em!important}
 .mpv small{font-size:.5em!important}
+.offsite{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:rgba(10,7,104,.45);backdrop-filter:blur(6px);padding:20px}
+.offsite.on{display:grid}
+.offbox{background:var(--cd);border-radius:22px;padding:30px 28px 24px;max-width:420px;box-shadow:0 30px 80px -30px rgba(10,7,104,.6);display:grid;gap:12px}
+.offbox h2{margin:0;font:400 22px/1.35 var(--mjm);color:var(--ink)}
+.offbox p{margin:0 0 6px;font:400 14.5px/1.7 var(--mj);color:#333}
+.offbox .btn{justify-content:center;width:100%}
 /* home */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#0E1433}
@@ -2040,7 +2046,7 @@ const go=pid=>{document.querySelectorAll('.page').forEach(s=>s.classList.toggle(
  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',a.dataset.p===navId));
  $('#cur').textContent=NAMES[pid]||'홈';renderMenu(navId);
  document.title=pid==='home'?'세라퓨닌 Serapunin':`${NAMES[pid]} | 세라퓨닌`;window.scrollTo(0,0)};
-const route=()=>{let h=location.hash.slice(1)||'home';const jmp=JUMP[h];h=ALIAS[h]||h;if(jmp)setTimeout(()=>document.getElementById(jmp)?.scrollIntoView({behavior:'smooth'}),120);
+const route=()=>{let h=location.hash.slice(1)||'home';if(!MEMBER_HERE&&['login','signup','findpw','mypage','admin','visit'].includes(h)){offsite(h);return}const jmp=JUMP[h];h=ALIAS[h]||h;if(jmp)setTimeout(()=>document.getElementById(jmp)?.scrollIntoView({behavior:'smooth'}),120);
  if(h==='rx'){openRx();return}
  if(h==='visit'){history.replaceState(null,'','#rx');openRx();if(me())startVisit();return}
  if(!rx.classList.contains('mini'))closeRx();closeMenu();closeSlip();
@@ -2055,6 +2061,11 @@ const route=()=>{let h=location.hash.slice(1)||'home';const jmp=JUMP[h];h=ALIAS[
  if(h.startsWith('product-')){if(detail(h.slice(8).toUpperCase())){last=h;go('product');return}h='products'}
  if(!document.querySelector(`.page[data-page="${h}"]`)){const el=document.getElementById(h),pg=el&&el.closest('.page');if(pg){last=pg.dataset.page;go(pg.dataset.page);setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),120);return}h='home'}
  last=h;go(h)};
+/* on preview hosts (claude.ai) accounts live only on the official site, so member pages send people there */
+function offsite(h){const go=SITE+'#'+(h==='visit'?'rx':h);let m=$('#offsite');if(!m){m=document.createElement('div');m.id='offsite';m.className='offsite';document.body.appendChild(m)}
+ m.innerHTML=`<div class="offbox" role="dialog" aria-modal="true" aria-labelledby="offT"><h2 id="offT">회원 기능은 공식 사이트에서 이용해 주세요</h2><p>로그인, 회원가입, 마이페이지, 방문 상담 신청은 회원 정보가 안전하게 저장되는 세라퓨닌 공식 사이트에서 이용할 수 있어요. 앱과 같은 계정을 써요.</p><a class="btn solid" href="${go}" target="_blank" rel="noopener">공식 사이트에서 열기</a><button type="button" class="btn" id="offNo">닫기</button></div>`;
+ m.classList.add('on');$('#offNo').onclick=()=>{m.classList.remove('on');history.replaceState(null,'',location.pathname+location.search+'#'+(last||'home'));};
+ m.onclick=e=>{if(e.target===m)$('#offNo').click()};history.replaceState(null,'',location.pathname+location.search+'#'+(last||'home'))}
 /* prescription test — 18-item questionnaire */
 const st={i:0,a:[],name:'',no:'',flags:null,ai:null};
 const rx=$('#rx');
@@ -2261,6 +2272,8 @@ const FB_CFG={apiKey:'AIzaSyBJJBPOh9sxC-jI1dwYWg-jFJaBlBc1E0Q',authDomain:'serap
 const FB_V='https://www.gstatic.com/firebasejs/10.14.1/';
 const CLOUD_HOST=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 let FB=null;
+const SITE='https://serapunin.github.io/';
+const MEMBER_HERE=CLOUD_HOST||/^127\.0\.0\.1$/.test(location.hostname)||location.protocol==='file:';
 const fbReady=(FB_CFG.apiKey&&CLOUD_HOST)?(async()=>{try{
  const [A,Au,F]=await Promise.all([import(FB_V+'firebase-app.js'),import(FB_V+'firebase-auth.js'),import(FB_V+'firebase-firestore.js')]);
  const app=A.initializeApp(FB_CFG);
@@ -2315,7 +2328,7 @@ const ageOf=b=>{if(!b)return null;const [y,m,d]=b.split('-').map(Number);const t
 const fmtB=b=>{const [y,m,d]=b.split('-');return `${y}.${m}.${d}`};
 const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
 const fmtD=t=>{const d=new Date(t);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`};
-$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const err=$('#liErr');if(!LS)return;
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const err=$('#liErr');if(!LS)return;if(CLOUD_HOST&&!FB){err.textContent='잠시만요…';FB=await fbReady;err.textContent='';if(!FB){err.textContent='회원 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';return}}
  const em=$('#liEmail').value.trim().toLowerCase(),pw=$('#liPw').value;
  if(!em||!pw){err.textContent='이메일과 비밀번호를 입력해 주세요.';return}
  if(FB){const btn=e.submitter;if(btn)btn.disabled=true;cloud.busy=true;try{
@@ -2331,7 +2344,7 @@ $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const err=$(
 $('#suBirth').max=todayISO();
 $('#suBirth').addEventListener('input',e=>{const a=ageOf(e.target.value);$('#suAge').textContent=a!=null&&a>=0&&a<130?`만 ${a}세`:'만 나이는 생년월일로 자동 계산돼요.'});
 $('#suPhone').addEventListener('input',e=>{e.target.value=fmtPhone(e.target.value)});
-$('#fSign').addEventListener('submit',async e=>{e.preventDefault();const err=$('#suErr');if(!LS)return;
+$('#fSign').addEventListener('submit',async e=>{e.preventDefault();const err=$('#suErr');if(!LS)return;if(CLOUD_HOST&&!FB){err.textContent='잠시만요…';FB=await fbReady;err.textContent='';if(!FB){err.textContent='회원 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';return}}
  const name=$('#suName').value.trim(),em=$('#suEmail').value.trim().toLowerCase(),pw=$('#suPw').value,pw2=$('#suPw2').value;
  if(!name){err.textContent='이름을 입력해 주세요.';return}
  const birth=$('#suBirth').value,age=ageOf(birth),gender=(document.querySelector('input[name=suGen]:checked')||{}).value||'',phone=$('#suPhone').value.trim();
@@ -2469,7 +2482,7 @@ const renderShip=()=>{const u=me();if(!u)return;const sh=u.ship;const box=$('#sh
 /* password reset */
 let fpEmail='';
 const resetFind=()=>{fpEmail='';$('#fpStep1').hidden=false;$('#fpStep2').hidden=true;$('#fFind2').hidden=false;if(FB){$('#fpStep1 .lead').textContent='가입한 이메일로 비밀번호 재설정 링크를 보내 드려요.';$('#fpName').closest('form').querySelectorAll('[for=fpName],#fpName').forEach(x=>x.hidden=true);$('#fFind1 button').textContent='재설정 메일 받기'}$('#fFind1').reset();$('#fFind2').reset();$('#fpErr1').textContent=$('#fpErr2').textContent=LS?'':'이 브라우저에서는 회원 기능을 사용할 수 없어요.'};
-$('#fFind1').addEventListener('submit',async e=>{e.preventDefault();const err=$('#fpErr1');if(!LS)return;
+$('#fFind1').addEventListener('submit',async e=>{e.preventDefault();const err=$('#fpErr1');if(!LS)return;if(CLOUD_HOST&&!FB){err.textContent='잠시만요…';FB=await fbReady;err.textContent='';if(!FB){err.textContent='회원 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';return}}
  const nm=$('#fpName').value.trim(),em=$('#fpEmail').value.trim().toLowerCase();
  if(FB){if(!em){err.textContent='이메일을 입력해 주세요.';return}try{await FB.sendPasswordResetEmail(FB.auth,em);err.textContent='';
    $('#fpWho').textContent=`${em} 으로 비밀번호 재설정 메일을 보냈어요. 메일의 링크에서 새 비밀번호를 정한 뒤 로그인해 주세요.`;$('#fpStep1').hidden=true;$('#fpStep2').hidden=false;$('#fFind2').hidden=true}catch(x){err.textContent=fbErr(x)}return}
