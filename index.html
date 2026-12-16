@@ -1658,6 +1658,31 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
  .dg-cell{padding:0}
 }
 @media(max-width:960px){.dg-node::before{font-size:18px;margin-bottom:2px}}
+/* fix2: about */
+.bi-pk{color:#8A8C96!important}
+.bi-pal.fl-blue .bi-pk{color:rgba(240,237,232,.6)!important}
+@media(min-width:961px){
+ .ax-stbody .axf{transform:translateX(calc(17 * var(--u)))}
+ .ax-stbody .ax-sh{font-size:calc(27 * var(--u))}
+}
+.bi-star{animation:none!important}
+.bi-card{justify-content:space-between}
+.bc-logo{display:block;width:calc(64 * var(--u));height:calc(64 * var(--u));flex:none;background:currentColor;-webkit-mask:url(a/x_bi_symbol.webp) center/contain no-repeat;mask:url(a/x_bi_symbol.webp) center/contain no-repeat}
+.bc-blue .bc-logo{color:#E6E6EE}.bc-white .bc-logo{color:#1847FF}
+.bi-card .bc-txt{margin-top:auto}
+@media(max-width:960px){.bc-logo{width:44px;height:44px}}
+/* fix2: rnd */
+.rd-sts .st4{animation:none!important}
+.rd-sts.three.one{display:block}
+/* fix2: faq columns */
+.faq summary{display:flex;align-items:baseline;gap:12px}
+.faq summary::before{flex:none;width:22px;margin:0;line-height:1}
+.faq details p{align-items:baseline;gap:12px}
+.faq details p .fa{width:22px;line-height:1}
+/* fix2: hq map embed */
+.mapembed{position:relative;overflow:hidden;background:#E8ECF7}
+.mapembed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.mapembed .mapbadge{text-decoration:none;color:inherit;z-index:1}
 </style>
 </head>
 <body>
@@ -1677,7 +1702,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   <div class="mpanel">
     <div class="mtop"><div class="mauth" id="mauth"></div></div>
     <ul class="mlist" id="mlist"></ul>
-    <div class="mfoot"><div class="mstore"><b>세라퓨닌 테이크아웃 약국</b><span>경기 안성시 중앙로 327</span><span>매일 11:00 – 20:00</span><span>031-1234-5678</span></div><a class="mrx" href="#rx">처방 받기 <i aria-hidden="true">›</i></a></div>
+    <div class="mfoot"><div class="mstore"><b>세라퓨닌 본사 약국·연구소</b><span>경기 안성시 중앙로 327</span><span>매일 11:00 – 20:00</span><span>031-1234-5678</span></div><a class="mrx" href="#rx">처방 받기 <i aria-hidden="true">›</i></a></div>
   </div>
 </div>
 
@@ -1746,14 +1771,14 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
         <div><span class="mlab2">맛·냄새가 불편했던 37%</span><h3 class="mct">익숙한 맛으로</h3><p class="mb">씹거나 녹여 먹는 11가지 디저트 <br>제형으로 만들었어요. 처방에 <br>따라 맛과 식감도 달라요.</p></div>
         <div><span class="mlab2">상담 내용이 들리지 않길 바란 21%</span><h3 class="mct">말하기 어려운 마음</h3><p class="mb">온라인 문진으로 먼저 살펴보고 <br>상담사 &amp; 연구원이 찾아가 1:1로 <br>이야기를 들어요.</p></div>
         <div><span class="mlab2">복용 안내를 다시 보고 싶은 42%</span><h3 class="mct">다시 보는 처방전</h3><p class="mb">복용 시간과 방법을 담은 처방전이 <br>마이페이지에 저장되고 이미지로 <br>내려받을 수 있어요.</p></div>
-        <div><span class="mlab2">일반 디저트와 혼동할까 봐 걱정한 45%</span><h3 class="mct">혼동하지 않도록</h3><p class="mb">처방을 받아야만 받을 수 있어요. <br>세라퓨닌 테이크아웃 약국에서 <br>복용 설명과 함께 전해 드려요.</p></div>
+        <div><span class="mlab2">일반 디저트와 혼동할까 봐 걱정한 45%</span><h3 class="mct">혼동하지 않도록</h3><p class="mb">처방을 받아야만 받을 수 있어요. <br>세라퓨닌 본사 약국·연구소에서 <br>복용 설명과 함께 전해 드려요.</p></div>
       </div>
     </div>
   </section>
   <section class="mx mprod">
     <div class="mf">
-      <div class="mphd"><h2 class="mt">의약품</h2><div class="railtop"><a class="ml" href="#products">전체 보기</a></div></div>
-      <div class="rail mrail" id="homeGrid" tabindex="0" aria-label="의약품 목록, 좌우로 넘겨 보기"></div>
+      <div class="mphd"><h2 class="mt">제품 소개</h2><div class="railtop"><a class="ml" href="#products">전체 보기</a></div></div>
+      <div class="rail mrail" id="homeGrid" tabindex="0" aria-label="제품 목록, 좌우로 넘겨 보기"></div>
       <div class="railbar" aria-hidden="true"><i id="railBar"></i></div>
     </div>
   </section>
@@ -1790,7 +1815,6 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     </div>
     <img class="ax-whoimg" src="a/ab_who.webp" alt="세라퓨닌 심벌이 찍힌 마카롱 상자와 블루베리">
   </section>
-  <div class="ax-band mq" role="marquee" aria-label="Memories remain. The pain can change. · Keep the Memory, Ease the Pain. · Medicine Meets Dessert · Science for Emotions, Care for Everyone."><div class="mq-track" lang="en" aria-hidden="true"><div class="mq-run"><span>Memories remain. The pain can change.</span><img src="a/x_star_w.webp" alt=""><span>Keep the Memory, Ease the Pain.</span><img src="a/x_star_w.webp" alt=""><span>Medicine Meets Dessert</span><img src="a/x_star_w.webp" alt=""><span>Science for Emotions, Care for Everyone.</span><img src="a/x_star_w.webp" alt=""></div><div class="mq-run"><span>Memories remain. The pain can change.</span><img src="a/x_star_w.webp" alt=""><span>Keep the Memory, Ease the Pain.</span><img src="a/x_star_w.webp" alt=""><span>Medicine Meets Dessert</span><img src="a/x_star_w.webp" alt=""><span>Science for Emotions, Care for Everyone.</span><img src="a/x_star_w.webp" alt=""></div></div></div>
   <section class="ax-story" id="ourstory">
     <div class="ax-sttl"><div class="axf"><h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_story.webp" alt="Our STORY" style="--tw:381"></h2></div></div>
     <div class="ax-stbody">
@@ -1852,12 +1876,12 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <p class="ax-b bi-pk">카드 위에 마우스를 올리면 그 색이 화면에 번져요.</p>
       <div class="bi-cards">
         <button type="button" class="bi-card bc-blue" data-c="#013DFD" data-k="blue" aria-describedby="bcd1">
-          
+          <span class="bc-logo" aria-hidden="true"></span>
           <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin Blue</span><span class="bi-cc">Prussian Blue, #013DFD</span>
           <span class="bc-d" id="bcd1">프러시안 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. 감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 띱니다.</span></span>
         </button>
         <button type="button" class="bi-card bc-white" data-c="#F0EDE8" data-k="white" aria-describedby="bcd2">
-          
+          <span class="bc-logo" aria-hidden="true"></span>
           <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin White</span><span class="bi-cc">Cloud Dancer, PANTONE 11-4201 TCX</span>
           <span class="bc-d" id="bcd2">클라우드 댄서는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. 포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</span></span>
         </button>
@@ -1875,8 +1899,8 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <p class="rd-kh rvx">기억 속에 숨겨진 감정을 발견하고, 분리하고, 새로운 가능성으로 전환합니다.</p>
     <p class="rd-b rvx"><img class="rd-ilogo" src="a/logo_word.webp" alt="SERAPUNIN">의 연구는 기억을 떠올릴 때 나타나는 감정 반응에서 출발합니다. <br>하나의 기억에 얽힌 여러 감정의 특성을 분석하고, 각각의 성분을 구분하여 새로운 치료 물질로 개발합니다.</p>
     <div class="rd-step s1 rvx"><img class="rd-en" src="a/x_t_discovery.webp" alt="Discovery" style="--tw:219"><p class="rd-b">세로토닌과 기분 변화의 관계를 연구하던 중, 하나의 기억에도 여러 감정이 동시에 반응한다는 사실에 주목했습니다. <br>연구진은 감정마다 고유한 반응 패턴이 나타난다는 점을 발견하고, 이를 구분하는 감정 추출 기술의 기반을 마련했습니다.</p><img class="rd-g g1" src="a/x_g_discovery.webp" alt="" aria-hidden="true"></div>
-    <div class="rd-step s2 rvx"><img class="rd-g g2" src="a/x_g_separation.webp" alt="" aria-hidden="true"><img class="rd-en" src="a/x_t_separation.webp" alt="Separation" style="--tw:243"><p class="rd-b">하나의 기억에 공포, 슬픔, 죄책감 등 여러 감정이 혼합되어 있다면, 이를 추출하고 각각의 특성에 따라 분리합니다. <br>이 과정에서 감정의 조합과 비중을 담은 추출액과 치료에 활용할 수 있는 유효 성분을 구분합니다.</p></div>
-    <div class="rd-step s3 rvx"><img class="rd-en" src="a/x_t_crystal.webp" alt="Crystallization" style="--tw:331"><p class="rd-b">분리 과정을 거친 유효 성분은 회수와 정제 과정을 통해 푸른 결정으로 완성됩니다. <br>세라퓨닌 블루라 명명된 이 결정은 첫 처방약의 핵심 원료이자, 감정 연구의 성과를 상징하는 물질입니다.</p><img class="rd-g g3" src="a/x_g_crystal.webp" alt="" aria-hidden="true"></div>
+    <div class="rd-step s2 rvx"><img class="rd-en" src="a/x_t_separation.webp" alt="Separation" style="--tw:243"><p class="rd-b">하나의 기억에 공포, 슬픔, 죄책감 등 여러 감정이 혼합되어 있다면, 이를 추출하고 각각의 특성에 따라 분리합니다. <br>이 과정에서 감정의 조합과 비중을 담은 추출액과 치료에 활용할 수 있는 유효 성분을 구분합니다.</p></div>
+    <div class="rd-step s3 rvx"><img class="rd-en" src="a/x_t_crystal.webp" alt="Crystallization" style="--tw:331"><p class="rd-b">분리 과정을 거친 유효 성분은 회수와 정제 과정을 통해 푸른 결정으로 완성됩니다. <br>세라퓨닌 블루라 명명된 이 결정은 첫 처방약의 핵심 원료이자, 감정 연구의 성과를 상징하는 물질입니다.</p></div>
   </section>
   <div class="rd-band"><p lang="en">Discovery, Separation, Crystallization</p></div>
   <section class="rd-core" id="extract">
@@ -1887,7 +1911,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <div class="rd-sts rvx"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
       <p class="rd-b rvx">하나의 기억에는 공포, 불안, 슬픔, 안도감 등 서로 다른 감정이 복합적으로 얽혀 있으며, <br>감정 추출액은 이러한 감정 성분들이 혼합된 상태로 존재합니다. <br>감정의 종류와 구성 비율, 반응의 강도에 따라 고유한 색상과 점도, 물리적 특성이 달라지는 것이 특징입니다.</p>
       <p class="rd-b rvx">세라퓨닌은 추출액의 색상과 성분 변화를 분석하여 특정 기억에 연결된 감정의 구조와 상호작용을 연구하고, <br>기억 자체를 보존하면서도 기억을 떠올릴 때 발생하는 과도한 부정적 감정 반응을 조절할 수 있는 유효 성분을 탐색합니다. <br>감정 추출액은 이후 성분 분리와 정제 과정을 거쳐 새로운 처방 의약품을 개발하는 기초 연구 자료로 활용됩니다.</p>
-      <div class="rd-sts three"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
+      <div class="rd-sts three one"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
     </div>
   </section>
   <section class="rd-blue" id="blue">
@@ -1919,15 +1943,15 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 <!-- PRODUCTS -->
 <div class="page" data-page="products">
   <section class="band ph ph-products"><div class="phimg" aria-hidden="true"></div><div class="wrap">
-    <ol class="crumb"><li><a href="#home">홈</a></li><li>의약품</li></ol>
-    <h1>의약품<span class="en">Medicines</span></h1>
-    <p>세라퓨닌 블루를 담은 11가지 디저트형 처방약이에요. <br>모든 제품은 상담사 · 연구원의 복약 상담을 거쳐 처방에 따라 전해 드려요.</p>
+    <ol class="crumb"><li><a href="#home">홈</a></li><li>제품 소개</li></ol>
+    <h1>제품 소개<span class="en">Medicines</span></h1>
+    <p>세라퓨닌 블루를 담은 11가지 디저트형 처방약이에요. <br>모든 제품은 상담사와 연구원의 복약 상담을 거쳐 처방에 따라 전해 드려요.</p>
   </div></section>
   <section class="band">
     <div class="wrap">
       <div class="ftop"><div class="filt" id="filt" role="group" aria-label="효능군으로 보기"></div>
-        <div class="psr" id="psr"><input type="search" id="psq" placeholder="이름, 디저트, 증상으로 찾기" aria-label="의약품 검색" autocomplete="off"><button type="button" id="psb" aria-label="의약품 검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
-      <p class="pnone" id="pnone" hidden>찾는 의약품이 없어요. 다른 말로 검색해 보세요.</p>
+        <div class="psr" id="psr"><input type="search" id="psq" placeholder="이름, 디저트, 증상으로 찾기" aria-label="제품 검색" autocomplete="off"><button type="button" id="psb" aria-label="제품 검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
+      <p class="pnone" id="pnone" hidden>찾는 제품이 없어요. 다른 말로 검색해 보세요.</p>
       <div class="grid" id="prodGrid"></div>
     </div>
   </section>
@@ -1949,7 +1973,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <div class="fxf">
       <div class="fxhd">
         <h2 class="fxt">처방 절차</h2>
-        <p class="fxlead">온라인 문진으로 처방전이 나오고, 방문 상담 일정까지 한 화면에서 정할 수 있어요. <br>처방약은 상담사·연구원이 직접 전해 드려요.</p>
+        <p class="fxlead">온라인 문진으로 처방전이 나오고, 방문 상담 일정까지 한 화면에서 정할 수 있어요. <br>처방약은 상담사와 연구원이 직접 전해 드려요.</p>
       </div>
       <ol class="fxl" id="flow"></ol>
     </div>
@@ -1983,14 +2007,14 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   <section class="band ph ph-rxp"><div class="phimg" aria-hidden="true"></div><div class="wrap">
     <ol class="crumb"><li><a href="#home">홈</a></li><li>처방 받기</li></ol>
     <h1>처방 받기<span class="en">Get a Prescription</span></h1>
-    <p>18가지 질문에 답하면 지금의 감정에 맞는 디저트형 처방약을 찾아 드려요. <br>처방전을 받은 뒤 방문 상담을 신청하면 상담사 · 연구원이 직접 전해 드려요.</p>
+    <p>18가지 질문에 답하면 지금의 감정에 맞는 디저트형 처방약을 찾아 드려요. <br>처방전을 받은 뒤 방문 상담을 신청하면 상담사와 연구원이 직접 전해 드려요.</p>
   </div></section>
   <section class="band" id="rxSteps">
     <div class="wrap">
       <ol class="rxs">
         <li><span class="rxs-n">01</span><h3>온라인 문진</h3><p>지금의 감정 · 반복되는 생각 · 직접 쓰는 이야기까지 18문항에 답해요. 10분 정도 걸려요.</p></li>
         <li><span class="rxs-n">02</span><h3>처방전 발급</h3><p>답변을 분석해 메인 처방과 보조 처방, 감정 프로필과 복용 안내가 담긴 처방전을 바로 드려요.</p></li>
-        <li><span class="rxs-n">03</span><h3>방문 상담</h3><p>주소와 희망 시간을 적으면 담당 상담사 · 연구원이 배정되어 처방약을 전하고 복용법을 안내해요.</p></li>
+        <li><span class="rxs-n">03</span><h3>방문 상담</h3><p>주소와 희망 시간을 적으면 담당 상담사와 연구원이 배정되어 처방약을 전하고 복용법을 안내해요.</p></li>
       </ol>
       <div class="rxs-cta"><a class="btn solid" href="#rx">문진 시작하기</a><a class="btn" href="#guide">처방 절차 자세히</a></div>
       <div class="rxs-me" id="rxpMe"></div>
@@ -2025,37 +2049,23 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   </section>
   <section class="band ax-visit" id="storeHQ">
     <div class="wrap storeint">
-      <h2>본사 약국 · 연구소</h2><p class="lead">세라퓨닌 본사에는 약국과 연구소가 함께 있어요. 상담사 · 연구원이 처방전을 확인하고, 구급상자 모양의 상자에 담아 건네 드려요. 온라인 문진을 미리 마치고 오시면 더 빨리 받으실 수 있어요.</p>
+      <h2>본사 약국·연구소</h2><p class="lead">세라퓨닌 본사에는 약국과 연구소가 함께 있어요. 상담사와 연구원이 처방전을 확인하고, 구급상자 모양의 상자에 담아 건네 드려요. 온라인 문진을 미리 마치고 오시면 더 빨리 받으실 수 있어요.</p>
     </div>
     <div class="wrap mapcard">
-      <a class="mapfig" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener" aria-label="Google 지도에서 세라퓨닌 테이크아웃 약국 위치 열기 (새 창)">
-        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="800" height="420" fill="#E8ECF7"/>
-          <g fill="#F7F8FC"><rect x="30" y="30" width="190" height="120" rx="10"/><rect x="250" y="20" width="170" height="90" rx="10"/><rect x="560" y="30" width="210" height="110" rx="10"/><rect x="40" y="250" width="160" height="140" rx="10"/><rect x="470" y="270" width="140" height="120" rx="10"/><rect x="640" y="250" width="140" height="150" rx="10"/></g>
-          <path d="M250 150 h170 v80 h-170z" fill="#DCEFD9"/><text x="335" y="196" text-anchor="middle" font-size="15" fill="#5d7b5a" font-family="Noto Sans KR">공원</text>
-          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#fff" stroke-width="34" fill="none"/>
-          <path d="M-20 225 C 200 215, 380 250, 820 205" stroke="#C9D3F5" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
-          <path d="M455 -20 L 430 440" stroke="#fff" stroke-width="22" fill="none"/>
-          <path d="M235 -20 L 225 440" stroke="#fff" stroke-width="14" fill="none"/>
-          <path d="M630 -20 L 625 440" stroke="#fff" stroke-width="14" fill="none"/>
-          <text x="120" y="258" font-size="17" font-weight="700" fill="#6b7290" font-family="Noto Sans KR">중앙로</text>
-          <g transform="translate(540 165)"><ellipse cx="0" cy="62" rx="26" ry="7" fill="rgba(14,20,51,.18)"/><path d="M0 60 C -8 40,-38 24,-38 -4 A38 38 0 1 1 38 -4 C 38 24, 8 40, 0 60Z" fill="#013DFD"/><circle cx="0" cy="-6" r="26" fill="#fff"/><image href="a/sym.webp" x="-20" y="-26" width="40" height="40"/></g>
-          <g transform="translate(486 112)"><rect x="-224" y="-20" width="224" height="40" rx="20" fill="#0E1433"/><text x="-112" y="6" text-anchor="middle" font-size="16" fill="#fff" font-family="Noto Sans KR" font-weight="700">세라퓨닌 테이크아웃 약국</text></g>
-        </svg>
-        <span class="mapbadge">약도 · 누르면 Google 지도가 열려요 ↗</span>
-      </a>
+      <div class="mapfig mapembed"><iframe src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327&z=16&hl=ko&output=embed" title="세라퓨닌 본사 약국·연구소 위치 (경기 안성시 중앙로 327)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="mapbadge" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">Google 지도에서 크게 보기 ↗</a></div>
       <div class="mapinfo">
         <h3>오시는 길</h3>
         <dl class="info"><dt>주소</dt><dd>경기 안성시 중앙로 327</dd><dt>운영 시간</dt><dd>매일 11:00 – 20:00</dd><dt>전화</dt><dd>031-1234-5678</dd><dt>이메일</dt><dd>hello@serapunin.com</dd></dl>
         <div class="mapbtns"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20327" target="_blank" rel="noopener">길찾기 ↗</a></div>
-        <p class="mapnote">그림은 약도예요. 정확한 위치는 Google 지도에서 확인해 주세요.</p>
+        <p class="mapnote">지도는 Google 지도 기준이에요.</p>
       </div>
     </div>
     <div class="wrap sgrid">
       <figure class="photo tall"><img src="a/exterior2.webp" alt="세라퓨닌 본사 건물과 1층 약국 외관"></figure>
       <figure class="photo"><img src="a/interior2.webp" alt="세라퓨닌 약국 내부와 처방 카운터"></figure>
-      <figure class="photo"><img src="a/rumicut.webp" alt="머랭 쿠키 약병"></figure>
-      <figure class="photo wide"><img src="a/showcase.webp" alt="처방 디저트 쇼케이스" style="object-position:50% 40%"></figure>
+      <figure class="photo"><img src="a/rumicut_ph.webp" alt="머랭 쿠키 약병"></figure>
+      <figure class="photo wide"><img src="a/capsule_wide.webp" alt="거대한 캡슐 안에서 연구원들이 푸른 결정과 디저트 처방약을 만드는 모습" style="object-position:50% 50%"></figure>
     </div>
   </section>
 </div>
@@ -2147,7 +2157,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <div class="adf"><input class="inp" id="adQ" placeholder="이름·처방 번호·이메일 검색" aria-label="처방 기록 검색"><select class="inp" id="adP" aria-label="제품으로 거르기"></select></div></div>
     <p class="adnote">탈퇴한 회원의 기록도 본사 보관 기록으로 남아 함께 보여요. 방문 상담이 끝난 처방은 ‘처방 받음’으로 표시돼요.</p>
     <div class="scroll"><table class="adt" id="adRx"></table></div>
-    <h2 style="margin:48px 0 18px">상담사 · 연구원 배정 현황</h2>
+    <h2 style="margin:48px 0 18px">상담사와 연구원 배정 현황</h2>
     <div class="scroll"><table class="adt" id="adCoun"></table></div>
     <h2 style="margin:48px 0 18px">회원 목록</h2>
     <div class="scroll"><table class="adt" id="adUsers"></table></div>
@@ -2199,7 +2209,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <nav class="ft-top" aria-label="사이트 메뉴">
       <a href="#about">회사소개</a>
       <a href="#research">연구개발</a>
-      <a href="#products">의약품</a>
+      <a href="#products">제품 소개</a>
       <a href="#guide">처방 안내</a>
       <a href="#stores">판매약국 찾기</a>
       <a href="#newsH">소식</a>
@@ -2277,10 +2287,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PAGES=[
  {id:'about',kr:'회사소개',en:'About',sub:[['Who We Are','about','who'],['우리의 이야기','about','ourstory'],['철학','about','vision'],['브랜드 아이덴티티','about','ci'],['브랜드 컬러','about','biPal']]},
  {id:'research',kr:'연구개발',en:'R&D',sub:[['과학적 접근','research','approach'],['감정 추출 기술','research','extract'],['세라퓨닌 블루 결정','research','blue'],['연구 분야','research','areas']]},
- {id:'products',kr:'의약품',en:'Products',sub:[['전체 제품','products','',''],['불안 완화','products','','anx'],['기억·공포 반응','products','','mem'],['반복 사고·자책','products','','rum'],['정서 균형','products','','bal'],['긍정 정서 회복','products','','pos']]},
+ {id:'products',kr:'제품 소개',en:'Products',sub:[['전체 제품','products','',''],['불안 완화','products','','anx'],['기억·공포 반응','products','','mem'],['반복 사고·자책','products','','rum'],['정서 균형','products','','bal'],['긍정 정서 회복','products','','pos']]},
  {id:'guide',kr:'처방 안내',en:'Guide',sub:[['처방 절차','guide','flowS'],['포장 구성','guide','packS'],['자주 묻는 질문','guide','faqS']]},
  {id:'prescribe',kr:'처방 받기',en:'Prescription',sub:[['처방 받는 방법','prescribe','rxSteps'],['온라인 문진 시작','rx','']]},
- {id:'stores',kr:'판매약국 찾기',en:'Stores',sub:[['가까운 약국 찾기','stores','storeFind'],['본사 약국 · 연구소','stores','storeHQ']]}];
+ {id:'stores',kr:'판매약국 찾기',en:'Stores',sub:[['가까운 약국 찾기','stores','storeFind'],['본사 약국·연구소','stores','storeHQ']]}];
 const G={anx:'불안 완화',mem:'기억·공포 반응',rum:'반복 사고·자책',bal:'정서 균형',pos:'긍정 정서 회복'};
 const P=[
  {id:'ATARAXIA',kr:'아타락시아',form:'블루 체리 컵케이크',img:'ataraxia',g:'anx',cls:'심리 평정 회복제',sum:'공포와 불안이 갑자기 높아졌을 때 흔들린 마음을 가라앉혀요.',ety:'불안이나 마음의 동요가 없는 평온한 상태를 뜻하는 고대 그리스 철학 용어 Ataraxia(ἀταραξία)에서 따왔어요.',eff:'외부 자극이나 특정 기억 때문에 공포와 불안이 급격히 커졌을 때, 감정의 동요를 가라앉히고 마음의 평정을 되찾도록 도와요.'},
@@ -2341,14 +2351,14 @@ const NEWS=[
  ['2026.11.05','SNS','인스타그램에서도 만나요','@SERAPUNIN_OFFICIAL 계정을 열었어요. 새 처방약과 연구실의 작은 이야기를 가장 먼저 전해 드릴게요.','insta','https://www.instagram.com/serapunin_official/']];
 const FAQ=[
  ['처방전 없이도 제품을 받을 수 있나요?','세라퓨닌 제품은 처방에 따라 조제돼요. 온라인 문진을 마치거나 매장에서 상담을 받으면 처방전이 발급돼요.'],
- ['온라인 ‘처방 받기’ 결과만으로 바로 받을 수 있나요?','온라인 문진을 마치면 처방전이 발급되고, 같은 화면에서 바로 방문 상담을 신청할 수 있어요. 담당 상담사 · 연구원이 결과를 함께 확인한 뒤 처방약을 전해 드려요. 매장에 직접 오셔도 괜찮아요.'],
+ ['온라인 ‘처방 받기’ 결과만으로 바로 받을 수 있나요?','온라인 문진을 마치면 처방전이 발급되고, 같은 화면에서 바로 방문 상담을 신청할 수 있어요. 담당 상담사와 연구원이 결과를 함께 확인한 뒤 처방약을 전해 드려요. 매장에 직접 오셔도 괜찮아요.'],
  ['디저트 형태여도 효과가 같나요?','모양만 디저트일 뿐, 처방에 맞춘 세라퓨닌 블루 유효 성분이 그대로 담겨 있어요. 알약이 어렵거나 약 맛이 부담스러운 분도 편하게 드실 수 있게 만들었어요.'],
- ['어떻게 보관하나요?','제형에 따라 세 가지로 나누어 보관해요.<br><br>· <b>냉장 보관 · 받은 날 복용</b> — 크림이나 필링이 든 제형이에요. ATARAXIA · LIMBIX(컵케이크), ANXIOLIN · EUTHYMIN(에클레어), CORTEXIN · AMYGLIN(마카롱), AFFECTRA(레이어 케이크)는 받자마자 냉장고(0~10℃)에 넣고 당일 안에 드세요.<br>· <b>실온 보관</b> — 수분이 적은 제형이에요. HEDONIN(별사탕), RUMICUT(머랭 쿠키), ANXIOLIX(캔디)는 직사광선과 습기를 피해 서늘한 곳(15~25℃)에 밀봉해 두세요.<br>· <b>서늘한 곳 · 고온 주의</b> — VALENCIN(마블 초콜릿)은 25℃가 넘으면 녹을 수 있어 여름철에는 냉장 보관을 권해요.<br><br>약포지를 연 뒤에는 바로 드시고, 남은 분량은 다시 밀봉해 주세요. 처방약마다 보관 기간이 조금씩 다르니, 정확한 내용은 <b>담당 상담사의 설명</b>과 약포지에 적힌 안내를 참고해 주세요.'],
- ['집으로 받아 볼 수도 있나요?','처방약은 택배로 보내지 않아요. 처방 화면이나 마이페이지에서 방문 상담을 신청하면, 담당 상담사 · 연구원이 직접 찾아가 본인 확인과 복약 상담을 마친 뒤 전해 드려요.'],
+ ['어떻게 보관하나요?','제형에 따라 세 가지로 나누어 보관해요.<br><br>· <b>냉장 보관 · 받은 날 복용</b> — 크림이나 필링이 든 제형이에요. 컵케이크, 에클레어, 마카롱, 레이어 케이크 형태의 처방약은 받자마자 냉장고(0~10℃)에 넣고 당일 안에 드세요.<br>· <b>실온 보관</b> — 수분이 적은 제형이에요. 별사탕, 머랭 쿠키, 캔디 형태의 처방약은 직사광선과 습기를 피해 서늘한 곳(15~25℃)에 밀봉해 두세요.<br>· <b>서늘한 곳 · 고온 주의</b> — 초콜릿 형태의 처방약은 25℃가 넘으면 녹을 수 있어 여름철에는 냉장 보관을 권해요.<br><br>약포지를 연 뒤에는 바로 드시고, 남은 분량은 다시 밀봉해 주세요. 처방약마다 보관 기간이 조금씩 다르니, 정확한 내용은 <b>담당 상담사의 설명</b>과 약포지에 적힌 안내를 참고해 주세요.'],
+ ['집으로 받아 볼 수도 있나요?','처방약은 택배로 보내지 않아요. 처방 화면이나 마이페이지에서 방문 상담을 신청하면, 담당 상담사와 연구원이 직접 찾아가 본인 확인과 복약 상담을 마친 뒤 전해 드려요.'],
  ['포장은 어떻게 되어 있나요?','1회분씩 약포지에 담아 처방 번호와 복용 안내를 적고, 처방전과 함께 구급상자 모양의 상자에 넣어 블루 별사탕 씰로 봉인해 드려요.']];
 const FLOW_P=[`<rect class="b" x="40" y="14" width="40" height="72" rx="9" fill="#013DFD"/><g class="b" fill="#F0EEE9"><circle cx="50" cy="34" r="3"/><rect x="57" y="32" width="15" height="4" rx="2"/><circle cx="50" cy="48" r="3"/><rect x="57" y="46" width="12" height="4" rx="2"/><circle cx="50" cy="62" r="3"/><rect x="57" y="60" width="15" height="4" rx="2"/><rect x="54" y="76" width="12" height="2.5" rx="1.2"/></g><path d="M86 24h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-6l-6 6v-6h-8z" fill="#CFD6F5"/>`,`<rect x="24" y="12" width="52" height="68" rx="4" fill="#CFD6F5"/><g fill="#F0EEE9"><rect x="32" y="22" width="22" height="4" rx="2"/><rect x="32" y="33" width="34" height="3" rx="1.5"/><rect x="32" y="41" width="28" height="3" rx="1.5"/><rect x="32" y="49" width="31" height="3" rx="1.5"/></g><g class="b"><circle cx="78" cy="66" r="20" fill="#013DFD"/><path d="M78 52l3.2 10.8L92 66l-10.8 3.2L78 80l-3.2-10.8L64 66l10.8-3.2z" fill="#F0EEE9"/></g>`,`<ellipse cx="60" cy="84" rx="30" ry="6" fill="#CFD6F5"/><g class="b"><path d="M60 10c-15 0-26 11-26 25 0 19 26 45 26 45s26-26 26-45c0-14-11-25-26-25z" fill="#013DFD"/><circle cx="60" cy="35" r="10" fill="#F0EEE9"/></g>`,`<ellipse cx="60" cy="86" rx="34" ry="5" fill="#CFD6F5"/><g class="b"><path d="M48 38v-7a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v7h-6v-5H54v5z" fill="#013DFD"/><rect x="28" y="38" width="64" height="44" rx="7" fill="#013DFD"/><path d="M60 48l3.4 9.6L73 61l-9.6 3.4L60 74l-3.4-9.6L47 61l9.6-3.4z" fill="#F0EEE9"/></g>`];
 const FLOW_X=[['STEP 01 · 약 10분',['18문항','AI 감정 분석']],['STEP 02 · 문진 직후',['1~2종 처방','마이페이지 저장']],['STEP 03 · 신청 즉시',['지역 · 시간 맞춤','전문 분야 배정']],['STEP 04 · 약속한 날',['복용 설명','‘처방 받음’ 표시']]];
-const FLOW=[['온라인 문진','‘처방 받기’에서 열여덟 가지 <br>질문에 차례로 답해요.'],['처방전 발급','결과에 맞는 처방약이 정해지고, <br>처방전은 마이페이지에 저장돼요.'],['담당자 매칭','주소와 희망 일정을 적으면 <br>담당 상담사·연구원이 배정돼요.'],['방문 상담·전달','약속한 날 담당자가 찾아가 <br>복용 방법과 함께 전해 드려요.']];
+const FLOW=[['온라인 문진','‘처방 받기’에서 열여덟 가지 <br>질문에 차례로 답해요.'],['처방전 발급','결과에 맞는 처방약이 정해지고, <br>처방전은 마이페이지에 저장돼요.'],['담당자 매칭','주소와 희망 일정을 적으면 <br>담당 상담사와 연구원이 배정돼요.'],['방문 상담·전달','약속한 날 담당자가 찾아가 <br>복용 방법과 함께 전해 드려요.']];
 const card=p=>`<a class="pc" href="#product-${p.id.toLowerCase()}" data-g="${p.g}"><span class="cl">${p.cls}</span><div class="pic"><img src="a/h_${p.id.toLowerCase()}.webp" alt="${p.kr} ${p.form}" loading="lazy"></div><span class="nm">${p.id}</span><span class="kr">${p.kr} · ${p.form}</span><p>${p.sum}</p></a>`;
 $('#prodGrid').innerHTML=P.map(card).join('');
 {const HL=['ATARAXIA','AMYGLIN','ANXIOLIN','VALENCIN','RUMICUT','HEDONIN','LIMBIX','CORTEXIN','AFFECTRA','EUTHYMIN','ANXIOLIX'].filter(k=>byId[k]);
@@ -2381,7 +2391,7 @@ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';const cho=
 const pApply=()=>{const g=(document.querySelector('#filt button.on')||{}).dataset?.g||'all',q=($('#psq').value||'').trim().toLowerCase().replace(/\s+/g,'');let n=0;const pg=$('#prodGrid');if(!pg.dataset.h)pg.dataset.h=pg.offsetHeight;pg.style.minHeight=q||g!=='all'?pg.dataset.h+'px':'';
  document.querySelectorAll('#prodGrid .pc').forEach(c=>{const p=byId[c.querySelector('.nm').textContent];const hay=p?[p.id,p.kr,p.form,p.cls,p.sum,G[p.g]].join('').toLowerCase().replace(/\s+/g,''):'';const ok=(g==='all'||c.dataset.g===g)&&(!q||hay.includes(q)||(/^[ㄱ-ㅎ]+$/.test(q)?cho(hay).includes(q):(()=>{const lc=q.slice(-1),k=lc.charCodeAt(0);return /[ㄱ-ㅎ]/.test(lc)&&hay.includes(q.slice(0,-1))&&cho(hay).includes(cho(q.slice(0,-1))+lc)})()));c.style.display=ok?'':'none';if(ok)n++});$('#pnone').hidden=n>0};
 $('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filt button').forEach(x=>x.classList.toggle('on',x===b));pApply()});
-{const box=$('#psr'),q=$('#psq');$('#psb').onclick=()=>{if(!box.classList.contains('open')){box.classList.add('open');$('#psb').setAttribute('aria-label','검색어 지우기');setTimeout(()=>q.focus(),30)}else{q.value='';pApply();box.classList.remove('open');$('#psb').setAttribute('aria-label','의약품 검색 열기')}};
+{const box=$('#psr'),q=$('#psq');$('#psb').onclick=()=>{if(!box.classList.contains('open')){box.classList.add('open');$('#psb').setAttribute('aria-label','검색어 지우기');setTimeout(()=>q.focus(),30)}else{q.value='';pApply();box.classList.remove('open');$('#psb').setAttribute('aria-label','제품 검색 열기')}};
  q.addEventListener('input',pApply);addEventListener('resize',()=>{const pg=$('#prodGrid');delete pg.dataset.h;const m=pg.style.minHeight;pg.style.minHeight='';if(m)pApply()});q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';pApply();box.classList.remove('open')}})}
 const HXD={
  LIMBIX:['오래된 기억이 떠오를 때마다 감정까지 함께 밀려온다면.','기억은 그대로 두고, 그 위에 얹힌 감정의 무게만 가라앉혀요.'],
@@ -2510,13 +2520,13 @@ $('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p><b clas
 {const VB=['40 8 72 82','24 8 76 82','30 8 60 84','26 18 68 74'];$('#flow').innerHTML=FLOW.map(([t,d],n)=>`<li style="--i:${n};--ar:${VB[n].split(' ')[2]/VB[n].split(' ')[3]}"><svg class="fxpic" viewBox="${VB[n]}" aria-hidden="true">${FLOW_P[n]}</svg>${n<FLOW.length-1?'<svg class="fxar" viewBox="0 0 12 22" aria-hidden="true"><path d="M2 2l8 9-8 9" fill="none" stroke="#013DFD" stroke-width="1.6"/></svg>':''}<span class="fxwk">STEP ${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
 {const fl=$('#flow');const place=()=>{const r=fl.getBoundingClientRect(),ps=[...fl.querySelectorAll('.fxpic')];fl.querySelectorAll('.fxar').forEach((ar,i)=>{const a=ps[i].getBoundingClientRect(),b=ps[i+1].getBoundingClientRect();ar.style.left=((a.right+b.left)/2-r.left-ar.getBoundingClientRect().width/2)+'px'})};place();addEventListener('resize',place);addEventListener('hashchange',()=>setTimeout(place,80));(document.fonts&&document.fonts.ready||Promise.resolve()).then(place)}
 {const fl=$('#flow');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fl.classList.add('on');io.disconnect()}}),{threshold:.35});io.observe(fl)}else fl.classList.add('on')}
-const GNB_L={about:'회사소개',research:'연구개발',products:'의약품',guide:'처방안내',stores:'판매약국 찾기'};
+const GNB_L={about:'회사소개',research:'연구개발',products:'제품 소개',guide:'처방안내',stores:'판매약국 찾기'};
 $('#gnb').innerHTML=PAGES.filter(p=>GNB_L[p.id]).map(p=>`<li><a href="#${p.id}" data-p="${p.id}">${GNB_L[p.id]}</a></li>`).join('');
 {const POL={
- privacy:['개인정보처리방침',`<h3>어떤 정보를 받나요</h3><p>처방과 방문 상담에 꼭 필요한 정보만 받아요. 이름, 연락처, 방문 주소, 희망 일정, 그리고 문진 응답이에요.</p><h3>어디에 쓰나요</h3><p>처방전 발급과 담당 상담사 · 연구원 배정, 방문 일정 안내에만 써요. 동의 없이 다른 곳에 제공하지 않아요.</p><h3>어디에 보관되나요</h3><p>이 사이트에서 입력한 정보는 지금 쓰고 있는 브라우저에만 저장돼요. 브라우저 기록을 지우거나 회원 탈퇴를 하면 함께 사라져요.</p><h3>문의</h3><p>hello@serapunin.com</p>`],
+ privacy:['개인정보처리방침',`<h3>어떤 정보를 받나요</h3><p>처방과 방문 상담에 꼭 필요한 정보만 받아요. 이름, 연락처, 방문 주소, 희망 일정, 그리고 문진 응답이에요.</p><h3>어디에 쓰나요</h3><p>처방전 발급과 담당 상담사와 연구원 배정, 방문 일정 안내에만 써요. 동의 없이 다른 곳에 제공하지 않아요.</p><h3>어디에 보관되나요</h3><p>이 사이트에서 입력한 정보는 지금 쓰고 있는 브라우저에만 저장돼요. 브라우저 기록을 지우거나 회원 탈퇴를 하면 함께 사라져요.</p><h3>문의</h3><p>hello@serapunin.com</p>`],
  terms:['이용약관',`<h3>처방약 이용</h3><p>세라퓨닌의 디저트형 처방약은 문진과 상담을 거쳐 처방전이 발급된 분에게만 전해 드려요. 처방전은 본인만 쓸 수 있고, 다른 사람에게 넘기거나 판매할 수 없어요.</p><h3>방문 상담</h3><p>방문 일정은 마이페이지에서 바꾸거나 취소할 수 있어요. 상담 하루 전까지 알려 주시면 다시 일정을 잡아 드려요.</p><h3>콘텐츠</h3><p>사이트의 글과 이미지는 세라퓨닌의 저작물이에요. 허락 없이 다른 곳에 옮겨 쓸 수 없어요.</p>`],
  charter:['고객서비스헌장',`<p>세라퓨닌은 약보다 사람을 먼저 생각해요. 처방을 받는 모든 분께 다음을 약속해요.</p><ul><li>서두르지 않고, 끝까지 들을게요.</li><li>처방 내용은 쉬운 말로 설명할게요.</li><li>상담에서 나눈 이야기는 비밀로 지킬게요.</li><li>불편한 점을 알려 주시면 3일 안에 답할게요.</li></ul>`],
- safety:['의약품 안전정보',`<h3>디저트 모양의 처방약이에요</h3><p>처방받은 분만, 처방전에 적힌 양과 시간에 맞춰 드세요. 다른 사람과 나눠 먹지 마세요.</p><h3>보관</h3><p>어린이 손이 닿지 않는 곳에 두세요. 크림이 든 제품은 냉장 보관하고 당일에 드세요.</p><h3>이상 반응이 있다면</h3><p>복용 후 평소와 다른 느낌이 들면 더 드시지 말고 담당 상담사 · 연구원에게 바로 알려 주세요.</p>`],
+ safety:['의약품 안전정보',`<h3>디저트 모양의 처방약이에요</h3><p>처방받은 분만, 처방전에 적힌 양과 시간에 맞춰 드세요. 다른 사람과 나눠 먹지 마세요.</p><h3>보관</h3><p>어린이 손이 닿지 않는 곳에 두세요. 크림이 든 제품은 냉장 보관하고 당일에 드세요.</p><h3>이상 반응이 있다면</h3><p>복용 후 평소와 다른 느낌이 들면 더 드시지 말고 담당 상담사와 연구원에게 바로 알려 주세요.</p>`],
  noemail:['이메일무단수집거부',`<p>이 사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치로 무단 수집되는 것을 거부해요.</p><p style="margin-top:10px">이를 어기면 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 처벌받을 수 있어요.</p>`],
  sitemap:['사이트맵',()=>`<ul class="smap">${PAGES.map(p=>`<li><a href="#${p.id}">${p.kr}</a></li>`).join('')}<li><a href="#newsH">소식</a></li><li><a href="#rx">처방 받기</a></li></ul>`]};
  const dlg=$('#pol');
@@ -2539,12 +2549,12 @@ menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;con
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
 const DOSE={
  ATARAXIA:['불안이 갑자기 높아질 때 1회분을 드세요. 식후 30분쯤, 물이나 카페인 없는 따뜻한 음료와 함께 천천히 드시면 좋아요.','체리는 장식이라 함께 드셔도 괜찮아요. 크림이 녹지 않도록 냉장 보관하고 받은 날 안에 드세요. 복용 전후 4시간은 술과 고카페인을 피하세요.'],
- LIMBIX:['하루 한 번, 저녁 식후 30분쯤 드세요. 물이나 카페인 없는 따뜻한 음료와 함께 드시면 돼요.','토퍼 픽은 드시기 전에 빼 주세요. 기억이 떠오를 만한 일정이 있다면 상담사 · 연구원과 복용 시간을 미리 맞춰 두세요. 냉장 보관 후 당일에 드세요.'],
+ LIMBIX:['하루 한 번, 저녁 식후 30분쯤 드세요. 물이나 카페인 없는 따뜻한 음료와 함께 드시면 돼요.','토퍼 픽은 드시기 전에 빼 주세요. 기억이 떠오를 만한 일정이 있다면 상담사와 연구원과 복용 시간을 미리 맞춰 두세요. 냉장 보관 후 당일에 드세요.'],
  ANXIOLIN:['긴장이 예상되는 일정 1~2시간 전, 식후에 드세요. 따뜻한 음료와 함께 두세 번에 나눠 천천히 드셔도 괜찮아요.','처방전에 적힌 하루 횟수를 넘기지 마세요. 크림이 든 제형이라 냉장 보관하고 받은 날 안에 드세요.'],
  EUTHYMIN:['매일 같은 시간, 아침 식후 30분쯤 드세요. 기분이 괜찮은 날에도 거르지 않는 것이 중요해요.','한 번 거른 날에는 몰아서 드시지 말고 다음 시간에 1회분만 드세요. 글레이즈가 녹지 않게 냉장 보관하세요.'],
  VALENCIN:['식후 30분쯤 한 알을 입안에서 천천히 녹이듯 드세요. 물이나 카페인 없는 따뜻한 음료를 곁들여도 좋아요.','초콜릿은 녹기 쉬워 10~15°C 서늘한 곳에 두세요. 다른 처방과 함께 받으셨다면 1~2시간 간격을 두고 드세요.'],
  CORTEXIN:['생각이 많아지는 저녁 시간에, 포장을 뜯고 5분 안에 드세요. 공기에 오래 닿으면 파동 성분이 산화돼요.','드신 뒤 30분쯤은 화면을 멀리하고 조용히 쉬면 더 좋아요. 습기에 약하니 밀봉한 채 서늘한 곳에 보관하세요.'],
- AMYGLIN:['기억을 떠올리게 하는 상황 30분 전쯤, 포장을 뜯고 5분 안에 드세요. 공기에 닿으면 파동 성분이 산화돼요.','공포 반응이 평소보다 심하다면 드시기 전에 상담사 · 연구원에게 먼저 알려 주세요. 밀봉한 채 서늘한 곳에 보관하세요.'],
+ AMYGLIN:['기억을 떠올리게 하는 상황 30분 전쯤, 포장을 뜯고 5분 안에 드세요. 공기에 닿으면 파동 성분이 산화돼요.','공포 반응이 평소보다 심하다면 드시기 전에 상담사와 연구원에게 먼저 알려 주세요. 밀봉한 채 서늘한 곳에 보관하세요.'],
  AFFECTRA:['점심이나 저녁 식후 30분쯤, 정해진 한 조각을 따뜻한 음료와 함께 드세요.','토퍼는 빼고 드세요. 크림 층이 있어 냉장 보관하고 받은 날 안에 드세요. 다른 처방과 함께라면 1~2시간 간격을 두세요.'],
  HEDONIN:['아침에 한 알, 깨물지 말고 입안에서 천천히 녹여 드세요. 구강 점막으로 파동 성분이 흡수돼요.','복용 후 몇 시간은 감정이 조금 옅게 느껴질 수 있어요. 습기를 피해 블리스터 포장 그대로 보관하세요.'],
  RUMICUT:['같은 생각이 맴돌기 시작할 때, 병을 연 뒤 5분 안에 1회분을 드세요. 공기에 닿으면 파동 성분이 산화돼요.','머랭은 습기에 약해요. 드신 뒤에는 뚜껑을 바로 닫고 10~15°C 서늘한 곳에 두세요.'],
@@ -2576,7 +2586,7 @@ const DOSE={
 const detail=id=>{const p=byId[id];if(!p)return false;const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  const en=t=>t.replace(/([A-Za-z][A-Za-z\- ]*[A-Za-z])/g,'<span class="pdx-en">$1</span>').replace(/([\u0370-\u03FF\u1F00-\u1FFF]+)/g,'<span class="pdx-gr" lang="el">$1</span>');const D=DOSE[p.id]||[INTAKE[FORM_OF(p.id)],''];
  $('#pdBody').innerHTML=`<div class="pdx">
- <ol class="pdx-crumb"><li><a href="#home">홈</a></li><li><a href="#products">의약품</a></li><li aria-current="page">${p.id}</li></ol>
+ <ol class="pdx-crumb"><li><a href="#home">홈</a></li><li><a href="#products">제품 소개</a></li><li aria-current="page">${p.id}</li></ol>
  <div class="pdx-vis"><img src="a/pd_${p.id.toLowerCase()}.webp" alt="${p.id} ${p.kr} — ${p.form}"></div>
  <div class="pdx-info"><p class="pdx-cls">${p.cls}<i aria-hidden="true">·</i><b>${p.kr}</b></p><h1 class="pdx-nm" lang="en">${p.id}</h1><p class="pdx-lead">${p.sum}</p>
  <dl class="pdx-spec"><dt>제형</dt><dd>${p.form}</dd><dt>효능군</dt><dd>${G[p.g]}</dd><dt>효과</dt><dd>${p.eff}</dd><dt>어원</dt><dd>${en(p.ety)}</dd><dt>복용 방법</dt><dd>${D[0]}</dd><dt>복용 안내</dt><dd>${D[1]}</dd></dl>
@@ -2743,7 +2753,7 @@ const GNOTE2={
  cog:'감정이 커지면 상황이 실제보다 더 어둡게 보이곤 해요. 감정이 판단 위에 필터처럼 덮이는 거예요. 필터를 억지로 걷어 내기보다 그 농도를 조금씩 옅게 만들어 볼게요.'};
 const noteOf=r=>r.note||(r.grp&&GNOTE2[r.grp])||(byId[r.pid]?GNOTE[byId[r.pid].g]:'')||'';
 const rxBlock=(p,lab,big)=>`<div class="rxd${big?'':' sub'}"><img src="a/d_${p.img}.webp" alt=""><div><span class="rxlab">${lab}</span><b>${p.id}</b><span style="font-size:14px;color:var(--mute)">${p.kr} · ${p.cls}<br>${p.form}</span></div></div>`;
-const intakeLines=r=>{const ps=[byId[r.pid],r.pid2&&byId[r.pid2]].filter(Boolean);const L=ps.map(p=>`${p.id} — ${INTAKE[FORM_OF(p.id)]}`);if(ps.length>1)L.push(SEQ);L.push('담당 상담사 · 연구원이 방문해 복용 방법을 설명드린 뒤, 1회분씩 포장된 약포지로 전해 드려요.');return L};
+const intakeLines=r=>{const ps=[byId[r.pid],r.pid2&&byId[r.pid2]].filter(Boolean);const L=ps.map(p=>`${p.id} — ${INTAKE[FORM_OF(p.id)]}`);if(ps.length>1)L.push(SEQ);L.push('담당 상담사와 연구원이 방문해 복용 방법을 설명드린 뒤, 1회분씩 포장된 약포지로 전해 드려요.');return L};
 const slipHTML=r=>{const p=byId[r.pid],p2=r.pid2&&byId[r.pid2];const nm=r.name?esc(r.name)+' 님':'방문 고객님';
  return `<div class="slip"><div class="top"><h3>처방전</h3><img src="a/logo.webp" alt="SERAPUNIN"></div>
  <dl class="rows"><dt>처방 번호</dt><dd>${esc(r.no)}</dd><dt>성명</dt><dd>${nm}</dd><dt>조제일자</dt><dd>${esc(r.date)}</dd>
@@ -2753,8 +2763,8 @@ const slipHTML=r=>{const p=byId[r.pid],p2=r.pid2&&byId[r.pid2];const nm=r.name?e
  <dt>효과</dt><dd>${p.eff}${p2?`<br><span class="eff2"><b>${p2.id}</b> ${p2.eff}</span>`:''}</dd>
  <dt>복용 안내</dt><dd><ul class="rxul">${intakeLines(r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd>
  ${r.grp?`<dt>유의사항</dt><dd><ul class="rxul">${CAUTION.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd>`:''}
- ${noteOf(r)?`<dt>연구원의 말</dt><dd class="rxnote2">${esc(noteOf(r))}${r.ai&&r.grp?'<span class="aitag">AI 분석</span>':''}</dd>`:''}${r.delivered?`<dt>수령 확인</dt><dd><span class="got">처방 받음</span> ${esc(fmtVisit(r.delivered.date,'').trim())} 방문 상담 완료${r.delivered.counselor?' · '+esc(r.delivered.counselor)+' 상담사 · 연구원':''}</dd>`:''}</dl>
- <p class="sign">세라퓨닌 테이크아웃 약국 · 이 화면을 매장 카운터에 보여 주세요.</p>
+ ${noteOf(r)?`<dt>연구원의 말</dt><dd class="rxnote2">${esc(noteOf(r))}${r.ai&&r.grp?'<span class="aitag">AI 분석</span>':''}</dd>`:''}${r.delivered?`<dt>수령 확인</dt><dd><span class="got">처방 받음</span> ${esc(fmtVisit(r.delivered.date,'').trim())} 방문 상담 완료${r.delivered.counselor?' · '+esc(r.delivered.counselor)+' 상담사와 연구원':''}</dd>`:''}</dl>
+ <p class="sign">세라퓨닌 본사 약국·연구소 · 이 화면을 매장 카운터에 보여 주세요.</p>
  <div class="seal"><img src="a/sym.webp" alt="세라퓨닌 블루 씰"></div></div>`};
 const result=()=>{M=match();const p=byId[M.p1];$('#rxst').textContent='조제 완료';
  const rec={no:st.no,date:today(),pid:M.p1,grp:M.main,name:st.name,ts:Date.now(),reason:reasonOf(M)};if(M.p2)rec.pid2=M.p2;const pr=profile(M);if(pr.length)rec.emo=pr;if(st.ai){if(st.ai.emo.length)rec.emo=st.ai.emo;if(st.ai.note){rec.note=st.ai.note;rec.ai=true}}
@@ -2796,9 +2806,9 @@ const drawSlip=async r=>{const p=byId[r.pid];const S=2,W=560*S,PAD=36*S,LBL=96*S
   let lx=x;const ly=top+bh+30*S;c.font=`${15*S}px ${SANS}`;r.emo.forEach(e=>{c.fillStyle=EMO[e.name]||'#999';c.beginPath();c.arc(lx+6*S,ly-5*S,5*S,0,7);c.fill();c.fillStyle=INK;const t=`${e.name} ${e.pct}%`;c.fillText(t,lx+16*S,ly);lx+=c.measureText(t).width+36*S});return bh+30*S});
  if(r.reason)textRow('처방 근거',r.reason+(r.ai&&!r.grp?' (AI 분석)':''),15);
  textRow('효과',p.eff+(p2?'\n'+p2.id+' — '+p2.eff:''),15);textRow('복용 안내',intakeLines(r).map(x=>'· '+x).join('\n'),15);if(r.grp)textRow('유의사항',CAUTION.map(x=>'· '+x).join('\n'),14);
- if(noteOf(r))textRow('연구원의 말',noteOf(r)+(r.ai&&r.grp?' (AI 분석)':''),15);if(r.delivered)textRow('수령 확인','처방 받음 · '+fmtVisit(r.delivered.date,'').trim()+' 방문 상담 완료'+(r.delivered.counselor?' · '+r.delivered.counselor+' 상담사 · 연구원':''),15);
+ if(noteOf(r))textRow('연구원의 말',noteOf(r)+(r.ai&&r.grp?' (AI 분석)':''),15);if(r.delivered)textRow('수령 확인','처방 받음 · '+fmtVisit(r.delivered.date,'').trim()+' 방문 상담 완료'+(r.delivered.counselor?' · '+r.delivered.counselor+' 상담사와 연구원':''),15);
  // footer
- y+=26*S;c.fillStyle=MUTE;c.font=`${14*S}px ${SANS}`;c.fillText('세라퓨닌 테이크아웃 약국 · 이 처방전을 매장 카운터에 보여 주세요.',PAD,y);
+ y+=26*S;c.fillStyle=MUTE;c.font=`${14*S}px ${SANS}`;c.fillText('세라퓨닌 본사 약국·연구소 · 이 처방전을 매장 카운터에 보여 주세요.',PAD,y);
  y+=22*S;c.fillText('경기 안성시 중앙로 327 · 031-1234-5678',PAD,y);
  const R=40*S,cx=W-PAD-R,cy=y+4*S;c.save();c.translate(cx,cy);c.rotate(-.21);c.fillStyle='#fff';c.beginPath();c.arc(0,0,R,0,7);c.fill();c.strokeStyle=BLUE;c.lineWidth=2*S;c.stroke();const sw=R*1.15;c.drawImage(sym,-sw/2,-sw/2,sw,sw*sym.height/sym.width);c.restore();
  y+=R+PAD;
@@ -2921,12 +2931,12 @@ $('#fSign').addEventListener('submit',async e=>{e.preventDefault();const err=$('
  putUser(u);sv('spn_session',em);err.textContent='';$('#fSign').reset();done('회원가입이 완료되었어요.',u)});
 /* counselor matching */
 const COUNSELORS=[
- {id:'c1',name:'강다영',title:'상담사 · 연구원',yrs:9,groups:['anx','mem'],regions:['서울','경기'],slots:[0,1,2],intro:'불안과 공포 반응을 겪는 분들의 첫 복약을 9년째 함께하고 있어요. 왜 이런 반응이 나타나는지부터 쉽게 설명드릴게요. 궁금한 게 없어질 때까지 천천히 해요.'},
- {id:'c2',name:'박수정',title:'상담사 · 연구원',yrs:6,groups:['rum','bal'],regions:['경기','인천'],slots:[1,2,3],intro:'같은 생각이 반복되는 데에도 나름의 이유가 있어요. 그 과정을 함께 짚어 보고, 복용 후 달라지는 점도 차근차근 살펴봐요. 저녁 방문도 편하게 요청해 주세요.'},
- {id:'c3',name:'송아림',title:'상담사 · 연구원',yrs:11,groups:['mem','bal'],regions:['경기','충청'],slots:[0,1],intro:'기억과 감정이 얽힌 처방을 가장 많이 맡아 왔어요. 기억은 그대로 두고 감정의 무게만 덜어 내는 과정, 조금 생소해도 하나씩 알아가면 어렵지 않아요.'},
- {id:'c4',name:'임수현',title:'상담사 · 연구원',yrs:4,groups:['pos','anx'],regions:['서울','인천'],slots:[2,3],intro:'무기력과 무감각도 마음이 보내는 하나의 신호예요. 서두르지 않고, 작은 즐거움을 다시 느끼는 방법을 함께 찾아볼게요.'},
- {id:'c5',name:'정혜림',title:'상담사 · 연구원',yrs:8,groups:['bal','pos','rum'],regions:['충청','대전','세종','경기'],slots:[0,2,3],intro:'감정의 균형을 되찾는 처방을 주로 맡고 있어요. 사람마다 필요한 것이 다르니까요. 지금 상태부터 함께 살펴봐요. 가족과 함께 상담받으셔도 좋아요.'},
- {id:'c6',name:'황예린',title:'수석 상담사 · 연구원',yrs:13,chief:true,groups:['anx','mem','rum','bal','pos'],regions:['전국'],slots:[0,1,2,3],intro:'세라퓨닌 블루 연구부터 처방까지 지켜봐 온 수석 연구원이에요. 감정이 만들어지는 과정을 쉽게 풀어 설명드리고, 처방의 전 과정을 직접 안내해 드릴게요.'}];
+ {id:'c1',name:'강다영',title:'상담사와 연구원',yrs:9,groups:['anx','mem'],regions:['서울','경기'],slots:[0,1,2],intro:'불안과 공포 반응을 겪는 분들의 첫 복약을 9년째 함께하고 있어요. 왜 이런 반응이 나타나는지부터 쉽게 설명드릴게요. 궁금한 게 없어질 때까지 천천히 해요.'},
+ {id:'c2',name:'박수정',title:'상담사와 연구원',yrs:6,groups:['rum','bal'],regions:['경기','인천'],slots:[1,2,3],intro:'같은 생각이 반복되는 데에도 나름의 이유가 있어요. 그 과정을 함께 짚어 보고, 복용 후 달라지는 점도 차근차근 살펴봐요. 저녁 방문도 편하게 요청해 주세요.'},
+ {id:'c3',name:'송아림',title:'상담사와 연구원',yrs:11,groups:['mem','bal'],regions:['경기','충청'],slots:[0,1],intro:'기억과 감정이 얽힌 처방을 가장 많이 맡아 왔어요. 기억은 그대로 두고 감정의 무게만 덜어 내는 과정, 조금 생소해도 하나씩 알아가면 어렵지 않아요.'},
+ {id:'c4',name:'임수현',title:'상담사와 연구원',yrs:4,groups:['pos','anx'],regions:['서울','인천'],slots:[2,3],intro:'무기력과 무감각도 마음이 보내는 하나의 신호예요. 서두르지 않고, 작은 즐거움을 다시 느끼는 방법을 함께 찾아볼게요.'},
+ {id:'c5',name:'정혜림',title:'상담사와 연구원',yrs:8,groups:['bal','pos','rum'],regions:['충청','대전','세종','경기'],slots:[0,2,3],intro:'감정의 균형을 되찾는 처방을 주로 맡고 있어요. 사람마다 필요한 것이 다르니까요. 지금 상태부터 함께 살펴봐요. 가족과 함께 상담받으셔도 좋아요.'},
+ {id:'c6',name:'황예린',title:'수석 상담사',yrs:13,chief:true,groups:['anx','mem','rum','bal','pos'],regions:['전국'],slots:[0,1,2,3],intro:'세라퓨닌 블루 연구부터 처방까지 지켜봐 온 수석 연구원이에요. 감정이 만들어지는 과정을 쉽게 풀어 설명드리고, 처방의 전 과정을 직접 안내해 드릴게요.'}];
 const REGION_OF=a=>{const t=(a||'').trim();const m=[['서울','서울'],['인천','인천'],['경기','경기'],['대전','대전'],['세종','세종'],['충북','충청'],['충남','충청'],['충청','충청'],['부산','영남'],['대구','영남'],['울산','영남'],['경북','영남'],['경남','영남'],['경상','영남'],['광주','호남'],['전북','호남'],['전남','호남'],['전라','호남'],['강원','강원'],['제주','제주']];for(const [k,v] of m)if(t.startsWith(k))return v;
  for(const c of ['수원','성남','고양','용인','부천','안산','안양','남양주','화성','평택','의정부','시흥','파주','김포','광명','광주시','군포','하남','오산','이천','안성','의왕','양주','구리','포천','여주','동두천','과천','가평','연천'])if(t.startsWith(c))return '경기';return '기타'};
 const latestGroup=u=>{const r=(u.rx||[]).slice().sort((a,b)=>b.ts-a.ts)[0];const p=r&&byId[r.pid];return p?{g:p.g,pid:p.id}:null};
@@ -2936,33 +2946,33 @@ const matchCounselor=(u,exclude=[])=>{const sh=u.ship;const reg=REGION_OF(sh.add
  return best?{id:best.c.id,ts:Date.now(),why:{region:best.rOk?best.reg:'',group:best.gOk?best.lg.g:'',slot:best.sOk?sh.slot:'',pid:best.lg?best.lg.pid:''}}:null};
 const counselorCard=u=>{const m=u.counselor;if(!m)return'';const c=COUNSELORS.find(x=>x.id===m.id);if(!c)return'';const w=m.why||{};
  const reasons=[w.group?`<b>${G[w.group]}</b> 전문 (${esc(w.pid)} 처방)`:'',w.region?`<b>${esc(w.region)}</b> 지역 담당`:'',w.slot?`희망 시간 <b>${esc(w.slot)}</b> 방문 가능`:''].filter(Boolean);
- return `<div class="coun"><div class="av"><img src="a/${c.id}.webp" alt="${esc(c.name)} 상담사 · 연구원 사진"></div><div><span class="lb">담당 상담사 · 연구원</span><span class="st">배정 완료</span><h4>${esc(c.name)} ${c.chief?'수석 상담사 · 연구원':'상담사 · 연구원'}</h4><p class="meta">세라퓨닌 ${esc(c.title)} · 경력 ${c.yrs}년</p>
+ return `<div class="coun"><div class="av"><img src="a/${c.id}.webp" alt="${esc(c.name)} 상담사 사진"></div><div><span class="lb">담당 상담사와 연구원</span><span class="st">배정 완료</span><h4>${esc(c.name)} ${c.chief?'수석 상담사':'상담사와 연구원'}</h4><p class="meta">세라퓨닌 ${esc(c.title)} · 경력 ${c.yrs}년</p>
  <ul class="chips">${c.groups.map(g=>`<li>${G[g]}</li>`).join('')}</ul>${reasons.length?`<p class="why">${reasons.join(' · ')}</p>`:''}<p class="intro">“${esc(c.intro)}”</p>
- <p class="ziphelp">${esc(c.name)} 상담사 · 연구원이 등록하신 연락처로 연락드려 방문 시간을 정해요.${w.group?'':' 처방을 받으면 전문 분야에 맞는 상담사 · 연구원으로 다시 배정받을 수 있어요.'}</p></div></div>`};
+ <p class="ziphelp">${esc(c.name)} 상담사가 등록하신 연락처로 연락드려 방문 시간을 정해요.${w.group?'':' 처방을 받으면 전문 분야에 맞는 상담사와 연구원으로 다시 배정받을 수 있어요.'}</p></div></div>`};
 
 
 /* rx -> visit matching */
-const rxSteps=n=>`<ol class="rxsteps" aria-label="처방 진행 단계">${['온라인 문진','처방전 발급','상담사 · 연구원 매칭','방문 상담·전달'].map((t,i)=>`<li class="${i<n?'done':i===n?'on':''}"${i===n?' aria-current="step"':''}><i>${i<n?'✓':i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
+const rxSteps=n=>`<ol class="rxsteps" aria-label="처방 진행 단계">${['온라인 문진','처방전 발급','상담사와 연구원 매칭','방문 상담·전달'].map((t,i)=>`<li class="${i<n?'done':i===n?'on':''}"${i===n?' aria-current="step"':''}><i>${i<n?'✓':i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
 const latestRec=u=>(u&&u.rx||[]).slice().sort((a,b)=>b.ts-a.ts)[0];
 const nextVisitHTML=()=>{const u=me();
- if(!u)return `<div class="nextv"><div><span class="lb">다음 단계 · 상담사 · 연구원 매칭</span><b>처방약은 담당 상담사 · 연구원이 직접 전해 드려요</b><p>로그인하면 이 처방이 저장되고, 바로 방문 상담을 신청해 담당 상담사 · 연구원을 배정받을 수 있어요.</p></div><div class="nvb"><a class="btn solid" href="#login" id="toVisitLogin">로그인하고 상담사 · 연구원 매칭</a><a class="btn" href="#signup" id="toVisitSign">회원가입</a></div></div>`;
+ if(!u)return `<div class="nextv"><div><span class="lb">다음 단계 · 상담사와 연구원 매칭</span><b>처방약은 담당 상담사와 연구원이 직접 전해 드려요</b><p>로그인하면 이 처방이 저장되고, 바로 방문 상담을 신청해 담당 상담사와 연구원을 배정받을 수 있어요.</p></div><div class="nvb"><a class="btn solid" href="#login" id="toVisitLogin">로그인하고 상담사와 연구원 매칭</a><a class="btn" href="#signup" id="toVisitSign">회원가입</a></div></div>`;
  syncVisit(u);const sh=u.ship;
- if(sh&&!sh.done)return `<div class="nextv"><div><span class="lb">다음 단계 · 방문 상담</span><b>예정된 방문 상담에서 이번 처방도 함께 전해 드려요</b><p>${esc(fmtVisit(sh.date,sh.slot))}${cName(u)?` · ${esc(cName(u))} 상담사 · 연구원`:''}</p></div><div class="nvb"><button class="btn solid" id="toVisit">방문 상담 확인하기</button></div></div>`;
- return `<div class="nextv"><div><span class="lb">다음 단계 · 상담사 · 연구원 매칭</span><b>이 처방에 맞는 담당 상담사 · 연구원을 바로 매칭해 드릴게요</b><p>세라퓨닌 처방약은 택배로 보내지 않아요. 방문 주소와 희망 일정을 알려 주시면, 처방 내용과 지역·시간에 맞는 상담사 · 연구원이 처방약을 들고 찾아가 설명해 드려요.</p></div><div class="nvb"><button class="btn solid" id="toVisit">방문 상담 신청하기</button></div></div>`};
+ if(sh&&!sh.done)return `<div class="nextv"><div><span class="lb">다음 단계 · 방문 상담</span><b>예정된 방문 상담에서 이번 처방도 함께 전해 드려요</b><p>${esc(fmtVisit(sh.date,sh.slot))}${cName(u)?` · ${esc(cName(u))} 상담사`:''}</p></div><div class="nvb"><button class="btn solid" id="toVisit">방문 상담 확인하기</button></div></div>`;
+ return `<div class="nextv"><div><span class="lb">다음 단계 · 상담사와 연구원 매칭</span><b>이 처방에 맞는 담당 상담사와 연구원을 바로 매칭해 드릴게요</b><p>세라퓨닌 처방약은 택배로 보내지 않아요. 방문 주소와 희망 일정을 알려 주시면, 처방 내용과 지역·시간에 맞는 상담사와 연구원이 처방약을 들고 찾아가 설명해 드려요.</p></div><div class="nvb"><button class="btn solid" id="toVisit">방문 상담 신청하기</button></div></div>`};
 const bindNextVisit=root=>{const t=root.querySelector('#toVisit');if(t)t.onclick=()=>startVisit();
  root.querySelectorAll('#toVisitLogin,#toVisitSign').forEach(a=>a.addEventListener('click',()=>{ret='visit';setTimeout(reset,400)}))};
-const visitSummary=sh=>`<dl class="sview"><dt>상담받을 분</dt><dd>${esc(sh.name)}</dd><dt>방문 주소</dt><dd>(${esc(sh.zip)}) ${esc(sh.addr1)}${sh.addr2?' '+esc(sh.addr2):''}</dd><dt>희망 일정</dt><dd>${esc(fmtVisit(sh.date,sh.slot))} · 상담사 · 연구원 연락 후 확정</dd></dl>`;
-const visitMatched=(u,title,lead)=>{const box=$('#sv');$('#rxst').textContent='상담사 · 연구원 배정';prog(100);
+const visitSummary=sh=>`<dl class="sview"><dt>상담받을 분</dt><dd>${esc(sh.name)}</dd><dt>방문 주소</dt><dd>(${esc(sh.zip)}) ${esc(sh.addr1)}${sh.addr2?' '+esc(sh.addr2):''}</dd><dt>희망 일정</dt><dd>${esc(fmtVisit(sh.date,sh.slot))} · 상담사와 연구원 연락 후 확정</dd></dl>`;
+const visitMatched=(u,title,lead)=>{const box=$('#sv');$('#rxst').textContent='상담사와 연구원 배정';prog(100);
  box.innerHTML=rxSteps(3)+`<h2 class="svh">${title}</h2><p class="lead">${lead}</p>`+counselorCard(u)+visitSummary(u.ship)+`<div class="acts two"><a class="btn solid" href="#mypage">마이페이지에서 확인</a><button class="btn" id="svBack">처방전 다시 보기</button></div>`;
  $('#svBack').onclick=()=>{show('sr');$('#rxst').textContent='조제 완료'};show('sv')};
 function startVisit(){const u=me();if(!u){ret='visit';location.hash='login';return}
  syncVisit(u);const sh=u.ship;const r=latestRec(u);const p=r&&byId[r.pid];
- if(sh&&!sh.done){visitMatched(u,'예정된 방문 상담에서 함께 전해 드려요',`이미 신청하신 방문 상담이 있어요. ${p?`이번에 받은 <b>${p.id}</b>도 `:''}담당 상담사 · 연구원이 함께 들고 찾아가 설명드릴게요. 방문 상담을 마치면 마이페이지에 ‘처방 받음’으로 표시돼요.`);return}
- const box=$('#sv');$('#rxst').textContent='상담사 · 연구원 매칭';
- box.innerHTML=rxSteps(2)+`<h2 class="svh">담당 상담사 · 연구원을 매칭할게요</h2><p class="lead">${p?`방금 받은 처방 <b>${p.id}</b>(${p.kr} · ${G[p.g]})과 `:''}방문 주소, 희망 시간을 바탕으로 가장 잘 맞는 상담사 · 연구원을 찾아 드려요. 처음이라 조금 생소할 수 있지만, 하나씩 적으면 어렵지 않아요.</p><div id="svForm"></div>`;
+ if(sh&&!sh.done){visitMatched(u,'예정된 방문 상담에서 함께 전해 드려요',`이미 신청하신 방문 상담이 있어요. ${p?`이번에 받은 <b>${p.id}</b>도 `:''}담당 상담사와 연구원이 함께 들고 찾아가 설명드릴게요. 방문 상담을 마치면 마이페이지에 ‘처방 받음’으로 표시돼요.`);return}
+ const box=$('#sv');$('#rxst').textContent='상담사와 연구원 매칭';
+ box.innerHTML=rxSteps(2)+`<h2 class="svh">담당 상담사와 연구원을 매칭할게요</h2><p class="lead">${p?`방금 받은 처방 <b>${p.id}</b>(${p.kr} · ${G[p.g]})과 `:''}방문 주소, 희망 시간을 바탕으로 가장 잘 맞는 상담사와 연구원을 찾아 드려요. 처음이라 조금 생소할 수 있지만, 하나씩 적으면 어렵지 않아요.</p><div id="svForm"></div>`;
  show('sv');
- visitForm($('#svForm'),'rv',{save:'상담사 · 연구원 매칭하기',cancel:'처방전으로 돌아가기',onCancel:()=>{show('sr');$('#rxst').textContent='조제 완료'},
-  onSaved:u2=>{visitMatched(u2,'담당 상담사 · 연구원이 배정되었어요',`방문 상담을 마치면 이 처방은 마이페이지에 ‘처방 받음’으로 표시돼요. 일정이 바뀌면 방문일 하루 전까지 마이페이지에서 수정하거나 취소할 수 있어요.`);toast('담당 상담사 · 연구원이 배정되었어요')}})}
+ visitForm($('#svForm'),'rv',{save:'상담사와 연구원 매칭하기',cancel:'처방전으로 돌아가기',onCancel:()=>{show('sr');$('#rxst').textContent='조제 완료'},
+  onSaved:u2=>{visitMatched(u2,'담당 상담사와 연구원이 배정되었어요',`방문 상담을 마치면 이 처방은 마이페이지에 ‘처방 받음’으로 표시돼요. 일정이 바뀌면 방문일 하루 전까지 마이페이지에서 수정하거나 취소할 수 있어요.`);toast('담당 상담사와 연구원이 배정되었어요')}})}
 $('#s0steps').innerHTML=rxSteps(0);
 /* visit lifecycle */
 const SLOT_END=[13,15,17,20];
@@ -2974,14 +2984,14 @@ const completeVisit=(u,by)=>{const sh=u.ship;if(!sh||sh.done)return false;const 
  (u.rx||[]).forEach(r=>{if(!r.delivered&&r.ts<Math.min(Math.max(vs,sh.ts||0),at)){r.delivered={at,date:sh.date,slot:sh.slot,counselor:cn};hqMark(r.no,'delivered')}});
  u.visits=u.visits||[];u.visits.push({date:sh.date,slot:sh.slot,counselor:u.counselor&&u.counselor.id,done:at});return true};
 const syncVisit=u=>{if(u&&u.ship&&!u.ship.done&&visitEnd(u.ship)<=Date.now()){completeVisit(u,'auto');putUser(u);return true}return false};
-const recStatus=(u,r)=>{if(r.delivered)return {k:'done',t:'처방 받음',d:`${fmtVisit(r.delivered.date,'').trim()} 방문 상담 완료${r.delivered.counselor?' · '+r.delivered.counselor+' 상담사 · 연구원':''}`};
+const recStatus=(u,r)=>{if(r.delivered)return {k:'done',t:'처방 받음',d:`${fmtVisit(r.delivered.date,'').trim()} 방문 상담 완료${r.delivered.counselor?' · '+r.delivered.counselor+' 상담사와 연구원':''}`};
  const sh=u&&u.ship;if(sh&&!sh.done&&r.ts<visitStart(sh))return {k:'plan',t:'방문 상담 예정',d:fmtVisit(sh.date,sh.slot)};
- return {k:'new',t:'처방전 발급',d:'방문 상담을 신청하면 상담사 · 연구원이 처방약을 전해 드려요'}};
+ return {k:'new',t:'처방전 발급',d:'방문 상담을 신청하면 상담사와 연구원이 처방약을 전해 드려요'}};
 /* home-visit consultation info */
 const fmtPhone=v=>{const d=v.replace(/\D/g,'').slice(0,11);if(d.length<4)return d;if(d.length<8)return d.slice(0,3)+'-'+d.slice(3);return d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)};
 let shipEdit=false;
-const VNOTE=`<div class="vnote"><img src="a/sym.webp" alt=""><div><b>대면 상담 필수 안내</b>세라퓨닌 처방약은 택배로 보내지 않아요. 같은 처방이라도 사람마다 필요한 설명이 다르니까요. 담당 상담사 · 연구원이 처방약을 직접 들고 찾아가, 복용 방법과 주의 사항을 쉽게 설명한 뒤 전해 드려요.
-<ul><li>방문하면 처방받은 분 본인인지 확인한 뒤 전해 드려요.</li><li>안 계시면 문 앞이나 경비실에 두지 않고, 일정을 다시 잡아 찾아가요.</li><li>방문 일정은 상담사 · 연구원이 등록하신 연락처로 미리 알려 드려요.</li><li>방문 상담은 방문일 하루 전까지 바꾸거나 취소할 수 있어요.</li><li>방문 상담을 마치면 해당 처방은 마이페이지에 ‘처방 받음’으로 표시돼요.</li></ul></div></div>`;
+const VNOTE=`<div class="vnote"><img src="a/sym.webp" alt=""><div><b>대면 상담 필수 안내</b>세라퓨닌 처방약은 택배로 보내지 않아요. 같은 처방이라도 사람마다 필요한 설명이 다르니까요. 담당 상담사와 연구원이 처방약을 직접 들고 찾아가, 복용 방법과 주의 사항을 쉽게 설명한 뒤 전해 드려요.
+<ul><li>방문하면 처방받은 분 본인인지 확인한 뒤 전해 드려요.</li><li>안 계시면 문 앞이나 경비실에 두지 않고, 일정을 다시 잡아 찾아가요.</li><li>방문 일정은 상담사와 연구원이 등록하신 연락처로 미리 알려 드려요.</li><li>방문 상담은 방문일 하루 전까지 바꾸거나 취소할 수 있어요.</li><li>방문 상담을 마치면 해당 처방은 마이페이지에 ‘처방 받음’으로 표시돼요.</li></ul></div></div>`;
 const JUSO='https://www.juso.go.kr/';
 const SLOTS=['11:00 – 13:00','13:00 – 15:00','15:00 – 17:00','17:00 – 20:00'];
 const prevDay=dt=>{const [y,m,d]=dt.split('-').map(Number);const t=new Date(y,m-1,d-1);return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
@@ -2998,9 +3008,9 @@ const visitForm=(box,x,o)=>{const u=me();if(!u)return;const sh=u.ship;const pa=(
   <div class="wide"><label class="fld" for="${x}Addr2">상세 주소</label><input class="inp" id="${x}Addr2" placeholder="동·호수 등" autocomplete="address-line2" value="${esc(v.addr2)}"></div>
   <div><label class="fld" for="${x}Date">방문 희망 날짜</label><input class="inp" id="${x}Date" type="date" min="${minDate()}" value="${esc(v.date||'')}"></div>
   <div><label class="fld" for="${x}Slot">방문 희망 시간</label><select class="inp" id="${x}Slot"><option value="">시간대를 선택해 주세요</option>${SLOTS.map(t=>`<option${v.slot===t?' selected':''}>${t}</option>`).join('')}</select></div>
-  <p class="ziphelp wide">희망 일정을 바탕으로 상담사 · 연구원이 연락드려 방문 시간을 정해요.</p>
-  <div class="wide"><label class="fld" for="${x}Q">상담 전 궁금한 점 (선택)</label><textarea class="inp" id="${x}Q" maxlength="300" placeholder="복용 방법, 다른 약과 함께 먹어도 되는지 등 상담사 · 연구원에게 미리 묻고 싶은 내용을 적어 주세요.">${esc(v.q||'')}</textarea><p class="cnt"><span id="${x}Qn">0</span> / 300</p></div>
-  <label class="chk wide"><input type="checkbox" id="${x}Agree"${sh&&!sh.done?' checked':''}><span>처방약은 상담사 · 연구원의 대면 방문으로만 전달되며, 방문 시 본인 확인과 복약 상담이 진행되는 것에 동의합니다. (필수)</span></label>
+  <p class="ziphelp wide">희망 일정을 바탕으로 상담사와 연구원이 연락드려 방문 시간을 정해요.</p>
+  <div class="wide"><label class="fld" for="${x}Q">상담 전 궁금한 점 (선택)</label><textarea class="inp" id="${x}Q" maxlength="300" placeholder="복용 방법, 다른 약과 함께 먹어도 되는지 등 상담사와 연구원에게 미리 묻고 싶은 내용을 적어 주세요.">${esc(v.q||'')}</textarea><p class="cnt"><span id="${x}Qn">0</span> / 300</p></div>
+  <label class="chk wide"><input type="checkbox" id="${x}Agree"${sh&&!sh.done?' checked':''}><span>처방약은 상담사와 연구원의 대면 방문으로만 전달되며, 방문 시 본인 확인과 복약 상담이 진행되는 것에 동의합니다. (필수)</span></label>
   <p class="err wide" id="${x}Err" role="alert"></p>
   <div class="sbtns wide"><button class="btn solid" type="submit">${o.save||'저장하기'}</button><button class="btn" type="button" id="${x}Cancel" style="color:var(--ink)">${o.cancel||'돌아가기'}</button></div></form>`;
   $('#'+x+'Phone').addEventListener('input',e=>{e.target.value=fmtPhone(e.target.value)});
@@ -3016,22 +3026,22 @@ const visitForm=(box,x,o)=>{const u=me();if(!u)return;const sh=u.ship;const pa=(
    if(!d.date||d.date<minDate()){err.textContent='방문 희망 날짜를 내일 이후로 선택해 주세요.';return}
    if(!d.slot){err.textContent='방문 희망 시간대를 선택해 주세요.';return}
    if(!$('#'+x+'Agree').checked){err.textContent='대면 방문 상담에 동의해 주세요.';return}
-   const cu=me();if(!cu)return;const prev=cu.ship;d.ts=prev&&!prev.done&&prev.ts?prev.ts:Date.now();if(prev&&prev.done){delete cu.counselor}cu.ship=d;putUser(cu);if(o.onSubmit)o.onSubmit();if(!cu.counselor)box.innerHTML='<div class="matching"><i></i>방문 주소와 희망 시간, 처방 내용을 바탕으로 담당 상담사 · 연구원을 찾고 있어요…</div>';
+   const cu=me();if(!cu)return;const prev=cu.ship;d.ts=prev&&!prev.done&&prev.ts?prev.ts:Date.now();if(prev&&prev.done){delete cu.counselor}cu.ship=d;putUser(cu);if(o.onSubmit)o.onSubmit();if(!cu.counselor)box.innerHTML='<div class="matching"><i></i>방문 주소와 희망 시간, 처방 내용을 바탕으로 담당 상담사와 연구원을 찾고 있어요…</div>';
    setTimeout(()=>{const u2=me();if(!u2)return;const had=!!u2.counselor;if(!had)u2.counselor=matchCounselor(u2);putUser(u2);o.onSaved&&o.onSaved(u2,had)},matchMedia('(prefers-reduced-motion:reduce)').matches?100:1400)});
   setTimeout(()=>$('#'+x+'Name').focus(),30)};
 const renderShip=()=>{const u=me();if(!u)return;const sh=u.ship;const box=$('#shipBox');
- if(shipEdit){visitForm(box,'sh',{onCancel:()=>{shipEdit=false;renderShip()},onSubmit:()=>{shipEdit=false},onSaved:(u2,had)=>{renderShip();renderMy();toast(had?'방문 상담 정보를 수정했어요':'담당 상담사 · 연구원이 배정되었어요')}});return}
+ if(shipEdit){visitForm(box,'sh',{onCancel:()=>{shipEdit=false;renderShip()},onSubmit:()=>{shipEdit=false},onSaved:(u2,had)=>{renderShip();renderMy();toast(had?'방문 상담 정보를 수정했어요':'담당 상담사와 연구원이 배정되었어요')}});return}
  syncVisit(u);const sh2=u.ship;
  if(sh2&&sh2.done){const cn=cName(u);const got=(u.rx||[]).filter(r=>r.delivered&&r.delivered.at===sh2.done);
-  box.innerHTML=`<div class="vdone"><span class="vb">방문 상담 완료</span><h4>${esc(fmtVisit(sh2.date,sh2.slot))}</h4><p>${cn?esc(cn)+' 상담사 · 연구원이 ':''}처방약을 전해 드리고 복용 방법을 설명드렸어요.${got.length?` 이번 방문으로 처방 ${got.length}건을 받으셨어요.`:''}</p><p class="mute">복용하면서 달라지는 점이 있다면 기록해 두세요. 다음 상담에서 함께 살펴볼게요. 새 처방을 받았다면 방문 상담을 다시 신청할 수 있어요.</p></div>
+  box.innerHTML=`<div class="vdone"><span class="vb">방문 상담 완료</span><h4>${esc(fmtVisit(sh2.date,sh2.slot))}</h4><p>${cn?esc(cn)+' 상담사와 연구원이 ':''}처방약을 전해 드리고 복용 방법을 설명드렸어요.${got.length?` 이번 방문으로 처방 ${got.length}건을 받으셨어요.`:''}</p><p class="mute">복용하면서 달라지는 점이 있다면 기록해 두세요. 다음 상담에서 함께 살펴볼게요. 새 처방을 받았다면 방문 상담을 다시 신청할 수 있어요.</p></div>
   <dl class="sview"><dt>상담받은 분</dt><dd>${esc(sh2.name)}</dd><dt>방문 주소</dt><dd>(${esc(sh2.zip)}) ${esc(sh2.addr1)}${sh2.addr2?' '+esc(sh2.addr2):''}</dd></dl>
   <div class="sbtns"><button class="btn solid" id="shEdit">새 방문 상담 신청하기</button></div>`;
   $('#shEdit').onclick=()=>{shipEdit=true;renderShip()};return}
  const cc=canCancel(sh2);
- box.innerHTML=sh2?counselorCard(u)+`<dl class="sview"><dt>상담받을 분</dt><dd>${esc(sh2.name)}</dd><dt>연락처</dt><dd>${esc(sh2.phone)}</dd><dt>방문 주소</dt><dd>(${esc(sh2.zip)}) ${esc(sh2.addr1)}${sh2.addr2?' '+esc(sh2.addr2):''}</dd><dt>희망 일정</dt><dd>${sh2.date?esc(fmtVisit(sh2.date,sh2.slot))+' · 상담사 · 연구원 연락 후 확정':'미입력'}</dd><dt>궁금한 점</dt><dd class="pre">${sh2.q?esc(sh2.q):'없음'}</dd><dt>전달 방식</dt><dd>상담사 · 연구원 대면 방문 · 복약 상담 후 전달</dd></dl>
+ box.innerHTML=sh2?counselorCard(u)+`<dl class="sview"><dt>상담받을 분</dt><dd>${esc(sh2.name)}</dd><dt>연락처</dt><dd>${esc(sh2.phone)}</dd><dt>방문 주소</dt><dd>(${esc(sh2.zip)}) ${esc(sh2.addr1)}${sh2.addr2?' '+esc(sh2.addr2):''}</dd><dt>희망 일정</dt><dd>${sh2.date?esc(fmtVisit(sh2.date,sh2.slot))+' · 상담사와 연구원 연락 후 확정':'미입력'}</dd><dt>궁금한 점</dt><dd class="pre">${sh2.q?esc(sh2.q):'없음'}</dd><dt>전달 방식</dt><dd>상담사와 연구원 대면 방문 · 복약 상담 후 전달</dd></dl>
   <div class="sbtns">${cc?`<button class="btn solid" id="shEdit">수정하기</button><button class="btn" id="shDel" style="color:var(--ink)">방문 상담 취소</button>`:`<button class="btn solid" disabled>수정하기</button><button class="btn" disabled style="color:var(--ink)">방문 상담 취소</button>`}</div>
   <p class="cnote">${cc?`방문 상담은 방문일 하루 전(${esc(fmtVisit(prevDay(sh2.date),'').trim())})까지 수정하거나 취소할 수 있어요.`:`방문 당일에는 온라인으로 수정·취소할 수 없어요. 일정 변경이 꼭 필요하다면 고객센터(031-1234-5678)로 연락해 주세요.`}</p>`
-  :VNOTE+`<p class="sempty">아직 등록된 방문 상담 정보가 없어요. 주소와 희망 일정을 알려 주시면, 담당 상담사 · 연구원이 처방약을 들고 직접 찾아가 설명드릴게요.</p><div class="sbtns"><button class="btn solid" id="shEdit">방문 상담 정보 등록하기</button></div>`;
+  :VNOTE+`<p class="sempty">아직 등록된 방문 상담 정보가 없어요. 주소와 희망 일정을 알려 주시면, 담당 상담사와 연구원이 처방약을 들고 직접 찾아가 설명드릴게요.</p><div class="sbtns"><button class="btn solid" id="shEdit">방문 상담 정보 등록하기</button></div>`;
  const ed=$('#shEdit');if(ed)ed.onclick=()=>{shipEdit=true;renderShip()};
  const del=$('#shDel');if(del)del.onclick=()=>{if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='한 번 더 누르면 취소돼요';setTimeout(()=>{if(del.isConnected){del.classList.remove('arm');del.textContent='방문 상담 취소'}},3000);return}
   const cu=me();if(!cu||!canCancel(cu.ship)){renderShip();return}const o=cu.ship;cu.lastAddr={name:o.name,phone:o.phone,zip:o.zip,addr1:o.addr1,addr2:o.addr2};cu.visits=cu.visits||[];cu.visits.push({date:o.date,slot:o.slot,counselor:cu.counselor&&cu.counselor.id,cancelled:Date.now()});
@@ -3080,7 +3090,7 @@ const renderMy=()=>{const u=me();if(!u)return;syncVisit(u);if(infoEdit===u.email
   $('#myStat').innerHTML=`<div><span>처방 기록</span><b>${list.length}</b></div><div><span>방문 상담 예정</span><b>${pend}</b></div><div><span>처방 받음</span><b>${rec}</b></div>`;
   $('#myCnt').innerHTML=[[list.length,'전체 처방'],[list.length-rec,'수령 전'],[pend,'방문 예정'],[rec,'처방 받음']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
   const lt=list[0];const stg=!lt?0:lt.delivered?4:pend?3:2;const L=['문진','처방전 발급','담당자 매칭','처방 받음'];
-  const M=[['아직 처방 기록이 없어요. 10분 문진이면 첫 처방전을 받을 수 있어요.','처방 받기','#rx'],null,['방문 상담을 신청하면 담당 상담사·연구원이 처방약을 들고 찾아가요.','방문 상담 신청하기','ship'],[`${sh?esc(fmtVisit(sh.date,sh.slot)):''} 방문 상담이 예정되어 있어요.`,'방문 상담 정보 보기','ship'],['처방약을 받으셨어요. 복용하며 달라진 점을 기록해 두세요.','새 처방 받기','#rx']][stg];
+  const M=[['아직 처방 기록이 없어요. 10분 문진이면 첫 처방전을 받을 수 있어요.','처방 받기','#rx'],null,['방문 상담을 신청하면 담당 상담사와 연구원이 처방약을 들고 찾아가요.','방문 상담 신청하기','ship'],[`${sh?esc(fmtVisit(sh.date,sh.slot)):''} 방문 상담이 예정되어 있어요.`,'방문 상담 정보 보기','ship'],['처방약을 받으셨어요. 복용하며 달라진 점을 기록해 두세요.','새 처방 받기','#rx']][stg];
   $('#myStep').innerHTML=`<div class="my-bar">${stg?`<span class="my-tag">${L[stg-1]}</span>`:''}<div class="my-track"><i style="width:${[0,25,50,75,100][stg]}%"></i>${L.map((x,k)=>`<em class="${k<stg?'on':''}" style="left:${(k+1)*25}%"></em>`).join('')}</div><div class="my-lbl">${L.map((x,k)=>`<span class="${k<stg?'on':''}">${x}</span>`).join('')}</div></div><p class="my-msg">${M[0]}</p><div class="my-cta">${M[2]==='ship'?`<button type="button" class="my-btn" id="myGoShip">${M[1]}</button>`:`<a class="my-btn" href="${M[2]}">${M[1]}</a>`}</div>`;
   const gs=$('#myGoShip');if(gs)gs.onclick=()=>{$('#myShip').scrollIntoView({behavior:'smooth',block:'start'});const e=$('#shEdit');if(e&&!sh)e.focus()}}
  $('#myInfo').innerHTML=`<dt>이름</dt><dd>${esc(u.name)}</dd>${u.birth?`<dt>생년월일</dt><dd>${fmtB(u.birth)}</dd><dt>나이</dt><dd>만 ${ageOf(u.birth)}세</dd>`:''}${u.gender?`<dt>성별</dt><dd>${esc(u.gender)}</dd>`:''}${u.phone?`<dt>휴대폰</dt><dd>${esc(u.phone)}</dd>`:''}<dt>이메일</dt><dd>${esc(u.email)}</dd><dt>가입일</dt><dd>${fmtD(u.joined)}</dd><dt>처방 기록</dt><dd>${list.length}건</dd><dt>방문 상담</dt><dd>${u.ship?(u.ship.done?'완료 · '+esc(fmtVisit(u.ship.date,'').trim()):'예정 · '+esc(fmtVisit(u.ship.date,u.ship.slot))):'미신청'}</dd>`;if(!shipEdit)renderShip();
@@ -3118,8 +3128,8 @@ const renderAdmin=()=>{if(!isMaster())return;Object.values(users()).forEach(x=>s
  $('#adGroups').innerHTML=GKEYS.map(g=>`<div class="bar" style="grid-template-columns:110px minmax(0,1fr) 44px"><span>${G[g]}</span><span class="tr"><i style="width:${gc[g]/tot*100}%"></i></span><span class="v">${Math.round(gc[g]/tot*100)}%</span></div>`).join('');
  renderAdRx();
  const asg={};list.forEach(u=>{if(u.counselor&&u.ship&&!u.ship.done)(asg[u.counselor.id]=asg[u.counselor.id]||[]).push(u)});
- $('#adCoun').innerHTML='<thead><tr><th>상담사 · 연구원</th><th>경력</th><th>전문 분야</th><th>담당 지역</th><th>방문 가능 시간</th><th>배정 회원</th></tr></thead><tbody>'+COUNSELORS.map(c=>`<tr><td><span class="cav"><img src="a/${c.id}.webp" alt=""><span><b>${c.name}</b><br><span style="font-size:12px;color:var(--mute)">${c.title}</span></span></span></td><td class="n">${c.yrs}년</td><td>${c.groups.map(g=>G[g]).join(', ')}</td><td>${c.regions.join(', ')}</td><td class="n">${c.slots.map(i=>SLOTS[i]).join('<br>')}</td><td>${(asg[c.id]||[]).length?(asg[c.id]).map(u=>`${esc(u.name)}${u.ship&&u.ship.date?` <span class="tag">${esc(fmtVisit(u.ship.date,u.ship.slot))}</span>`:''}`).join('<br>'):'<span class="tag">없음</span>'}</td></tr>`).join('')+'</tbody>';
- $('#adUsers').innerHTML='<thead><tr><th>이름</th><th>나이</th><th>성별</th><th>휴대폰</th><th>이메일</th><th>가입일</th><th>처방</th><th>방문 상담</th><th>담당 상담사 · 연구원</th><th>궁금한 점</th></tr></thead><tbody>'+(list.length?list.sort((a,b)=>b.joined-a.joined).map(u=>{const sh=u.ship;return `<tr><td>${esc(u.name)}</td><td class="n">${u.birth?'만 '+ageOf(u.birth)+'세':'-'}</td><td>${esc(u.gender||'-')}</td><td class="n">${esc(u.phone||(sh&&sh.phone)||'-')}</td><td>${esc(u.email)}</td><td class="n">${fmtD(u.joined)}</td><td class="n">${(u.rx||[]).length}건</td><td>${sh?`(${esc(sh.zip)}) ${esc(sh.addr1)}${sh.addr2?' '+esc(sh.addr2):''}<br><span class="tag${sh.done?' ok':''}">${sh.done?'방문 완료 · ':''}${sh.date?esc(fmtVisit(sh.date,sh.slot)):'일정 미입력'}</span>${sh.done?'':`<br><button class="adone" data-done="${esc(u.email)}">방문 완료 처리</button>`}`:'<span class="tag">미신청</span>'}</td><td>${u.counselor?esc((COUNSELORS.find(c=>c.id===u.counselor.id)||{}).name||'-'):'-'}</td><td class="aq">${sh&&sh.q?esc(sh.q):'-'}</td></tr>`}).join(''):'<tr class="empty"><td colspan="10">아직 가입한 회원이 없어요.</td></tr>')+'</tbody>'};
+ $('#adCoun').innerHTML='<thead><tr><th>상담사와 연구원</th><th>경력</th><th>전문 분야</th><th>담당 지역</th><th>방문 가능 시간</th><th>배정 회원</th></tr></thead><tbody>'+COUNSELORS.map(c=>`<tr><td><span class="cav"><img src="a/${c.id}.webp" alt=""><span><b>${c.name}</b><br><span style="font-size:12px;color:var(--mute)">${c.title}</span></span></span></td><td class="n">${c.yrs}년</td><td>${c.groups.map(g=>G[g]).join(', ')}</td><td>${c.regions.join(', ')}</td><td class="n">${c.slots.map(i=>SLOTS[i]).join('<br>')}</td><td>${(asg[c.id]||[]).length?(asg[c.id]).map(u=>`${esc(u.name)}${u.ship&&u.ship.date?` <span class="tag">${esc(fmtVisit(u.ship.date,u.ship.slot))}</span>`:''}`).join('<br>'):'<span class="tag">없음</span>'}</td></tr>`).join('')+'</tbody>';
+ $('#adUsers').innerHTML='<thead><tr><th>이름</th><th>나이</th><th>성별</th><th>휴대폰</th><th>이메일</th><th>가입일</th><th>처방</th><th>방문 상담</th><th>담당 상담사와 연구원</th><th>궁금한 점</th></tr></thead><tbody>'+(list.length?list.sort((a,b)=>b.joined-a.joined).map(u=>{const sh=u.ship;return `<tr><td>${esc(u.name)}</td><td class="n">${u.birth?'만 '+ageOf(u.birth)+'세':'-'}</td><td>${esc(u.gender||'-')}</td><td class="n">${esc(u.phone||(sh&&sh.phone)||'-')}</td><td>${esc(u.email)}</td><td class="n">${fmtD(u.joined)}</td><td class="n">${(u.rx||[]).length}건</td><td>${sh?`(${esc(sh.zip)}) ${esc(sh.addr1)}${sh.addr2?' '+esc(sh.addr2):''}<br><span class="tag${sh.done?' ok':''}">${sh.done?'방문 완료 · ':''}${sh.date?esc(fmtVisit(sh.date,sh.slot)):'일정 미입력'}</span>${sh.done?'':`<br><button class="adone" data-done="${esc(u.email)}">방문 완료 처리</button>`}`:'<span class="tag">미신청</span>'}</td><td>${u.counselor?esc((COUNSELORS.find(c=>c.id===u.counselor.id)||{}).name||'-'):'-'}</td><td class="aq">${sh&&sh.q?esc(sh.q):'-'}</td></tr>`}).join(''):'<tr class="empty"><td colspan="10">아직 가입한 회원이 없어요.</td></tr>')+'</tbody>'};
 const renderAdRx=()=>{const q=$('#adQ').value.trim().toLowerCase(),pf=$('#adP').value,us=users();
  const rows=hqAll().slice().sort((a,b)=>b.ts-a.ts).filter(r=>(!pf||r.pid===pf||r.pid2===pf)&&(!q||[r.name,r.no,r.email].some(v=>(v||'').toLowerCase().includes(q))));
  $('#adRx').innerHTML='<thead><tr><th>조제일자</th><th>처방 번호</th><th>성명</th><th>나이·성별</th><th>회원 이메일</th><th>처방약</th><th>상태</th></tr></thead><tbody>'+(rows.length?rows.map(r=>{const p=byId[r.pid]||{};const u=r.email&&us[r.email];
