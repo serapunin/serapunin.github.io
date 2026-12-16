@@ -418,7 +418,7 @@ p{margin:0 0 14px;max-width:64ch}
 
 /* about v2 (회사소개 시안) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ax{--u:min(calc(100vw / 1080),1.5px);background:#F0EDE8;color:#111}
+.ax{--u:min(calc(100vw / 1080),1.5px);background:#F0EDE8;color:var(--ink)}
 .ax .axf{width:calc(1080 * var(--u));margin-inline:auto;padding-inline:calc(52 * var(--u));box-sizing:border-box}
 .ax-hero{margin:0;line-height:0;background:var(--blue)}
 .ax-hero img{display:block;width:100%;aspect-ratio:1915/1101;object-fit:cover}
@@ -694,9 +694,9 @@ p{margin:0 0 14px;max-width:64ch}
 .ax-p3{margin-top:calc(50 * var(--u))}
 .ax-timg{line-height:0}
 .ax-timg img{display:block;width:calc(var(--tw) * .84375 * var(--u));max-width:100%;height:auto}
-.st4{display:block;fill:var(--blue);width:100%;height:100%}
+.st4{display:block;width:100%;height:auto}
 .ax-stars{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:calc(10 * var(--u)) 0 calc(20 * var(--u))}
-.ax-stars .st4{width:calc(16 * var(--u));height:calc(32 * var(--u));animation:tw4 3.2s ease-in-out infinite}
+.ax-stars .st4{width:calc(28 * var(--u));animation:tw4 3.2s ease-in-out infinite}
 .ax-stars .st4:nth-child(2){animation-delay:-1.1s}.ax-stars .st4:nth-child(3){animation-delay:-2.2s}
 @keyframes tw4{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.72) rotate(12deg);opacity:.55}}
 .ax-panels{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:calc(43 * var(--u)) solid var(--blue)}
@@ -741,7 +741,7 @@ p{margin:0 0 14px;max-width:64ch}
 .bi-white .axf>*{translate:40px 0}
 .bi-color.in .axf>*{opacity:1;translate:0 0}.bi-color.in .axf>*:nth-child(2){transition-delay:.18s}
 /* ===== research (연구개발 PDF) ===== */
-.rd{--w:min(calc(100vw / 1280),1.265px);position:relative;background:#F0EDE8;color:#111;overflow:hidden}
+.rd{--w:min(calc(100vw / 1280),1.265px);position:relative;background:#F0EDE8;color:var(--ink);overflow:hidden}
 .rd-b{font:400 calc(16 * var(--w))/1.75 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;letter-spacing:-.02em;margin:0;white-space:nowrap}
 .rd-hero{position:relative;height:calc(736 * var(--w));overflow:hidden;background:var(--blue)}
 .rd-hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -768,9 +768,9 @@ p{margin:0 0 14px;max-width:64ch}
 .s1 .rd-en,.s3 .rd-en{left:calc(143 * var(--w))}
 .s2 .rd-en{left:calc(895 * var(--w))}
 .rd-sk{font:400 calc(36 * var(--w))/1.2 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--blue);letter-spacing:-.03em;top:0;left:calc(506 * var(--w))}
-.s2 .rd-sk{left:auto;right:calc(480 * var(--w));text-align:right}
+.s2 .rd-sk{left:calc(800 * var(--w));transform:translateX(-100%);text-align:right}
 .rd-step .rd-b{top:calc(113 * var(--w));left:calc(142 * var(--w))}
-.s2 .rd-b{left:auto;right:calc(138 * var(--w));text-align:right}
+.s2 .rd-b{left:calc(1142 * var(--w));transform:translateX(-100%);text-align:right}
 .rd-g{height:auto;pointer-events:none}
 .g1{left:calc(946 * var(--w));top:calc(-53 * var(--w));width:calc(245 * var(--w));animation:rdFloat 6s ease-in-out infinite}
 .g2{left:calc(142 * var(--w));top:calc(21 * var(--w));width:calc(235 * var(--w));animation:rdPulse 4s ease-in-out infinite}
@@ -785,11 +785,11 @@ p{margin:0 0 14px;max-width:64ch}
 .rd-ex{left:0;top:calc(367 * var(--w));width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
 .rd-ex .rd-b{position:static;color:var(--blue)}
 .rd-ext{margin:0 0 calc(36 * var(--w));line-height:0}
-.rd-sts{width:calc(18 * var(--w));height:calc(38 * var(--w));margin:calc(12 * var(--w)) 0 calc(26 * var(--w))}
+.rd-sts{width:calc(33 * var(--w));margin:calc(4 * var(--w)) 0 calc(20 * var(--w))}
 .rd-sts .st4{animation:tw4 3s ease-in-out infinite}
 .rd-ex .rd-b+.rd-b{margin-top:calc(28 * var(--w))}
 .rd-sts.three{height:auto;display:grid;gap:calc(15 * var(--w));margin-top:calc(52 * var(--w))}
-.rd-sts.three .st4{height:calc(38 * var(--w))}
+.rd-sts.three .st4{width:100%}
 .rd-sts.three .st4:nth-child(2){animation-delay:-1s}.rd-sts.three .st4:nth-child(3){animation-delay:-2s}
 .rd-blue{position:relative;z-index:1;height:calc(1268 * var(--w))}
 .rd-bbg{left:0;top:0;width:100%;height:auto}
@@ -816,7 +816,7 @@ p{margin:0 0 14px;max-width:64ch}
 @media(max-width:960px){
  .ax-timg img{width:min(100%,calc(var(--tw) * .45px))}
  .ax-p3{margin-top:14px}
- .ax-stars{padding:18px 0 12px}.ax-stars .st4{width:12px;height:24px}
+ .ax-stars{padding:18px 0 12px}.ax-stars .st4{width:22px}
  .ax-panels{grid-template-columns:1fr;border-bottom-width:24px}
  .axc>img{aspect-ratio:auto;max-height:none}
  .axc-t{padding:28px 22px}
@@ -849,14 +849,14 @@ p{margin:0 0 14px;max-width:64ch}
  .rd-step{height:auto;margin-top:44px;display:flex;flex-direction:column;gap:10px}
  .rd-step .rd-en{order:0}.rd-step .rd-sk{order:1}.rd-step .rd-b{order:2}.rd-step .rd-g{order:3}
  .rd-sk{font-size:20px;line-height:1.35}
- .s2 .rd-sk,.s2 .rd-b{text-align:left}
+ .s2 .rd-sk,.s2 .rd-b{text-align:left;transform:none}
  .rd-g{width:150px!important;align-self:flex-end;margin-top:-8px}
  .rd-band{height:auto;padding:14px 0}
  .rd-band p{margin-left:20px;font-size:clamp(20px,5.4vw,40px);white-space:normal}
  .rd-core{padding-bottom:20px}
  .rd-ex{margin-top:28px}
  .rd-ex .rd-b{text-align:center}
- .rd-sts{width:12px;height:26px}.rd-sts.three{margin-top:26px}.rd-sts.three .st4{height:26px}
+ .rd-sts{width:24px}.rd-sts.three{margin-top:26px}
  .rd-blue{background:var(--blue);overflow:hidden;padding-top:60px;padding-bottom:300px}
  .rd-bbg{display:none}
  .rd-blue{background:linear-gradient(165deg,#013DFD 50%,#0B2BC4)!important}
@@ -1613,7 +1613,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <div class="ax-stbody">
       <div class="axf">
         <h3 class="ax-sh">감정에 대한 작은 의문에서 시작된 이야기</h3>
-        <svg class="ax-star" viewBox="0 0 100 120" aria-hidden="true"><path d="M58 0 50 52 4 40 48 62 30 120 58 66 100 70 60 56Z" fill="#F0EEE9"/></svg>
+        <img class="ax-star" src="a/x_star_w.webp" alt="" aria-hidden="true">
         <p class="ax-b">우리가 느끼는 감정은 어떤 과정을 통해 만들어지고, <br>하나의 기억은 어떻게 서로 다른 감정으로 남게 될까요? <br>세라퓨닌은 이러한 질문에서 출발해 세로토닌과 정서 변화의 관계를 연구하기 시작했습니다.</p>
         <p class="ax-b">연구를 거듭하며 기억에 결합된 감정 반응에 주목하게 되었고, <br>이를 분석하고 조절할 수 있는 새로운 가능성을 탐구했습니다.</p>
         <p class="ax-b">연구와 함께 치료를 받아들이는 과정에도 관심을 가졌습니다. <br>약의 맛과 형태에 부담을 가진 사람들도 편안히 치료에 다가가도록, <br>연구 결과를 익숙하고 친근한 디저트의 형태로 구현했습니다.</p>
@@ -1629,9 +1629,9 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <div class="axf">
       <h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_philosophy.webp" alt="About PHILOSOPHY" style="--tw:728"></h2>
       <p class="ax-slo" lang="en">Science for Emotions, Care for Everyone.</p>
-      <p class="ax-b ax-blue" style="color:#111">감정을 위한 과학, 모두를 위한 돌봄. <br>세라퓨닌은 연구부터 처방, 치료 경험까지 이어지는 새로운 감정 치료 방식을 제안합니다.</p>
+      <p class="ax-b ax-blue" style="color:var(--ink)">감정을 위한 과학, 모두를 위한 돌봄. <br>세라퓨닌은 연구부터 처방, 치료 경험까지 이어지는 새로운 감정 치료 방식을 제안합니다.</p>
     </div>
-    <div class="ax-stars"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
+    <div class="ax-stars"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
     <div class="ax-panels">
       <article class="axc"><img src="a/x_ab_card1.webp" alt="" loading="lazy"><div class="axc-t"><h3 lang="en">Memory<br>Preservation</h3><p class="axc-k">기억과 감정의 관계를 연구</p><p class="axc-b">기억과 감정의 관계를 분석하고 <br>개인의 감정 반응을 연구합니다.</p></div></article>
       <article class="axc is-light"><img src="a/x_ab_card2.webp" alt="" loading="lazy"><div class="axc-t"><h3 lang="en">Familiar<br>Experience</h3><p class="axc-k">개인에게 맞는 처방을 설계</p><p class="axc-b">연구 결과를 바탕으로 <br>개인의 상태에 적합한 처방을 설계합니다.</p></div></article>
@@ -1708,10 +1708,10 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
     <div class="rd-ex">
       <h3 class="rd-ext rvx"><img src="a/x_t_emotion.webp" alt="EMOTION EXTRACT" style="--tw:465"></h3>
       <p class="rd-b rvx">기억 속에 남아 있는 감정 반응을 추출해 액체 형태로 구현한 연구 물질입니다.</p>
-      <div class="rd-sts rvx"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
+      <div class="rd-sts rvx"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
       <p class="rd-b rvx">하나의 기억에는 공포, 불안, 슬픔, 안도감 등 서로 다른 감정이 복합적으로 얽혀 있으며, <br>감정 추출액은 이러한 감정 성분들이 혼합된 상태로 존재합니다. <br>감정의 종류와 구성 비율, 반응의 강도에 따라 고유한 색상과 점도, 물리적 특성이 달라지는 것이 특징입니다.</p>
       <p class="rd-b rvx">세라퓨닌은 추출액의 색상과 성분 변화를 분석하여 특정 기억에 연결된 감정의 구조와 상호작용을 연구하고, <br>기억 자체를 보존하면서도 기억을 떠올릴 때 발생하는 과도한 부정적 감정 반응을 조절할 수 있는 유효 성분을 탐색합니다. <br>감정 추출액은 이후 성분 분리와 정제 과정을 거쳐 새로운 처방 의약품을 개발하는 기초 연구 자료로 활용됩니다.</p>
-      <div class="rd-sts three"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
+      <div class="rd-sts three"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"><img class="st4" src="a/x_star_b.webp" alt="" aria-hidden="true"></div>
     </div>
   </section>
   <section class="rd-blue" id="blue">
