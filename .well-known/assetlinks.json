@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.serapunin.app",
+    "sha256_cert_fingerprints": ["27:09:D2:22:7E:76:34:C3:CE:66:9E:00:A7:D4:54:59:4D:65:FE:78:16:27:92:3C:D6:9F:28:63:42:61:56:65"]
+  }
+}]

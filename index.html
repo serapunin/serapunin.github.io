@@ -1823,6 +1823,8 @@ html:not(.app) .apfoot{bottom:12px}
 .insapp b{display:block;font-size:18px}.insapp span{font-size:13px;color:#7A7D90}
 #insBtn[hidden]{display:none!important}
 html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+
+.insbtns{display:flex;flex-wrap:wrap;gap:10px}.insbtns .btn{justify-content:center}
 </style>
 </head>
 <body>
@@ -2352,12 +2354,12 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
   <div class="insapp"><img src="a/icon-192.png" alt=""><div><b>세라퓨닌 앱</b><span>처방 받기 · 방문 상담 캘린더 · 약국 찾기 · 상담 · 후기</span></div></div>
   <h1>세라퓨닌 앱 설치하기</h1>
   <p class="lead">앱스토어를 거치지 않고, 휴대폰 홈 화면에 세라퓨닌 앱을 바로 설치할 수 있어요. 웹사이트와 같은 계정을 쓰기 때문에 어디서 로그인해도 처방 기록과 방문 상담 일정이 그대로 이어져요.</p>
-  <button type="button" class="btn solid" id="insBtn" hidden>지금 설치하기</button>
+  <div class="insbtns"><a class="btn solid" href="download/serapunin.apk" download="serapunin.apk" data-os="and">안드로이드 앱 다운로드 (APK)</a><button type="button" class="btn" id="insBtn" hidden>홈 화면에 바로 설치</button></div>
   <div class="insg">
-    <div class="insc" data-os="ios"><h2>아이폰 · 아이패드</h2><ol><li><b>Safari</b>로 serapunin.github.io를 열어요.</li><li>아래쪽 <b>공유 버튼</b>(네모에서 화살표가 나오는 모양)을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>세라퓨닌</b> 아이콘으로 앱을 열어요.</li></ol></div>
-    <div class="insc" data-os="and"><h2>안드로이드</h2><ol><li><b>Chrome</b>으로 serapunin.github.io를 열어요.</li><li>위의 <b>지금 설치하기</b> 버튼이 보이면 눌러요.</li><li>버튼이 없으면 오른쪽 위 <b>⋮ 메뉴 › 홈 화면에 추가(앱 설치)</b>를 눌러요.</li><li>홈 화면의 <b>세라퓨닌</b> 아이콘으로 앱을 열어요.</li></ol></div>
+    <div class="insc" data-os="ios"><h2>아이폰 · 아이패드</h2><ol><li>App Store 베타 앱(<b>TestFlight</b>)을 준비하고 있어요. 열리면 같은 QR 코드로 바로 설치돼요.</li><li>그 전에는 <b>Safari</b>로 이 사이트를 열고 <b>공유 › 홈 화면에 추가</b>를 누르면 같은 앱을 쓸 수 있어요.</li></ol></div>
+    <div class="insc" data-os="and"><h2>안드로이드</h2><ol><li>위의 <b>안드로이드 앱 다운로드</b>를 눌러 serapunin.apk를 내려받아요.</li><li>다운로드한 파일을 열고, ‘출처를 알 수 없는 앱’ 안내가 나오면 <b>이 출처 허용</b>을 켜요.</li><li><b>설치</b>를 누르면 홈 화면에 <b>세라퓨닌</b> 앱이 생겨요.</li></ol></div>
   </div>
-  <div class="insqr"><img src="a/qr_app.png" alt="세라퓨닌 앱 주소 QR 코드"><p>컴퓨터로 보고 있다면 휴대폰 카메라로 QR 코드를 찍어 앱 화면을 바로 열어 보세요.<br><a href="?app=1#app">이 브라우저에서 앱 화면 미리 보기 ›</a></p></div>
+  <div class="insqr"><img src="a/qr_app.png" alt="세라퓨닌 앱 주소 QR 코드"><p>휴대폰 카메라로 QR 코드를 찍으면 기기에 맞는 설치 화면이 열려요. 안드로이드는 앱 파일(APK)이 바로 내려받아지고, 아이폰은 TestFlight로 이어져요.<br><a href="?app=1#app">이 브라우저에서 앱 화면 미리 보기 ›</a></p></div>
 </section></div>
 </main>
 
