@@ -1635,6 +1635,11 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 #fInfo .mipw summary{font-size:13px;min-height:36px;padding:9px 0}
 #fInfo .mibtns{margin-top:10px}
 #fInfo .mibtns .btn{min-height:40px;height:40px;font-size:13px;padding:0 12px}
+/* header prescribe pill */
+.hd .hrx{display:inline-flex;align-items:center;justify-content:center;height:clamp(38px,calc(40 * var(--u)),50px);padding:0 clamp(18px,calc(22 * var(--u)),28px);margin-right:clamp(8px,calc(10 * var(--u)),14px);border:1px solid var(--blue);border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;white-space:nowrap;font:400 max(13px,calc(13 * var(--u)))/1 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;letter-spacing:-.02em;box-shadow:0 8px 20px -10px rgba(1,61,253,.7);transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.hd .hrx:hover,.hd .hrx:focus-visible{background:transparent;color:var(--blue);transform:translateY(-1px);box-shadow:none}
+.hd .hrx.on{background:transparent;color:var(--blue);box-shadow:none}
+@media(max-width:960px){.hd .hrx{margin-left:auto;padding:0 16px;font-size:13px}.hd .hrx+.burger{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1645,7 +1650,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   <span class="cur" id="cur">홈</span>
   <ul class="gnb" id="gnb"></ul>
   <a class="acct" id="acct" href="#login">로그인</a>
-  <a class="btn solid" href="#rx">처방 받기</a>
+  <a class="hrx" id="hrx" href="#prescribe">처방 받기</a>
   <button class="burger" id="burger" aria-label="전체 메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
@@ -2487,7 +2492,7 @@ $('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p><b clas
 {const VB=['40 8 72 82','24 8 76 82','30 8 60 84','26 18 68 74'];$('#flow').innerHTML=FLOW.map(([t,d],n)=>`<li style="--i:${n};--ar:${VB[n].split(' ')[2]/VB[n].split(' ')[3]}"><svg class="fxpic" viewBox="${VB[n]}" aria-hidden="true">${FLOW_P[n]}</svg>${n<FLOW.length-1?'<svg class="fxar" viewBox="0 0 12 22" aria-hidden="true"><path d="M2 2l8 9-8 9" fill="none" stroke="#013DFD" stroke-width="1.6"/></svg>':''}<span class="fxwk">STEP ${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
 {const fl=$('#flow');const place=()=>{const r=fl.getBoundingClientRect(),ps=[...fl.querySelectorAll('.fxpic')];fl.querySelectorAll('.fxar').forEach((ar,i)=>{const a=ps[i].getBoundingClientRect(),b=ps[i+1].getBoundingClientRect();ar.style.left=((a.right+b.left)/2-r.left-ar.getBoundingClientRect().width/2)+'px'})};place();addEventListener('resize',place);addEventListener('hashchange',()=>setTimeout(place,80));(document.fonts&&document.fonts.ready||Promise.resolve()).then(place)}
 {const fl=$('#flow');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fl.classList.add('on');io.disconnect()}}),{threshold:.35});io.observe(fl)}else fl.classList.add('on')}
-const GNB_L={about:'회사소개',research:'연구개발',products:'의약품',guide:'처방안내',prescribe:'처방받기',stores:'판매약국 찾기'};
+const GNB_L={about:'회사소개',research:'연구개발',products:'의약품',guide:'처방안내',stores:'판매약국 찾기'};
 $('#gnb').innerHTML=PAGES.filter(p=>GNB_L[p.id]).map(p=>`<li><a href="#${p.id}" data-p="${p.id}">${GNB_L[p.id]}</a></li>`).join('');
 {const POL={
  privacy:['개인정보처리방침',`<h3>어떤 정보를 받나요</h3><p>처방과 방문 상담에 꼭 필요한 정보만 받아요. 이름, 연락처, 방문 주소, 희망 일정, 그리고 문진 응답이에요.</p><h3>어디에 쓰나요</h3><p>처방전 발급과 담당 상담사 · 연구원 배정, 방문 일정 안내에만 써요. 동의 없이 다른 곳에 제공하지 않아요.</p><h3>어디에 보관되나요</h3><p>이 사이트에서 입력한 정보는 지금 쓰고 있는 브라우저에만 저장돼요. 브라우저 기록을 지우거나 회원 탈퇴를 하면 함께 사라져요.</p><h3>문의</h3><p>hello@serapunin.com</p>`],
@@ -2566,7 +2571,7 @@ const NAMES={home:'홈',product:'제품',login:'로그인',signup:'회원가입'
 const ALIAS={top:'home',menu:'products',story:'research',how:'guide',archive:'home',news:'home',sns:'home',store:'stores',storeS:'stores'};const JUMP={storeS:'storeHQ',news:'newsH',archive:'newsH',sns:'newsH'};
 const go=pid=>{document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===pid));
  const navId=pid==='product'?'products':pid;
- document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',a.dataset.p===navId));
+ document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',a.dataset.p===navId));{const hr=document.getElementById('hrx');if(hr)hr.classList.toggle('on',navId==='prescribe')}
  $('#cur').textContent=NAMES[pid]||'홈';renderMenu(navId);
  document.title=pid==='home'?'세라퓨닌 Serapunin':`${NAMES[pid]} | 세라퓨닌`;window.scrollTo(0,0)};
 const route=()=>{let h=location.hash.slice(1)||'home';if(!MEMBER_HERE&&['login','signup','findpw','mypage','admin','visit'].includes(h)){offsite(h);return}const jmp=JUMP[h];h=ALIAS[h]||h;if(jmp)setTimeout(()=>document.getElementById(jmp)?.scrollIntoView({behavior:'smooth'}),120);
