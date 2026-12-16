@@ -2250,7 +2250,7 @@ const ld=(k,d)=>{try{const v=LS&&LS.getItem(k);return v?JSON.parse(v):d}catch(e)
 const sv=(k,v,quiet)=>{try{if(!LS)return false;v===null?LS.removeItem(k):LS.setItem(k,JSON.stringify(v));if(!quiet&&typeof cloudSave==='function')cloudSave(k,v);return true}catch(e){return false}};
 /* cloud accounts (Firebase) — the GitHub Pages site and the iOS app share one member database.
    On hosts without Firebase (e.g. the claude.ai preview) accounts stay in this browser as before. */
-const FB_CFG={apiKey:'',authDomain:'',projectId:'',storageBucket:'',messagingSenderId:'',appId:''};
+const FB_CFG={apiKey:'AIzaSyBJJBPOh9sxC-jI1dwYWg-jFJaBlBc1E0Q',authDomain:'serapunin-5e68d.firebaseapp.com',projectId:'serapunin-5e68d',storageBucket:'serapunin-5e68d.firebasestorage.app',messagingSenderId:'446549513485',appId:'1:446549513485:web:e701e71058961568c54c44'};
 const FB_V='https://www.gstatic.com/firebasejs/10.14.1/';
 const CLOUD_HOST=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let FB=null;
@@ -2593,6 +2593,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
  if(io){mark();const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(mark,60)});['#prodGrid','#homeNews','#allNews','#pdBody','#flow','#rxList'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{childList:true})})}
 }
 window.addEventListener('hashchange',route);route();
+window.__spn={get FB(){return FB},fbReady,me,putUser,cloud};
 fbReady.then(fb=>{FB=fb;if(!FB)return;
  if(location.hash==='#findpw')resetFind();
  FB.onAuthStateChanged(FB.auth,async fu=>{const cur=ld('spn_session',null),pg=()=>(document.querySelector('.page.on')||{}).dataset?.page;
