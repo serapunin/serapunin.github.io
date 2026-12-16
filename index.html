@@ -1683,6 +1683,13 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 .mapembed{position:relative;overflow:hidden;background:#E8ECF7}
 .mapembed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .mapembed .mapbadge{text-decoration:none;color:inherit;z-index:1}
+/* map fallback (when embeds are blocked) */
+.mapfb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 42%,#fff 0,#E8ECF7 70%);color:var(--ink)}
+.mapfb::before{content:"";width:44px;height:52px;background:var(--blue);-webkit-mask:url(a/x_bi_symbol.webp) center/contain no-repeat;mask:url(a/x_bi_symbol.webp) center/contain no-repeat;margin-bottom:6px}
+.mapfb b{font:700 17px/1.3 var(--sans)}.mapfb span{font-size:14px;color:var(--mute,#555)}.mapfb .btn{margin-top:8px}
+.sf-map iframe[hidden]{display:none}
+.sf-map .mapfb{position:relative;inset:auto;height:420px}
+@media(max-width:960px){.sf-map .mapfb{height:300px}}
 </style>
 </head>
 <body>
@@ -2507,7 +2514,7 @@ function drawStores(pickNearest){
    ${st.km!=null?`<span class="sf-km">${fmtKm(st.km)}</span>`:''}
   </button></li>`).join('')||'<li class="sf-none">이 지역에는 아직 약국이 없어요.</li>';
  const st=STORES.find(x=>x.id===sfPick)||STORES[0];
- const fr=$('#sfMap');const src=mapSrc(st);if(fr.dataset.src!==src){fr.dataset.src=src;fr.src=src}
+ const fr=$('#sfMap');const src=mapSrc(st);if(!MAP_OK){fr.hidden=true;const fb=fr.parentNode.querySelector('.mapfb')||fr.insertAdjacentElement('afterend',Object.assign(document.createElement('div'),{className:'mapfb'}));fb.innerHTML=`<b>${esc(st.name||'세라퓨닌 약국')}</b><span>${esc(st.addr||'')}</span><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.addr||'')}" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a>`}else if(fr.dataset.src!==src){fr.dataset.src=src;fr.src=src}
  $('#sfSel').innerHTML=`<div><b>${st.name}</b><span>${st.addr} · ${st.tel}</span></div><div class="sf-act"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(st.addr)}" target="_blank" rel="noopener">길찾기 ↗</a><a class="btn" href="tel:${st.tel.replace(/-/g,'')}">전화</a></div>`}
 
 /* ===== 처방 받기 탭 ===== */
@@ -2516,6 +2523,8 @@ function renderRxp(){const u=me(),el=$('#rxpMe');if(!el)return;
  const r=(u.rx||[]).slice().sort((a,b)=>(b.ts||0)-(a.ts||0))[0];const p=r&&P.find(x=>x.id===r.pid);
  el.innerHTML=p?`<div class="rxs-card"><img src="a/${p.img}.webp" alt=""><div><span class="meta">${esc(r.date)} · ${esc(r.no)} · 최근 처방</span><b>${p.id}</b><span>${p.kr} · ${p.cls}</span></div><div class="rxs-act"><a class="btn" href="#mypage">처방전 보기</a>${u.ship&&!u.ship.done?'':'<a class="btn solid" href="#visit">방문 상담 신청</a>'}</div></div>`
   :`<div class="rxs-card"><p>${esc(u.name)} 님, 아직 받은 처방이 없어요. 문진을 시작해 보세요.</p></div>`}
+const MAP_OK=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+if(!MAP_OK)document.querySelectorAll('.mapembed iframe').forEach(f=>{const d=document.createElement('div');d.className='mapfb';d.innerHTML='<b>세라퓨닌 본사 약국·연구소</b><span>경기 안성시 중앙로 327</span>';f.replaceWith(d)});
 $('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p><b class="fa" aria-hidden="true">A.</b><span>${a}</span></p></details>`).join('');
 {const VB=['40 8 72 82','24 8 76 82','30 8 60 84','26 18 68 74'];$('#flow').innerHTML=FLOW.map(([t,d],n)=>`<li style="--i:${n};--ar:${VB[n].split(' ')[2]/VB[n].split(' ')[3]}"><svg class="fxpic" viewBox="${VB[n]}" aria-hidden="true">${FLOW_P[n]}</svg>${n<FLOW.length-1?'<svg class="fxar" viewBox="0 0 12 22" aria-hidden="true"><path d="M2 2l8 9-8 9" fill="none" stroke="#013DFD" stroke-width="1.6"/></svg>':''}<span class="fxwk">STEP ${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
 {const fl=$('#flow');const place=()=>{const r=fl.getBoundingClientRect(),ps=[...fl.querySelectorAll('.fxpic')];fl.querySelectorAll('.fxar').forEach((ar,i)=>{const a=ps[i].getBoundingClientRect(),b=ps[i+1].getBoundingClientRect();ar.style.left=((a.right+b.left)/2-r.left-ar.getBoundingClientRect().width/2)+'px'})};place();addEventListener('resize',place);addEventListener('hashchange',()=>setTimeout(place,80));(document.fonts&&document.fonts.ready||Promise.resolve()).then(place)}
