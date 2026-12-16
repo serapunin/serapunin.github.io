@@ -2136,9 +2136,16 @@ ${Q.slice(14).map((q,i)=>`Q${15+i} ${q.t}: ${st.a[14+i]||'(비워 둠)'}`).join(
 7. 아래 형식의 JSON만 출력하세요.
 {"crisis":false,"scene":true,"selfblame":false,"hope":"calm","emotions":[{"name":"불안","pct":60},{"name":"수치심","pct":40}],"note":"..."}`;
 const parseJSON=t=>{if(t&&typeof t==='object')return t;const mm=String(t||'').match(/\{[\s\S]*\}/);return mm?JSON.parse(mm[0]):null};
-const runAI=async m=>{const a=await getAI();if(!a)return null;
+/* AI rate limit: per browser, at most 5 analyses per hour, 20 per day, 30 s apart; on rate_limited, pause 10 min.
+   Over the limit the rule-based analysis is used instead. */
+const AI_LIM={gap:30e3,hour:5,day:20,pause:10*60e3};
+const aiOk=()=>{try{const now=Date.now(),l=JSON.parse(localStorage.getItem('spn_ai')||'{}'),t=(l.t||[]).filter(x=>now-x<864e5);
+ if(l.until&&now<l.until)return false;if(t.length&&now-t[t.length-1]<AI_LIM.gap)return false;if(t.filter(x=>now-x<36e5).length>=AI_LIM.hour||t.length>=AI_LIM.day)return false;
+ t.push(now);localStorage.setItem('spn_ai',JSON.stringify({t,until:l.until||0}));return true}catch(e){return false}};
+const aiPause=()=>{try{const l=JSON.parse(localStorage.getItem('spn_ai')||'{}');l.until=Date.now()+AI_LIM.pause;localStorage.setItem('spn_ai',JSON.stringify(l))}catch(e){}};
+const runAI=async m=>{const a=await getAI();if(!a||!aiOk())return null;
  const call=a.json?a.json(aiPrompt(m),{modelTier:'default',cache:false}):a(aiPrompt(m),{modelTier:'default',cache:false}).then(r=>r.text);
- const out=parseJSON(await Promise.race([call,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),30000))]));if(!out)return null;
+ let out;try{out=parseJSON(await Promise.race([call,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),30000))]))}catch(x){if(x&&x.code==='rate_limited')aiPause();throw x}if(!out)return null;
  if(out.crisis===true)return {crisis:true};
  let emo=(Array.isArray(out.emotions)?out.emotions:[]).filter(e=>e&&EMO[e.name]&&+e.pct>0).slice(0,3).map(e=>({name:e.name,pct:+e.pct}));const sum=emo.reduce((x,e)=>x+e.pct,0)||1;emo=emo.map(e=>({name:e.name,pct:Math.round(e.pct/sum*100)}));if(emo.length){emo[0].pct+=100-emo.reduce((x,e)=>x+e.pct,0)}
  return {flags:{scene:out.scene===true,blame:out.selfblame===true,hope:['calm','joy'].includes(out.hope)?out.hope:''},emo,note:String(out.note||'').slice(0,400)}};
@@ -2252,7 +2259,7 @@ const sv=(k,v,quiet)=>{try{if(!LS)return false;v===null?LS.removeItem(k):LS.setI
    On hosts without Firebase (e.g. the claude.ai preview) accounts stay in this browser as before. */
 const FB_CFG={apiKey:'AIzaSyBJJBPOh9sxC-jI1dwYWg-jFJaBlBc1E0Q',authDomain:'serapunin-5e68d.firebaseapp.com',projectId:'serapunin-5e68d',storageBucket:'serapunin-5e68d.firebasestorage.app',messagingSenderId:'446549513485',appId:'1:446549513485:web:e701e71058961568c54c44'};
 const FB_V='https://www.gstatic.com/firebasejs/10.14.1/';
-const CLOUD_HOST=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const CLOUD_HOST=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 let FB=null;
 const fbReady=(FB_CFG.apiKey&&CLOUD_HOST)?(async()=>{try{
  const [A,Au,F]=await Promise.all([import(FB_V+'firebase-app.js'),import(FB_V+'firebase-auth.js'),import(FB_V+'firebase-firestore.js')]);
