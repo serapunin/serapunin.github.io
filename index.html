@@ -2001,7 +2001,7 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <p class="rxnote" id="rxnote"></p>
     </div>
     <div class="scr" id="sq"><div class="qsec" id="qsec"></div><div class="qn" id="qn"></div><p class="qt" id="qt"></p><p class="qhint" id="qh"></p><div class="opts" id="opts" role="radiogroup" aria-labelledby="qt"></div>
-      <div id="qfree" hidden><textarea class="inp" id="ft" maxlength="300" aria-labelledby="qt"></textarea><p class="cnt"><span id="ftn">0</span> / 300</p><p class="ainote" id="ainote">적어 주신 글은 처방 분석에만 쓰이고 사이트에 저장되지 않아요. 분석에는 Claude AI가 사용되며, 처음 한 번 사용 동의를 묻는 창이 뜰 수 있어요.</p></div>
+      <div id="qfree" hidden><textarea class="inp" id="ft" maxlength="300" aria-labelledby="qt"></textarea><p class="cnt"><span id="ftn">0</span> / 300</p><p class="ainote" id="ainote">적어 주신 이야기는 세라퓨닌 감정 분석 AI가 처방을 고르는 데에만 읽고, 따로 저장하지 않아요. 처음 한 번 사용 동의를 묻는 창이 뜰 수 있어요.</p></div>
       <button class="btn solid full" id="qn2" disabled>다음 문진</button><button class="back" id="qb">이전</button></div>
     <div class="scr" id="sc">
       <img class="sym" src="a/sym.webp" alt="">
@@ -2345,7 +2345,7 @@ const gemAI=async()=>{try{const fb=await fbReady;if(!fb)return null;const M=awai
   catch(e){last=e;const t=String(e&&(e.message||e));if(/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(t))throw Object.assign(new Error('rate_limited'),{code:'rate_limited'});if(!/\b(400|404)\b|not found|not supported|unavailable|invalid argument/i.test(t))throw e}}throw last};
  const f=p=>call(p).then(text=>({text}));f.json=p=>call(p).then(parseJSON);return f}catch(e){console.warn('[spn] gemini off',e);return null}};
 let aiNs;const getAI=async()=>{if(aiNs===undefined){if(AI_CLOUD){aiNs=await gemAI();return aiNs}try{aiNs=await Promise.race([window.claude?.use?window.claude.use('sample'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){aiNs=null}}return aiNs};
-if(AI_CLOUD){const n=$('#ainote');if(n)n.textContent='적어 주신 글은 처방 분석에만 쓰이고 사이트에 저장되지 않아요. 분석에는 Google Gemini가 사용돼요. 이름이나 연락처 같은 개인정보는 적지 말아 주세요.'}
+if(AI_CLOUD){const n=$('#ainote');if(n)n.textContent='적어 주신 이야기는 세라퓨닌 감정 분석 AI가 처방을 고르는 데에만 읽고, 따로 저장하지 않아요. 이름이나 연락처 같은 개인정보는 적지 말아 주세요.'}
 if(!AI_CLOUD){getAI();getAI()}
 const CRISIS=/자살|죽고\s*싶|죽어\s*버리|사라지고\s*싶|자해|목숨|극단적|살기\s*싫|살고\s*싶지\s*않/;
 $('#scBack').onclick=()=>reset();
