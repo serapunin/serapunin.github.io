@@ -690,6 +690,191 @@ p{margin:0 0 14px;max-width:64ch}
 .offbox h2{margin:0;font:400 22px/1.35 var(--mjm);color:var(--ink)}
 .offbox p{margin:0 0 6px;font:400 14.5px/1.7 var(--mj);color:#333}
 .offbox .btn{justify-content:center;width:100%}
+/* ===== about (회사소개 PDF) additions ===== */
+.ax-p3{margin-top:calc(50 * var(--u))}
+.ax-timg{line-height:0}
+.ax-timg img{display:block;width:calc(var(--tw) * .84375 * var(--u));max-width:100%;height:auto}
+.st4{display:block;fill:var(--blue);width:100%;height:100%}
+.ax-stars{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:calc(10 * var(--u)) 0 calc(20 * var(--u))}
+.ax-stars .st4{width:calc(16 * var(--u));height:calc(32 * var(--u));animation:tw4 3.2s ease-in-out infinite}
+.ax-stars .st4:nth-child(2){animation-delay:-1.1s}.ax-stars .st4:nth-child(3){animation-delay:-2.2s}
+@keyframes tw4{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.72) rotate(12deg);opacity:.55}}
+.ax-panels{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:calc(43 * var(--u)) solid var(--blue)}
+.axc{position:relative;margin:0;overflow:hidden;color:#fff;background:var(--blue)}
+.axc.is-light{color:var(--blue);background:#fff}
+.axc>img{display:block;width:100%;aspect-ratio:427/448;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.axc:hover>img{transform:scale(1.05)}
+.axc-t{position:absolute;inset:0;padding:calc(40 * var(--u)) calc(30 * var(--u)) 0 calc(53 * var(--u))}
+.axc h3{font:400 calc(60.75 * var(--u))/.82 "Avelire Web",serif;margin:0;letter-spacing:0}
+.axc-k{font:400 calc(17.7 * var(--u))/1.4 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;margin:calc(36 * var(--u)) 0 0;letter-spacing:-.02em}
+.axc-b{position:absolute;left:calc(53 * var(--u));top:calc(300 * var(--u));font:400 calc(13.5 * var(--u))/1.5 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;margin:0;letter-spacing:-.02em}
+.axc .axc-t>*{opacity:0;translate:0 18px;transition:opacity .8s ease,translate 1s cubic-bezier(.2,.8,.2,1)}
+.axc.in .axc-t>*{opacity:1;translate:0 0}.axc.in .axc-k{transition-delay:.15s}.axc.in .axc-b{transition-delay:.3s}
+.ax-bi .axf{padding-bottom:calc(60 * var(--u))}
+.bi-mark{width:calc(764 * var(--u));margin:calc(78 * var(--u)) auto 0;line-height:0}
+.bi-mark img{width:100%;height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1) .2s}
+.bi-mark.in img{clip-path:inset(0 0 0 0)}
+.bi-sym{display:grid;grid-template-columns:calc(180 * var(--u)) 1fr;gap:calc(60 * var(--u));align-items:center;margin-top:calc(90 * var(--u));padding-left:calc(89 * var(--u))}
+.bi-symi{width:100%;height:auto;transform:rotate(-120deg) scale(.4);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.2,1.15),opacity .8s}
+.bi-sym.in .bi-symi{transform:none;opacity:1}
+.bi-sym .ax-b{margin-top:calc(16 * var(--u))}
+.bi-nh{margin-top:calc(80 * var(--u))}
+.bi-row{display:grid;grid-template-columns:calc(284 * var(--u)) 1fr;align-items:center;margin-top:calc(72 * var(--u))}
+.bi-nh+.bi-row{margin-top:calc(40 * var(--u))}
+.bi-deco{display:grid;place-items:center;align-self:start;padding-top:calc(18 * var(--u))}
+.bi-star{width:calc(102 * var(--u));height:auto;animation:tw4 3.6s ease-in-out infinite}
+.bi-lines{width:calc(102 * var(--u));height:auto;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.6,0,.2,1) .2s}
+.bi-row.in .bi-lines{transform:scaleX(1)}
+.bi-word{display:block;width:calc(var(--tw) * .84375 * var(--u));max-width:100%;height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.6,0,.2,1) .15s}
+.bi-row.in .bi-word{clip-path:inset(0 0 0 0)}
+.bi-row .ax-b{margin-top:calc(22 * var(--u))}
+.bi-color{min-height:calc(190 * var(--u));display:flex;align-items:center;overflow:hidden}
+.bi-color .axf{display:grid;grid-template-columns:calc(380 * var(--u)) 1fr;align-items:center;gap:calc(20 * var(--u))}
+.bi-blue{background:var(--blue);color:#F0EDE8;margin-top:calc(70 * var(--u))}
+.bi-white{background:#F0EDE8;color:var(--blue)}
+.bi-white .axf{grid-template-columns:1fr auto;text-align:left}
+.bi-white .axf>div{text-align:right}
+.bi-cn{font:400 calc(67.5 * var(--u))/1 "Avelire Web",serif;margin:0;letter-spacing:0}
+.bi-cc{font:400 calc(12 * var(--u))/1.4 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;margin:calc(14 * var(--u)) 0 0}
+.bi-color .ax-b{color:inherit}
+.bi-color .axf>*{opacity:0;translate:-40px 0;transition:opacity .9s ease,translate 1.1s cubic-bezier(.2,.8,.2,1)}
+.bi-white .axf>*{translate:40px 0}
+.bi-color.in .axf>*{opacity:1;translate:0 0}.bi-color.in .axf>*:nth-child(2){transition-delay:.18s}
+/* ===== research (연구개발 PDF) ===== */
+.rd{--w:min(calc(100vw / 1280),1.265px);position:relative;background:#F0EDE8;color:#111;overflow:hidden}
+.rd-b{font:400 calc(16 * var(--w))/1.75 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.rd-hero{position:relative;height:calc(736 * var(--w));overflow:hidden;background:var(--blue)}
+.rd-hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rd-ht{position:absolute;left:calc(135 * var(--w));top:calc(474 * var(--w));width:calc(1083 * var(--w));margin:0;line-height:0}
+.rd-ht img{width:100%;height:auto}
+.page.on .rd-hbg{animation:rdZoom 7s cubic-bezier(.2,.8,.2,1) both}
+.page.on .rd-ht{animation:rdRise 1.6s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes rdZoom{from{transform:scale(1.14)}to{transform:none}}
+@keyframes rdRise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.rd-smoke{position:absolute;left:calc(560 * var(--w));top:calc(896 * var(--w));width:calc(720 * var(--w));height:auto;z-index:0;pointer-events:none}
+.rd-ap,.rd-core,.rd-areas{position:relative;z-index:1}
+.rd-ap{height:calc(1313 * var(--w))}
+.rd-ap>*,.rd-core>*,.rd-areas>*,.rd-blue>*{position:absolute}
+.rd-t{margin:0;line-height:0}
+.rd-t img,.rd-en,.rd-ext img,.rd-ar h3 img{display:block;width:calc(var(--tw) * var(--w));height:auto}
+.rd-ap>.rd-t{left:calc(62 * var(--w));top:calc(60 * var(--w))}
+.rd-kh{left:calc(64 * var(--w));top:calc(313 * var(--w));margin:0;font:400 calc(36 * var(--w))/1.2 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--blue);letter-spacing:-.03em;white-space:nowrap}
+.rd-ap>.rd-b{left:calc(62 * var(--w));top:calc(402 * var(--w))}
+.rd-ilogo{display:inline-block;height:calc(17 * var(--w));width:auto;vertical-align:-.15em;margin-right:calc(3 * var(--w))}
+.rd-step{left:0;width:100%;height:calc(190 * var(--w))}
+.rd-step>*{position:absolute;margin:0}
+.rd-step.s1{top:calc(529 * var(--w))}.rd-step.s2{top:calc(792 * var(--w))}.rd-step.s3{top:calc(1055 * var(--w))}
+.rd-step .rd-en{top:calc(18 * var(--w))}
+.s1 .rd-en,.s3 .rd-en{left:calc(143 * var(--w))}
+.s2 .rd-en{left:calc(895 * var(--w))}
+.rd-sk{font:400 calc(36 * var(--w))/1.2 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--blue);letter-spacing:-.03em;top:0;left:calc(506 * var(--w))}
+.s2 .rd-sk{left:auto;right:calc(480 * var(--w));text-align:right}
+.rd-step .rd-b{top:calc(113 * var(--w));left:calc(142 * var(--w))}
+.s2 .rd-b{left:auto;right:calc(138 * var(--w));text-align:right}
+.rd-g{height:auto;pointer-events:none}
+.g1{left:calc(946 * var(--w));top:calc(-53 * var(--w));width:calc(245 * var(--w));animation:rdFloat 6s ease-in-out infinite}
+.g2{left:calc(142 * var(--w));top:calc(21 * var(--w));width:calc(235 * var(--w));animation:rdPulse 4s ease-in-out infinite}
+.g3{left:calc(834 * var(--w));top:calc(-25 * var(--w));width:calc(306 * var(--w));animation:rdGlow 5s ease-in-out infinite}
+@keyframes rdFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(-14 * var(--w))) rotate(-4deg)}}
+@keyframes rdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rdGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(1,61,253,0))}50%{filter:drop-shadow(0 0 calc(14 * var(--w)) rgba(1,61,253,.45))}}
+.rd-band{position:relative;z-index:1;height:calc(103 * var(--w));background:var(--blue);display:flex;align-items:center;overflow:hidden}
+.rd-band p{margin:0 0 0 calc(63 * var(--w));font:400 calc(59 * var(--w))/1 "Avelire Web",serif;color:#F0EDE8;white-space:nowrap;letter-spacing:0}
+.rd-core{height:calc(754 * var(--w));z-index:2}
+.rd-core>.rd-t{left:calc(63 * var(--w));top:calc(54 * var(--w))}
+.rd-ex{left:0;top:calc(367 * var(--w));width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.rd-ex .rd-b{position:static;color:var(--blue)}
+.rd-ext{margin:0 0 calc(36 * var(--w));line-height:0}
+.rd-sts{width:calc(18 * var(--w));height:calc(38 * var(--w));margin:calc(12 * var(--w)) 0 calc(26 * var(--w))}
+.rd-sts .st4{animation:tw4 3s ease-in-out infinite}
+.rd-ex .rd-b+.rd-b{margin-top:calc(28 * var(--w))}
+.rd-sts.three{height:auto;display:grid;gap:calc(15 * var(--w));margin-top:calc(52 * var(--w))}
+.rd-sts.three .st4{height:calc(38 * var(--w))}
+.rd-sts.three .st4:nth-child(2){animation-delay:-1s}.rd-sts.three .st4:nth-child(3){animation-delay:-2s}
+.rd-blue{position:relative;z-index:1;height:calc(1268 * var(--w))}
+.rd-bbg{left:0;top:0;width:100%;height:auto}
+.rd-bc{left:calc(62 * var(--w));top:calc(442 * var(--w));color:#EFF3FF}
+.rd-bt{margin:0;font:400 calc(114 * var(--w))/1 "Avelire Web",serif;color:#EFF3FF;letter-spacing:0;white-space:nowrap}
+.rd-bc .rd-b{color:#EFF3FF}
+.rd-bc .rd-b:nth-of-type(1){margin-top:calc(54 * var(--w))}
+.rd-bc .rd-b+.rd-b{margin-top:calc(46 * var(--w))}
+.rd-bk{margin:calc(70 * var(--w)) 0 0;font:400 calc(36 * var(--w))/1.2 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:#F0EDE8;letter-spacing:-.03em;white-space:nowrap}
+.rd-sym{left:calc(737 * var(--w));top:calc(616 * var(--w));width:calc(433 * var(--w));height:auto;animation:rdSpin 9s ease-in-out infinite;pointer-events:none}
+@keyframes rdSpin{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(4deg) scale(1.04)}}
+.rd-areas{height:calc(1242 * var(--w))}
+.rd-mark{left:calc(500 * var(--w));top:calc(282 * var(--w));width:calc(780 * var(--w));height:auto;pointer-events:none}
+.rd-areas>.rd-t{left:calc(62 * var(--w));top:calc(61 * var(--w))}
+.rd-areas>.rd-b{left:calc(62 * var(--w));top:calc(324 * var(--w))}
+.rd-ar{left:calc(62 * var(--w));width:calc(1100 * var(--w))}
+.rd-ar:nth-of-type(1){top:calc(439 * var(--w))}.rd-ar:nth-of-type(2){top:calc(675 * var(--w))}.rd-ar:nth-of-type(3){top:calc(911 * var(--w))}
+.rd-ar h3{display:flex;align-items:flex-end;gap:calc(18 * var(--w));margin:0;line-height:0}
+.rd-ar h3 span{font:400 calc(16 * var(--w))/1.3 "KBIZ Myungjo","KBIZ Myungjo Ext",serif;color:var(--blue);letter-spacing:-.02em;padding-bottom:calc(4 * var(--w))}
+.rd-ar .rd-b{margin-top:calc(26 * var(--w))}
+.rd-blister{left:calc(799 * var(--w));top:calc(861 * var(--w));width:calc(415 * var(--w));height:auto}
+.rd .rvx.rv{translate:0 40px}
+.rd .rvx.rv.in{translate:0 0}
+@media(max-width:960px){
+ .ax-timg img{width:min(100%,calc(var(--tw) * .45px))}
+ .ax-p3{margin-top:14px}
+ .ax-stars{padding:18px 0 12px}.ax-stars .st4{width:12px;height:24px}
+ .ax-panels{grid-template-columns:1fr;border-bottom-width:24px}
+ .axc>img{aspect-ratio:auto;max-height:none}
+ .axc-t{padding:28px 22px}
+ .axc h3{font-size:clamp(34px,9vw,60px)}
+ .axc-k{font-size:16px;margin-top:20px}
+ .axc-b{position:static;font-size:14px;margin-top:12px}
+ .bi-mark{width:100%;margin-top:40px}
+ .bi-sym{grid-template-columns:90px 1fr;gap:18px;padding-left:0;margin-top:48px}
+ .bi-nh{margin-top:48px}
+ .bi-row{grid-template-columns:64px 1fr;margin-top:40px}
+ .bi-star,.bi-lines{width:44px}
+ .bi-word{width:min(100%,calc(var(--tw) * .55px))}
+ .bi-color{min-height:0;padding:30px 0}
+ .bi-color .axf,.bi-white .axf{grid-template-columns:1fr;gap:14px}
+ .bi-white .axf>div{text-align:left;order:-1}
+ .bi-cn{font-size:clamp(34px,9vw,60px)}
+ .bi-cc{font-size:12px}
+ .rd{--w:.31px}
+ .rd-b{white-space:normal;font-size:14px;line-height:1.75}
+ .rd-b br{display:none}
+ .rd-hero{height:auto;aspect-ratio:1280/736}
+ .rd-ht{left:5%;top:auto;bottom:7%;width:88%}
+ .rd-smoke{display:none}
+ .rd-ap,.rd-core,.rd-blue,.rd-areas{height:auto;padding:44px 20px}
+ .rd-ap>*,.rd-core>*,.rd-areas>*,.rd-blue>*,.rd-step>*{position:relative;left:auto!important;right:auto!important;top:auto!important}
+ .rd-t img,.rd-en,.rd-ext img,.rd-ar h3 img{width:min(100%,calc(var(--tw) * .5px))}
+ .rd-kh{font-size:20px;white-space:normal;margin-top:18px;line-height:1.4}
+ .rd-ap>.rd-b{margin-top:14px}
+ .rd-ilogo{height:13px}
+ .rd-step{height:auto;margin-top:44px;display:flex;flex-direction:column;gap:10px}
+ .rd-step .rd-en{order:0}.rd-step .rd-sk{order:1}.rd-step .rd-b{order:2}.rd-step .rd-g{order:3}
+ .rd-sk{font-size:20px;line-height:1.35}
+ .s2 .rd-sk,.s2 .rd-b{text-align:left}
+ .rd-g{width:150px!important;align-self:flex-end;margin-top:-8px}
+ .rd-band{height:auto;padding:14px 0}
+ .rd-band p{margin-left:20px;font-size:clamp(20px,5.4vw,40px);white-space:normal}
+ .rd-core{padding-bottom:20px}
+ .rd-ex{margin-top:28px}
+ .rd-ex .rd-b{text-align:center}
+ .rd-sts{width:12px;height:26px}.rd-sts.three{margin-top:26px}.rd-sts.three .st4{height:26px}
+ .rd-blue{background:var(--blue);overflow:hidden;padding-top:60px;padding-bottom:300px}
+ .rd-bbg{display:none}
+ .rd-blue{background:linear-gradient(165deg,#013DFD 50%,#0B2BC4)!important}
+ .rd-bt .sr{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 6px!important;display:block;font-size:.55em;white-space:normal}
+ .rd-bt{font-size:clamp(40px,11vw,90px);white-space:normal}
+ .rd-bk{font-size:20px;white-space:normal;margin-top:30px}
+ .rd-bc .rd-b:nth-of-type(1){margin-top:24px}.rd-bc .rd-b+.rd-b{margin-top:16px}
+ .rd-sym{position:absolute!important;width:200px;right:-20px!important;left:auto!important;bottom:30px;top:auto!important}
+ .rd-mark{position:absolute!important;width:90%;right:-20%!important;left:auto!important;top:120px!important;opacity:.6}
+ .rd-areas>.rd-b{margin-top:16px}
+ .rd-ar{width:auto;margin-top:36px}
+ .rd-ar h3{flex-direction:column;align-items:flex-start;gap:8px}
+ .rd-ar h3 span{font-size:15px}
+ .rd-ar .rd-b{margin-top:10px}
+ .rd-blister{width:min(320px,90%);margin:36px 0 0 auto;display:block}
+}
+@media(prefers-reduced-motion:reduce){.ax-stars .st4,.bi-star,.rd-g,.rd-sym,.rd-sts .st4{animation:none!important}.page.on .rd-hbg,.page.on .rd-ht{animation:none}
+ .bi-mark img,.bi-word{clip-path:none}.bi-symi{transform:none;opacity:1}.bi-lines{transform:none}.axc .axc-t>*,.bi-color .axf>*{opacity:1;translate:none}}
 /* home */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#0E1433}
@@ -1418,12 +1603,13 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
       <p class="ax-b ax-p0"><img class="ax-ilogo" src="a/logo_word.webp" alt="SERAPUNIN">은 기억과 감정의 상호작용을 연구하고, <br>이를 바탕으로 새로운 치료 방식을 제안하는 가상의 제약회사입니다.</p>
       <p class="ax-b ax-p1">우리는 하나의 기억이 개인의 감정에 미치는 영향에 주목합니다. <br>특히 외상 후 스트레스(PTSD)와 같이 특정 기억을 떠올릴 때 반복적으로 나타나는 공포와 불안에 집중하며, <br>기억 자체를 지우는 것이 아닌 그 기억에 결합된 부정적인 감정 반응을 완화하는 것을 연구의 목표로 삼습니다. <br>세라퓨닌은 세로토닌과 정서 변화의 관계를 비롯해 기억과 감정이 서로 영향을 주고받는 과정을 탐구합니다. <br>이를 통해 개인마다 다르게 나타나는 감정 반응을 분석하고, 각자의 상태에 적합한 처방과 치료 방향을 설계하고자 합니다.</p>
       <p class="ax-b ax-p2">또한 치료의 효과뿐 아니라 치료를 받아들이는 경험에도 주목합니다. <br>약의 형태나 특유의 맛에 부담을 느끼는 사람들도 보다 편안하게 치료에 다가갈 수 있도록, <br>의약품에 익숙하고 친근한 디저트의 형태를 접목했습니다.</p>
+      <p class="ax-b ax-p3">과학적 연구를 기반으로 감정을 이해하고, <br>일상 속 작은 달콤함을 통해 새로운 회복의 가능성을 전하는 것이 세라퓨닌이 추구하는 방향입니다.</p>
     </div>
     <img class="ax-whoimg" src="a/ab_who.webp" alt="세라퓨닌 심벌이 찍힌 마카롱 상자와 블루베리">
   </section>
   <div class="ax-band"><p class="axf" lang="en">Memories remain. The pain can change.</p></div>
   <section class="ax-story" id="ourstory">
-    <div class="ax-sttl"><div class="axf"><h2 class="ax-big" lang="en"><span>Our</span>STORY</h2></div></div>
+    <div class="ax-sttl"><div class="axf"><h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_story.webp" alt="Our STORY" style="--tw:381"></h2></div></div>
     <div class="ax-stbody">
       <div class="axf">
         <h3 class="ax-sh">감정에 대한 작은 의문에서 시작된 이야기</h3>
@@ -1441,32 +1627,31 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
   </section>
   <section class="ax-phil" id="vision">
     <div class="axf">
-      <h2 class="ax-big" lang="en"><span>About</span>PHILOSOPHY</h2>
+      <h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_philosophy.webp" alt="About PHILOSOPHY" style="--tw:728"></h2>
       <p class="ax-slo" lang="en">Science for Emotions, Care for Everyone.</p>
-      <p class="ax-b ax-blue">감정을 위한 과학, 모두를 위한 돌봄. <br>세라퓨닌은 연구부터 처방, 치료 경험까지 이어지는 새로운 감정 치료 방식을 제안합니다.</p>
+      <p class="ax-b ax-blue" style="color:#111">감정을 위한 과학, 모두를 위한 돌봄. <br>세라퓨닌은 연구부터 처방, 치료 경험까지 이어지는 새로운 감정 치료 방식을 제안합니다.</p>
     </div>
+    <div class="ax-stars"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
     <div class="ax-panels">
-      <figure><img src="a/ab_p1.webp" alt="Memory Preservation · 기억과 감정의 관계를 연구 · 기억과 감정의 관계를 분석하고 개인의 감정 반응을 연구합니다."></figure>
-      <figure><img src="a/ab_p2.webp" alt="Familiar Experience · 개인에게 맞는 처방을 설계 · 연구 결과를 바탕으로 개인의 상태에 적합한 처방을 설계합니다."></figure>
-      <figure><img src="a/ab_p3.webp" alt="Individual Care · 새로운 치료 경험을 제공 · 디저트형 의약품을 통해 보다 친숙하고 편안한 치료 경험을 제공합니다."></figure>
+      <article class="axc"><img src="a/x_ab_card1.webp" alt="" loading="lazy"><div class="axc-t"><h3 lang="en">Memory<br>Preservation</h3><p class="axc-k">기억과 감정의 관계를 연구</p><p class="axc-b">기억과 감정의 관계를 분석하고 <br>개인의 감정 반응을 연구합니다.</p></div></article>
+      <article class="axc is-light"><img src="a/x_ab_card2.webp" alt="" loading="lazy"><div class="axc-t"><h3 lang="en">Familiar<br>Experience</h3><p class="axc-k">개인에게 맞는 처방을 설계</p><p class="axc-b">연구 결과를 바탕으로 <br>개인의 상태에 적합한 처방을 설계합니다.</p></div></article>
+      <article class="axc"><img src="a/x_ab_card3.webp" alt="" loading="lazy"><div class="axc-t"><h3 lang="en">Individual<br>Care</h3><p class="axc-k">새로운 치료 경험을 제공</p><p class="axc-b">디저트형 의약품을 통해 <br>보다 친숙하고 편안한 치료 경험을 제공합니다.</p></div></article>
     </div>
   </section>
   <section class="ax-bi" id="ci">
     <div class="axf">
-      <h2 class="ax-big" lang="en"><span>Our</span>BRAND IDENTITY</h2>
-      <p class="ax-slo" lang="en">The Identity of SERAPUNIN</p>
-      <p class="ax-b">기억 속 감정의 변화와 회복의 가능성을 시각적으로 표현</p>
-      <div class="ax-bilogo"><img src="a/logo.webp" alt="SERAPUNIN 로고"></div>
-      <div class="ci">
-        <div class="sym"><img src="a/sym.webp" alt="세라퓨닌 심벌"><div><h3>심벌 · 세라퓨닌 블루 결정</h3><p style="margin:0;color:var(--mute)">감정 추출을 마친 시료병 바닥에 남는 푸른 별사탕 결정이에요. 돌기가 솟은 이 결정은 첫 처방약의 원형이자, 로고와 패키지에 함께 쓰는 브랜드 심벌이에요.</p></div></div>
-        <div><p class="eq"><b>Se</b><span>rotonin</span> + <span>The</span><b>rapeu</b><span>tic</span><br>= <b>Serapunin</b></p><h3>사명</h3><p style="margin:0;color:var(--mute)">마음의 안정에 관여하는 신경전달물질 세로토닌과, 치유와 회복을 뜻하는 테라퓨틱을 합쳤어요. 의학적 안정감에 디저트가 주는 작은 행복을 더한다는 뜻이에요.</p></div>
-        <div><h3>슬로건</h3><p class="eq" style="margin-top:10px">Medicine Meets Dessert</p><p style="margin:0;color:var(--mute)">치료라는 무거운 경험을 달콤하고 익숙한 경험으로 바꾸겠다는 약속이에요.</p><p class="eq" style="margin-top:18px;font-size:clamp(20px,2.2vw,28px)">Science for Emotions, Care for Everyone</p><p style="margin:0;color:var(--mute)">감정을 위한 과학, 모두를 위한 돌봄. 전문적인 과학을 바탕으로, 누구나 자기 감정을 이해하고 돌보는 일에 쉽게 다가갈 수 있게 해요.</p></div>
-        <div class="sw">
-          <div class="b"><p class="name">Serapunin Blue</p><p class="code">#013DFD · Prussian Blue</p><p>감정을 기억에서 분리하는 유효 성분의 색이에요. 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 파랑이에요.</p></div>
-          <div class="w"><p class="name">Serapunin White</p><p class="code">Cloud Dancer · PANTONE 11-4201 TCX</p><p style="color:var(--ink)">포장과 처방전의 바탕색이에요. 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전해요.</p></div>
-        </div>
-      </div>
+      <h2 class="ax-big ax-timg" lang="en"><img src="a/x_t_brandid.webp" alt="Our BRAND IDENTITY" style="--tw:957"></h2>
+      <p class="ax-slo" lang="en">Medicine Meets Dessert</p>
+      <p class="ax-b">Medicine Meets Dessert는 치료라는 무거운 경험을 달콤하고 익숙한 경험으로 바꾸겠다는 약속을 드러내는 슬로건입니다.</p>
+      <div class="bi-mark"><img src="a/x_bi_wordmark.webp" alt="SERAPUNIN 워드마크"></div>
+      <div class="bi-sym"><img class="bi-symi" src="a/x_bi_symbol.webp" alt="세라퓨닌 심벌"><div><h3 class="ax-en" lang="en">Symbol</h3><p class="ax-b">감정 추출을 마친 시료병 바닥에 남는 푸른 별사탕 결정 형태로, <br>돌기가 솟은 이 결정은 첫 처방약의 원형이자, 로고와 패키지에 사용되는 세라퓨닌만의 브랜드 심볼입니다.</p></div></div>
+      <h3 class="ax-en bi-nh" lang="en">Brand Naming</h3>
+      <div class="bi-row"><span class="bi-deco"></span><div><img class="bi-word" src="a/x_bi_serotonin.webp" alt="Serotonin" style="--tw:324"><p class="ax-b">Serotonin(세라토닌)은 기분과 마음의 안정, 수면 및 식욕 등에 관여하는 <br>모노아민 신경전달물질이며, 행복과 정서적 안정을 상징합니다.</p></div></div>
+      <div class="bi-row"><span class="bi-deco"><img class="bi-star" src="a/x_bi_star.webp" alt="" aria-hidden="true"></span><div><img class="bi-word" src="a/x_bi_therapeutic.webp" alt="Therapeutic" style="--tw:402"><p class="ax-b">Therapeutic(테라퓨틱)은 치유와 회복을 의미하며, <br>편안함과 심리적 안정을 전달하는 이미지에서 영감을 받았습니다.</p></div></div>
+      <div class="bi-row"><span class="bi-deco"><img class="bi-lines" src="a/x_bi_lines.webp" alt="" aria-hidden="true"></span><div><img class="bi-word" src="a/x_bi_serapunin.webp" alt="SERAPUNIN" style="--tw:465"><p class="ax-b">의학적 안정감에 디저트가 선사하는 일상 속 작은 행복을 더해, 달콤한 위로와 회복 경험을 전달합니다. <br>세로토닌의 행복과 안정, 테라퓨틱의 치유라는 의미를 결합하여 탄생했습니다.</p></div></div>
     </div>
+    <div class="bi-color bi-blue"><div class="axf"><div><p class="bi-cn" lang="en">Serapunin Blue</p><p class="bi-cc">Prussian Blue, #013DFD</p></div><p class="ax-b">프러시안 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. <br>감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 상징합니다.</p></div></div>
+    <div class="bi-color bi-white"><div class="axf"><p class="ax-b">클라우드 댄서는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. <br>포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</p><div><p class="bi-cn" lang="en">Serapunin White</p><p class="bi-cc">Cloud Dancer, PANTONE 11-4201 TCX</p></div></div></div>
   </section>
   <section class="band ax-visit" id="storeS">
     <div class="wrap storeint">
@@ -1506,43 +1691,48 @@ textarea.inp{min-height:120px;padding:12px 16px;resize:vertical;line-height:1.6}
 </div>
 
 <!-- RESEARCH -->
-<div class="page" data-page="research">
-  <section class="band ph ph-research"><div class="phimg" aria-hidden="true"></div><div class="wrap">
-    <ol class="crumb"><li><a href="#home">홈</a></li><li>연구개발</li></ol>
-    <h1>연구개발<span class="en">Research &amp; Development</span></h1>
-    <p>보이지 않던 감정을 색으로 포착하고, 기억에서 조심스럽게 분리합니다.</p>
-  </div></section>
-  <section class="band" id="blue">
-    <div class="wrap">
-      <p class="q">“하나의 기억을 떠올릴 때 여러 감정이 한꺼번에 되살아난다면, 그 반응을 포착해 분리할 수 있을까?”</p>
-      <p class="lead" style="margin-top:20px">세라퓨닌의 연구는 기분과 정서 조절에 관여하는 신경전달물질, 세로토닌에서 출발했어요.</p>
-      <div class="steps">
-        <div><div class="art" aria-hidden="true"><svg viewBox="0 0 240 170"><path d="M0 85 C20 85 22 40 40 40 S60 130 80 130 100 30 120 30 140 140 160 140 180 60 200 60 220 85 240 85" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/><path d="M0 85 C30 85 30 60 60 60 S90 110 120 110 150 60 180 60 210 85 240 85" fill="none" stroke="#fff" stroke-width="3"/><circle cx="120" cy="110" r="7" fill="#fff"/></svg></div><h3>발견</h3><p>세로토닌과 기분 변화의 관계를 연구하던 중, 여러 감정이 한꺼번에 되살아날 때 고유한 주파수로 반응하는 호르몬을 찾아냈어요. 그 주파수에 맞춰 가공하자 선명한 푸른색이 나타났어요.</p></div>
-        <div><div class="art" aria-hidden="true"><svg viewBox="0 0 240 170"><g fill="none" stroke="#fff" stroke-width="2.5"><path d="M95 14h50M102 14v50L70 150h100L138 64V14"/></g><path d="M80 128 L160 128 L170 150 L70 150Z" fill="#fff" opacity=".9"/><path d="M90 100 L150 100 L160 128 L80 128Z" fill="rgba(255,255,255,.35)"/><g fill="#fff"><circle cx="112" cy="84" r="3"/><circle cx="126" cy="72" r="2"/><circle cx="118" cy="58" r="2.5"/></g></svg></div><h3>분리</h3><p>이 푸른 물질은 기억에 얽힌 감정 성분을 붙잡아 분리할 수 있었어요. 연구진은 이 물질과 그 색에 ‘세라퓨닌 블루’라는 이름을 붙였어요.</p></div>
-        <div><div class="art"><img src="a/symw.webp" alt=""></div><h3>결정</h3><p>추출이 끝난 시료병 바닥에는 돌기가 솟은 푸른 결정이 남아요. 별사탕을 닮은 이 결정이 첫 처방약의 모양이 됐어요.</p></div>
-      </div>
+<div class="page rd" data-page="research">
+  <section class="rd-hero"><img class="rd-hbg" src="a/x_rd_hero.webp" alt=""><h1 class="rd-ht"><img src="a/x_t_rnd.webp" alt="Research &amp; Development · 연구개발"></h1></section>
+  <img class="rd-smoke" src="a/x_rd_smoke.webp" alt="" aria-hidden="true" data-par=".12">
+  <section class="rd-ap" id="approach">
+    <h2 class="rd-t rvx"><img src="a/x_t_approach.webp" alt="Scientific APPROACH" style="--tw:757"></h2>
+    <p class="rd-kh rvx">기억 속에 숨겨진 감정을 발견하고, 분리하고, 새로운 가능성으로 전환합니다.</p>
+    <p class="rd-b rvx"><img class="rd-ilogo" src="a/logo_word.webp" alt="SERAPUNIN">의 연구는 기억을 떠올릴 때 나타나는 감정 반응에서 출발합니다. <br>하나의 기억에 얽힌 여러 감정의 특성을 분석하고, 각각의 성분을 구분하여 새로운 치료 물질로 개발합니다.</p>
+    <div class="rd-step s1 rvx"><img class="rd-en" src="a/x_t_discovery.webp" alt="Discovery" style="--tw:219"><h3 class="rd-sk">감정의 고유한 <br>반응을 포착합니다.</h3><p class="rd-b">세로토닌과 기분 변화의 관계를 연구하던 중, 하나의 기억에도 여러 감정이 동시에 반응한다는 사실에 주목했습니다. <br>연구진은 감정마다 고유한 반응 패턴이 나타난다는 점을 발견하고, 이를 구분하는 감정 추출 기술의 기반을 마련했습니다.</p><img class="rd-g g1" src="a/x_g_discovery.webp" alt="" aria-hidden="true"></div>
+    <div class="rd-step s2 rvx"><img class="rd-g g2" src="a/x_g_separation.webp" alt="" aria-hidden="true"><h3 class="rd-sk">기억에 얽힌 <br>감정 성분을 분리합니다.</h3><img class="rd-en" src="a/x_t_separation.webp" alt="Separation" style="--tw:243"><p class="rd-b">하나의 기억에 공포, 슬픔, 죄책감 등 여러 감정이 혼합되어 있다면, 이를 추출하고 각각의 특성에 따라 분리합니다. <br>이 과정에서 감정의 조합과 비중을 담은 추출액과 치료에 활용할 수 있는 유효 성분을 구분합니다.</p></div>
+    <div class="rd-step s3 rvx"><img class="rd-en" src="a/x_t_crystal.webp" alt="Crystallization" style="--tw:331"><h3 class="rd-sk">감정 추출의 결과를 <br>결정으로 완성합니다.</h3><p class="rd-b">분리 과정을 거친 유효 성분은 회수와 정제 과정을 통해 푸른 결정으로 완성됩니다. <br>세라퓨닌 블루라 명명된 이 결정은 첫 처방약의 핵심 원료이자, 감정 연구의 성과를 상징하는 물질입니다.</p><img class="rd-g g3" src="a/x_g_crystal.webp" alt="" aria-hidden="true"></div>
+  </section>
+  <div class="rd-band"><p lang="en">Discovery, Separation, Crystallization</p></div>
+  <section class="rd-core" id="extract">
+    <h2 class="rd-t rvx"><img src="a/x_t_coretech.webp" alt="Core TECHNOLOGY" style="--tw:918"></h2>
+    <div class="rd-ex">
+      <h3 class="rd-ext rvx"><img src="a/x_t_emotion.webp" alt="EMOTION EXTRACT" style="--tw:465"></h3>
+      <p class="rd-b rvx">기억 속에 남아 있는 감정 반응을 추출해 액체 형태로 구현한 연구 물질입니다.</p>
+      <div class="rd-sts rvx"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
+      <p class="rd-b rvx">하나의 기억에는 공포, 불안, 슬픔, 안도감 등 서로 다른 감정이 복합적으로 얽혀 있으며, <br>감정 추출액은 이러한 감정 성분들이 혼합된 상태로 존재합니다. <br>감정의 종류와 구성 비율, 반응의 강도에 따라 고유한 색상과 점도, 물리적 특성이 달라지는 것이 특징입니다.</p>
+      <p class="rd-b rvx">세라퓨닌은 추출액의 색상과 성분 변화를 분석하여 특정 기억에 연결된 감정의 구조와 상호작용을 연구하고, <br>기억 자체를 보존하면서도 기억을 떠올릴 때 발생하는 과도한 부정적 감정 반응을 조절할 수 있는 유효 성분을 탐색합니다. <br>감정 추출액은 이후 성분 분리와 정제 과정을 거쳐 새로운 처방 의약품을 개발하는 기초 연구 자료로 활용됩니다.</p>
+      <div class="rd-sts three"><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg><svg class="st4" viewBox="0 0 40 80" aria-hidden="true"><path d="M20 0C21 26 24 36 40 40 24 44 21 54 20 80 19 54 16 44 0 40 16 36 19 26 20 0Z"/></svg></div>
     </div>
   </section>
-  <section class="band alt" id="extract">
-    <div class="wrap">
-      <h2>감정 추출 기술</h2>
-      <p class="lead">추출할 때는 기억 하나를 골라요. 그 기억에 공포와 슬픔, 죄책감이 얽혀 있다면 세 감정은 한데 섞여 나오고, 추출이 끝나면 두 가지 물질이 남아요.</p>
-      <div class="res">
-        <div class="re" style="background:var(--cd)"><div class="vials" aria-hidden="true"><i style="--c:#5B3FB0"></i><i style="--c:#6FB2E8"></i><i style="--c:#C08A3E"></i></div><div><h3>감정 추출액</h3><p>한 기억에 담긴 여러 감정이 섞인 액체예요. 같은 일을 겪어도 느낀 감정의 조합과 비중에 따라 색이 달라요.</p></div></div>
-        <div class="re" style="background:var(--cd)"><img class="crys" src="a/sym.webp" alt=""><div><h3>세라퓨닌 블루 결정</h3><p>감정 성분을 분리한 뒤 회수한 푸른 유효 성분이에요. 별사탕 모양으로 굳고, 누구에게서 얻어도 같은 파랑을 띠어요.</p></div></div>
-      </div>
+  <section class="rd-blue" id="blue">
+    <img class="rd-bbg" src="a/x_rd_blue.webp" alt="" aria-hidden="true">
+    <div class="rd-bc">
+      <h2 class="rd-bt rvx" lang="en"><span class="sr">SERAPUNIN </span>BLUE CRYSTAL</h2>
+      <p class="rd-b rvx">감정 추출액에서 분리하고 정제한 푸른색 유효 성분입니다. <br>감정 추출 연구를 통해 발견된 핵심 물질로, 세라퓨닌의 의약품에 활용되는 주요 원료입니다.</p>
+      <p class="rd-b rvx">특유의 선명한 프러시안 블루 색상은 <br>감정 성분의 농도와 정제 상태에 따라 미세한 차이를 나타내며, <br>안정적인 결정 구조를 형성하는 것이 특징입니다.</p>
+      <p class="rd-b rvx">특히 기억에 대한 정보와 감정적 반응을 구분하여 <br>부정적인 감정의 강도를 완화하는 데 중요한 역할을 합니다. <br>정제된 블루 결정은 의약품 제조를 위한 핵심 원료로 사용되며, <br>세라퓨닌의 첫 번째 처방 의약품인 별사탕형 약제의 주요 성분으로 개발되었습니다.</p>
+      <p class="rd-bk rvx">감정 추출의 결과를 <br>푸른 결정으로 완성합니다.</p>
     </div>
+    <img class="rd-sym" src="a/x_g_bigsymbol.webp" alt="" aria-hidden="true" data-par="-.08">
   </section>
-  <section class="band" id="areas">
-    <div class="wrap">
-      <h2>연구 분야</h2>
-      <p class="lead">외상 기억에서 시작한 연구는 극심한 공포증과 우울증으로 넓어지고 있어요.</p>
-      <div class="areas">
-        <div class="area"><span class="en">Trauma</span><h3>외상 후 스트레스</h3><p>사건의 기억은 간직하면서, 떠올릴 때마다 반복되는 공포와 불안의 강도를 낮춰요.</p></div>
-        <div class="area"><span class="en">Phobia</span><h3>극심한 공포증</h3><p>특정 자극에 연결된 지나친 공포 반응과 감정적 민감도를 조절하는 연구를 이어 가요.</p></div>
-        <div class="area"><span class="en">Depression</span><h3>우울증</h3><p>무감각과 무기력으로 약해진 긍정적인 감정 반응을 되살리는 방향으로 연구하고 있어요.</p></div>
-      </div>
-    </div>
+  <section class="rd-areas" id="areas">
+    <img class="rd-mark" src="a/x_rd_mark.webp" alt="" aria-hidden="true" data-par=".06">
+    <h2 class="rd-t rvx"><img src="a/x_t_areas.webp" alt="Research AREAS" style="--tw:453"></h2>
+    <p class="rd-b rvx">세라퓨닌은 기억과 연결된 감정 반응이 일상과 심리에 미치는 영향을 연구합니다. <br>특히 특정 기억이 반복적으로 부정적인 감정을 유발하는 현상에 주목하며, 감정의 발생 원인과 반응 양상을 분석해 새로운 치료 가능성을 탐색합니다.</p>
+    <div class="rd-ar rvx"><h3><img src="a/x_t_phobia.webp" alt="PHOBIA" style="--tw:185"><span>특정 대상과 상황에 대한 과도한 공포 반응</span></h3><p class="rd-b">특정 대상이나 상황을 마주할 때, 실제 위험보다 훨씬 큰 공포가 일어날 수 있습니다. <br>세라퓨닌은 그 공포가 처음 생겨난 기억과 감정이 어떻게 연결되어 있는지 분석합니다. <br>대상을 피하게 만드는 과도한 공포 반응의 강도를 낮추는 연구를 진행합니다.</p></div>
+    <div class="rd-ar rvx"><h3><img src="a/x_t_depression.webp" alt="DEPRESSION" style="--tw:292"><span>부정적인 감정의 지속과 정서적 균형의 저하</span></h3><p class="rd-b">부정적인 감정이 오래 이어지면, 일상의 즐거움을 느끼는 힘이 서서히 약해질 수 있습니다. <br>세라퓨닌은 특정 기억이 반복될 때 정서적 균형이 무너지는 과정에 주목합니다. <br>감정의 진폭을 안정시키고, 긍정적인 감정을 다시 느낄 수 있도록 돕는 연구를 진행합니다.</p></div>
+    <div class="rd-ar rvx"><h3><img src="a/x_t_trauma.webp" alt="TRAUMA" style="--tw:204"><span>외상 기억에 반복적으로 결합되는 공포와 불안</span></h3><p class="rd-b">외상 경험은 시간이 지난 뒤에도 특정 기억이나 상황을 통해 강한 공포와 불안을 불러일으킬 수 있습니다. <br>세라퓨닌은 외상 기억이 반복적으로 떠오르는 과정에서 나타나는 감정 반응과 그 강도에 주목합니다. <br>기억 자체를 지우는 것이 아니라, 기억을 떠올릴 때 동반되는 과도한 공포와 불안을 완화하는 연구를 진행합니다.</p></div>
+    <img class="rd-blister rvx" src="a/x_rd_blister.webp" alt="세라퓨닌 상자와 블루 별사탕 블리스터 포장">
   </section>
 </div>
 
@@ -1818,7 +2008,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAGES=[
  {id:'about',kr:'회사소개',en:'About',sub:[['Who We Are','about','who'],['우리의 이야기','about','ourstory'],['철학','about','vision'],['브랜드 아이덴티티','about','ci'],['오시는 길','about','storeS']]},
- {id:'research',kr:'연구개발',en:'R&D',sub:[['세라퓨닌 블루의 발견','research','blue'],['감정 추출 기술','research','extract'],['연구 분야','research','areas']]},
+ {id:'research',kr:'연구개발',en:'R&D',sub:[['과학적 접근','research','approach'],['감정 추출 기술','research','extract'],['세라퓨닌 블루 결정','research','blue'],['연구 분야','research','areas']]},
  {id:'products',kr:'의약품',en:'Products',sub:[['전체 제품','products','',''],['불안 완화','products','','anx'],['기억·공포 반응','products','','mem'],['반복 사고·자책','products','','rum'],['정서 균형','products','','bal'],['긍정 정서 회복','products','','pos']]},
  {id:'guide',kr:'처방 안내',en:'Guide',sub:[['처방 절차','guide','flowS'],['포장 구성','guide','packS'],['자주 묻는 질문','guide','faqS']]}];
 const G={anx:'불안 완화',mem:'기억·공포 반응',rum:'반복 사고·자책',bal:'정서 균형',pos:'긍정 정서 회복'};
@@ -2610,7 +2800,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
 /* scroll reveal */
 {const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const SEL=['.mintro .mt','.mintro .mb','.mintro .ml','.mi-img','.mcards>div','.msv .msd>*','.mplot','.mdiv','.msub','.mctr','.mcols>div','.mprod .mphd','.mprod .mrail','.mcta .mcx>*','.mcta-img','.mnews .mphd','.mnews .nrail',
-  '.ph .crumb','.ph h1','.ph p','.page:not([data-page=home]) .band .wrap>h2','.page:not([data-page=home]) .band .wrap>.lead','.page:not([data-page=home]) .band .wrap>.hrow','.grid .pc','.filt','.fxhd>*','.fxl li','.pk','.ax-who .axf>*','.ax-whoimg','.ax-band p','.ax-sttl .ax-big','.ax-stbody .axf>*','.ax-phil .axf>*','.ax-panels figure','.ax-bi .axf>*','.pdx-info>*','.pdx-vis','.news .nc','.vals .val','.ci>*','.chan a','.faq>*','.sgrid>*','.my-side>*','.my-main>*','.two>*','.story>*'];
+  '.ph .crumb','.ph h1','.ph p','.page:not([data-page=home]) .band .wrap>h2','.page:not([data-page=home]) .band .wrap>.lead','.page:not([data-page=home]) .band .wrap>.hrow','.grid .pc','.filt','.fxhd>*','.fxl li','.pk','.ax-who .axf>*','.ax-whoimg','.ax-band p','.ax-sttl .ax-big','.ax-stbody .axf>*','.ax-phil .axf>*','.ax-panels .axc','.ax-stars','.ax-bi .axf>*','.bi-color','.rvx','.rd-band p','.pdx-info>*','.pdx-vis','.news .nc','.vals .val','.ci>*','.chan a','.faq>*','.sgrid>*','.my-side>*','.my-main>*','.two>*','.story>*'];
  const cnt=el=>{const n=el.firstChild;if(!n||n.nodeType!==3)return;const to=parseFloat(n.nodeValue);if(isNaN(to))return;const t0=performance.now(),D=1500;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(2,-10*k);n.nodeValue=String(Math.round(to*(k>=1?1:e)));if(k<1)requestAnimationFrame(f)};n.nodeValue='0';requestAnimationFrame(f)};
  document.querySelectorAll('.mlab2').forEach(el=>{el.innerHTML=el.innerHTML.replace(/(\d+)%/,'<span class="cu">$1</span>%')});
  document.querySelectorAll('.mpr').forEach((r,i)=>r.style.setProperty('--k',i));
@@ -2622,6 +2812,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
  if(io){mark();const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(mark,60)});['#prodGrid','#homeNews','#allNews','#pdBody','#flow','#rxList'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{childList:true})})}
 }
 window.addEventListener('hashchange',route);route();
+/* parallax for decorative layers (data-par = factor) */
+{const RMp=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=0;
+ const par=()=>{tk=0;const pg=document.querySelector('.page.on');if(!pg)return;const vh=innerHeight;pg.querySelectorAll('[data-par]').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const f=parseFloat(el.dataset.par)||0;el.style.translate=`0 ${((r.top+r.height/2)-vh/2)*f}px`})};
+ if(!RMp){addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true});addEventListener('hashchange',()=>setTimeout(par,120))}}
 window.__spn={get FB(){return FB},fbReady,me,putUser,cloud,getAI,runAI,get M(){return M},aiPrompt};
 fbReady.then(fb=>{FB=fb;if(!FB)return;
  if(location.hash==='#findpw')resetFind();
