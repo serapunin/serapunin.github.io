@@ -1835,6 +1835,9 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 .insbtns{display:flex;flex-wrap:wrap;gap:10px}.insbtns .btn{justify-content:center}
 
 .apq i{background:#F3F5FF}.apq i img{width:40px;height:40px;object-fit:contain}
+
+.apweb{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:14px 16px;border-radius:18px;background:var(--blue);color:#F0EDE8;text-decoration:none;box-shadow:0 8px 22px rgba(1,61,253,.22)}.apweb img{width:34px;height:34px;object-fit:contain;filter:brightness(0) invert(.95)}.apweb div{flex:1;display:flex;flex-direction:column;gap:2px}.apweb b{font-size:15px}.apweb span{font-size:12.5px;opacity:.8;letter-spacing:.02em}.apweb i{display:grid;place-items:center}.apweb i .api{width:20px;height:20px}
+.apft a+a{margin-top:6px}
 </style>
 </head>
 <body>
@@ -3369,7 +3372,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#imgv')
  if(io){mark();const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(mark,60)});['#prodGrid','#homeNews','#allNews','#pdBody','#flow','#rxList'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{childList:true})})}
 }
 /* ===== SERAPUNIN app mode (installed web app / ?app) ===== */
-const APP=(()=>{try{const q=new URLSearchParams(location.search).has('app');if(q)sessionStorage.setItem('spn_app','1');
+const APP=(()=>{try{const sp=new URLSearchParams(location.search);if(sp.has('web')){sessionStorage.removeItem('spn_app');return false}const q=sp.has('app');if(q)sessionStorage.setItem('spn_app','1');
  return q||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||sessionStorage.getItem('spn_app')==='1'}catch(e){return false}})();
 if(APP)document.documentElement.classList.add('app');
 Object.assign(NAMES,{app:'앱 홈',cal:'캘린더',chat:'상담',reviews:'후기',install:'앱 설치'});
@@ -3420,6 +3423,7 @@ function renderAppHome(){const u=me();if(u)syncVisit(u);const h=new Date().getHo
   <a class="apbell" href="#cal" aria-label="방문 상담 알림 · 캘린더">${apI('bell')}${sh?'<i></i>':''}</a></header>
  <a class="apsearch" href="#products">${apI('search')}<span>의약품 · 디저트 · 효능 검색</span></a>
  ${sh?apVisitCard(u,sh):`<a class="apban" href="#rx"><div><b>오늘 내 마음 처방 받기</b><p>18가지 질문으로 지금의 감정을<br>살펴보고 처방전을 받아요.</p><span>처방 받기 ${apI('arrow')}</span></div><img src="a/cta_rx.webp" alt=""></a>`}
+ <a class="apweb" href="https://serapunin.github.io/?web=1" target="_blank" rel="noopener"><img src="a/sym.webp" alt=""><div><b>공식 웹사이트 바로가기</b><span>serapunin.github.io</span></div><i>${apI('arrow')}</i></a>
  <section class="apcard"><h3>빠른 메뉴</h3><div class="apq">
   <a href="#rx"><i><img src="a/ic_rxdoc.webp" alt=""></i>처방 받기</a><a href="#visit"><i><img src="a/ic_kit.webp" alt=""></i>방문 상담</a><a href="#chat"><i><img src="a/ic_consult.webp" alt=""></i>상담</a><a href="#stores"><i><img src="a/ic_pin.webp" alt=""></i>약국 찾기</a></div></section>
  ${r&&p?`<a class="aprx" href="#mypage"><div class="aprh"><b>나의 최근 처방</b><span>${esc(r.date)}</span></div><div class="aprm">
@@ -3428,7 +3432,7 @@ function renderAppHome(){const u=me();if(u)syncVisit(u);const h=new Date().getHo
  <section><div class="apsh"><h3>추천 의약품</h3><a href="#products">전체 보기</a></div><div class="aprail">${AP_HI.map(id=>{const q=byId[id];return `<a class="apt" href="#product-${id.toLowerCase()}"><small>${esc(q.cls)}</small><img src="a/h_${id.toLowerCase()}.webp" alt="" loading="lazy"><b>${q.id}</b><span>${esc(q.kr)} · ${esc(q.form)}</span></a>`}).join('')}</div></section>
  <section><div class="apsh"><h3>고객 후기</h3><a href="#reviews">${rv.length?'전체 보기':'후기 쓰기'}</a></div>${rv.length?rv.map(x=>apRevCard(x,true)).join(''):'<a class="apempty" href="#reviews" style="text-decoration:none;display:block">방문 상담과 복용 후기를 모아 볼 수 있어요. ›</a>'}</section>
  <section><div class="apsh"><h3>세라퓨닌 소식</h3></div>${NEWS.slice().sort((a,b)=>a[0]<b[0]?1:-1).slice(0,5).map(n=>`<div class="apn"><img src="a/${n[4]}.webp" alt="" loading="lazy"><div><small>${n[0]} · ${esc(n[1])}</small><b>${n[2]}</b><p>${n[3].replace(/<br>/g,' ')}</p></div></div>`).join('')}</section>
- <footer class="apft"><b>세라퓨닌 제약 · 본사 약국·연구소</b><span>경기 안성시 중앙로 327 · 매일 11:00 – 20:00</span><a href="#about">회사소개 · 연구개발 보기</a></footer>`;
+ <footer class="apft"><b>세라퓨닌 제약 · 본사 약국·연구소</b><span>경기 안성시 중앙로 327 · 매일 11:00 – 20:00</span><a href="#about">회사소개 · 연구개발 보기</a><a href="https://serapunin.github.io/?web=1" target="_blank" rel="noopener">공식 웹사이트 serapunin.github.io ↗</a></footer>`;
  if(!apRevCache.t)apRevLoad().then(()=>{if(location.hash==='#app'||location.hash==='')renderAppHome()})}
 setInterval(()=>document.querySelectorAll('[data-cd]').forEach(e=>{const u=me();if(u&&u.ship)e.textContent=apCount(u.ship)}),30000);
 
