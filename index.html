@@ -572,7 +572,7 @@ p{margin:0 0 14px;max-width:64ch}
  .pk-stage{inset:-24px 10px 10px}.pk-i{font-size:24px;left:8px;bottom:8px}
  .pk-num{font-size:56px}.pk-info h3{font-size:21px;margin-top:10px}.pk-info p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.pk-pop,.pk-c{transition:none!important}}
-.pk.ph-only .pk-c.on .pk-ph{opacity:1}.pk.ph-only .pk-c::before{display:none}.pk.ph-only .pk-c{background:#ECEAE5}.pk.ph-only .pk-c.on .pk-i{color:var(--blue)}
+.pk-pop.tall{max-height:84%}.pk.ph-only .pk-c.on .pk-ph{opacity:1}.pk.ph-only .pk-c::before{display:none}.pk.ph-only .pk-c{background:#ECEAE5}.pk.ph-only .pk-c.on .pk-i{color:var(--blue)}
 /* mypage v3 (compact dashboard) */
 .myx{background:#F6F5F2;padding:clamp(24px,3.4vw,44px) 0 clamp(48px,6vw,80px)}
 .myf{width:100%;margin:0 auto;padding:0 max(16px,calc((100% - 1080 * var(--u)) / 2 + 50 * var(--u)));box-sizing:border-box;display:grid;grid-template-columns:clamp(240px,26%,290px) minmax(0,1fr);gap:clamp(12px,1.6vw,18px);align-items:start}
@@ -2030,12 +2030,12 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
         <button type="button" class="bi-card bc-blue" data-c="#013DFD" data-k="blue" aria-describedby="bcd1">
           <span class="bc-logo" aria-hidden="true"></span>
           <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin Blue</span><span class="bi-cc">Prussian Blue, #013DFD</span>
-          <span class="bc-d" id="bcd1">프러시안 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. 감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 띱니다.</span></span>
+          <span class="bc-d" id="bcd1">세라퓨닌 블루는 브랜드의 핵심 정체성이며, 연구를 통해 발견한 푸른 유효 성분을 상징합니다. 감정을 기억에서 분리한 추출액의 색은 사람마다 달라도, 회수된 결정은 언제나 같은 푸른색을 띱니다.</span></span>
         </button>
         <button type="button" class="bi-card bc-white" data-c="#F0EDE8" data-k="white" aria-describedby="bcd2">
           <span class="bc-logo" aria-hidden="true"></span>
           <span class="bc-txt"><span class="bi-cn" lang="en">Serapunin White</span><span class="bi-cc">Cloud Dancer, PANTONE 11-4201 TCX</span>
-          <span class="bc-d" id="bcd2">클라우드 댄서는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. 포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</span></span>
+          <span class="bc-d" id="bcd2">세라퓨닌 화이트는 부드럽고 따뜻한 인상을 전달하는 보조색입니다. 포장과 처방전의 바탕색이며, 선명한 블루를 돋보이게 하고, 처방받는 사람에게 따뜻한 인상을 전합니다.</span></span>
         </button>
       </div>
     </div>
@@ -2135,7 +2135,7 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
     <div class="wrap">
       <h2>포장 구성</h2>
       <p class="lead">디저트의 형태에 맞춰 네 가지 포장에 나눠 담아 전해 드려요.</p>
-      <div class="pk ph-only" id="pk">
+      <div class="pk" id="pk">
         <div class="pk-rail" role="tablist" aria-label="포장 구성"></div>
         <div class="pk-info" aria-live="polite">
           <span class="pk-num" id="pkNum">03</span>
@@ -2734,12 +2734,12 @@ const DOSE={
  set(true);setInterval(()=>{if(document.hidden||$('.page.on')?.dataset.page!=='products')return;set(false)},8000)}}
 
 {const PK=[
- {t:'반투명 패키지',d:'컵케이크 처방을 담는 세라퓨닌의 메인 패키지예요. 1구와 2구로 나뉘고, 반투명한 상자 너머로 처방 디저트가 은은하게 비쳐요.',ph:'pk_semi'},
- {t:'불투명 박스 패키지',d:'마카롱, 에클레어, 케이크를 담는 상자예요. 디저트에 따라 모양이 달라지고, 일부 상자에는 안이 보이는 투명 필름 창이 있어요.',ph:'pk_mac'},
- {t:'약봉투',d:'별사탕(HEDONIN), 캔디(ANXIOLIX), 초콜릿(VALENCIN)은 약포지나 전용 포장지에 나눠 담아 약봉투에 넣어 드려요.',ph:'pk_env'},
- {t:'머랭 쿠키 알약통',d:'머랭 쿠키 처방은 캡슐 모양의 알약통에 담아 드려요. 뚜껑을 닫으면 습기를 막아 바삭함이 오래가요.',ph:'pk_jar'}];
+ {t:'반투명 패키지',d:'컵케이크 처방을 담는 세라퓨닌의 메인 패키지예요. 1구와 2구로 나뉘고, 반투명한 상자 너머로 처방 디저트가 은은하게 비쳐요.',ph:'pk_semi',pop:'pk_semi_pop'},
+ {t:'불투명 박스 패키지',d:'마카롱, 에클레어, 케이크를 담는 상자예요. 디저트에 따라 모양이 달라지고, 일부 상자에는 안이 보이는 투명 필름 창이 있어요.',ph:'pk_mac',pop:'pk_mac_pop'},
+ {t:'약봉투',d:'별사탕(HEDONIN), 캔디(ANXIOLIX), 초콜릿(VALENCIN)은 약포지나 전용 포장지에 나눠 담아 약봉투에 넣어 드려요.',ph:'pk_env',pop:'pk_env_pop'},
+ {t:'머랭 쿠키 알약통',d:'머랭 쿠키 처방은 캡슐 모양의 알약통에 담아 드려요. 뚜껑을 닫으면 습기를 막아 바삭함이 오래가요.',ph:'pk_jar2',pop:'pk_jar_pop',cls:'tall'}];
  const root=$('#pk');if(root){const rail=root.querySelector('.pk-rail');let cur=0;
- rail.innerHTML=PK.map((k,i)=>`<button type="button" class="pk-c" role="tab" aria-label="${k.t}" style="--bg:url(a/${k.ph}.webp)"><span class="pk-ph"></span>${k.pop?`<span class="pk-stage"><img class="pk-pop${k.frame?' fr':''}" src="a/${k.pop}.webp" alt="" draggable="false"></span>`:''}<span class="pk-i">0${i+1}</span></button>`).join('');
+ rail.innerHTML=PK.map((k,i)=>`<button type="button" class="pk-c" role="tab" aria-label="${k.t}" style="--bg:url(a/${k.ph}.webp)"><span class="pk-ph"></span>${k.pop?`<span class="pk-stage"><img class="pk-pop${k.frame?' fr':''}${k.cls?' '+k.cls:''}" src="a/${k.pop}.webp" alt="" draggable="false"></span>`:''}<span class="pk-i">0${i+1}</span></button>`).join('');
  const cs=[...rail.children];
  const set=i=>{cur=(i+PK.length)%PK.length;cs.forEach((c,j)=>{c.classList.toggle('on',j===cur);c.setAttribute('aria-selected',j===cur)});$('#pkNum').textContent='0'+(cur+1);$('#pkT').textContent=PK[cur].t;$('#pkD').textContent=PK[cur].d;root.querySelector('.pk-info').classList.remove('in');void root.offsetWidth;root.querySelector('.pk-info').classList.add('in')};
  let dx0=null,drg=0;cs.forEach((c,j)=>c.addEventListener('click',e=>{if(drg){e.preventDefault();return}set(j)}));
