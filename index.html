@@ -2135,7 +2135,7 @@ html.app #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
     <div class="wrap">
       <h2>포장 구성</h2>
       <p class="lead">디저트의 형태에 맞춰 네 가지 포장에 나눠 담아 전해 드려요.</p>
-      <div class="pk" id="pk">
+      <div class="pk ph-only" id="pk">
         <div class="pk-rail" role="tablist" aria-label="포장 구성"></div>
         <div class="pk-info" aria-live="polite">
           <span class="pk-num" id="pkNum">03</span>
@@ -2733,10 +2733,10 @@ const DOSE={
  set(true);setInterval(()=>{if(document.hidden||$('.page.on')?.dataset.page!=='products')return;set(false)},8000)}}
 
 {const PK=[
- {t:'반투명 패키지',d:'컵케이크 처방을 담는 세라퓨닌의 메인 패키지예요. 1구와 2구로 나뉘고, 반투명한 상자 너머로 처방 디저트가 은은하게 비쳐요.',ph:'pk_semi',pop:'pk_semi_pop'},
- {t:'불투명 박스 패키지',d:'마카롱, 에클레어, 케이크를 담는 상자예요. 디저트에 따라 모양이 달라지고, 일부 상자에는 안이 보이는 투명 필름 창이 있어요.',ph:'pk_mac',pop:'pk_mac_pop'},
- {t:'약봉투',d:'별사탕(HEDONIN), 캔디(ANXIOLIX), 초콜릿(VALENCIN)은 약포지나 전용 포장지에 나눠 담아 약봉투에 넣어 드려요.',ph:'pk_env',pop:'pk_env_pop'},
- {t:'머랭 쿠키 알약통',d:'머랭 쿠키 처방은 캡슐 모양의 알약통에 담아 드려요. 뚜껑을 닫으면 습기를 막아 바삭함이 오래가요.',ph:'pk_jar2',pop:'pk_jar_pop',cls:'tall'}];
+ {t:'반투명 패키지',d:'컵케이크 처방을 담는 세라퓨닌의 메인 패키지예요. 1구와 2구로 나뉘고, 반투명한 상자 너머로 처방 디저트가 은은하게 비쳐요.',ph:'pk_semi'},
+ {t:'불투명 박스 패키지',d:'마카롱, 에클레어, 케이크를 담는 상자예요. 디저트에 따라 모양이 달라지고, 일부 상자에는 안이 보이는 투명 필름 창이 있어요.',ph:'pk_mac'},
+ {t:'약봉투',d:'별사탕(HEDONIN), 캔디(ANXIOLIX), 초콜릿(VALENCIN)은 약포지나 전용 포장지에 나눠 담아 약봉투에 넣어 드려요.',ph:'pk_env'},
+ {t:'머랭 쿠키 알약통',d:'머랭 쿠키 처방은 캡슐 모양의 알약통에 담아 드려요. 뚜껑을 닫으면 습기를 막아 바삭함이 오래가요.',ph:'pk_jar2'}];
  const root=$('#pk');if(root){const rail=root.querySelector('.pk-rail');let cur=0;
  rail.innerHTML=PK.map((k,i)=>`<button type="button" class="pk-c" role="tab" aria-label="${k.t}" style="--bg:url(a/${k.ph}.webp)"><span class="pk-ph"></span>${k.pop?`<span class="pk-stage"><img class="pk-pop${k.frame?' fr':''}${k.cls?' '+k.cls:''}" src="a/${k.pop}.webp" alt="" draggable="false"></span>`:''}<span class="pk-i">0${i+1}</span></button>`).join('');
  const cs=[...rail.children];
